@@ -6,6 +6,11 @@
             "url": "https://levyflight.uk/"
         },
         {
+            "name": "DongtaiXianzhi",
+            "description": "A digital edition of the Qing Jiaqing-era Dongtai County Gazetteer (東臺縣志): the original woodblock layout, with punctuation, translation and scans of the book.",
+            "url": "https://dodio12138.github.io/dongtai-xianzhi/"
+        },
+        {
             "name": "BadgeGenerator",
             "description": "Easy and fast badge generation based on shields.io, with support for custom icons.",
             "url": "https://dodio12138.github.io/badge-generator/src/index.html"
