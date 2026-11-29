@@ -1,5 +1,5 @@
 {
-    "updated": "2026-11-25T03:26:40.128Z",
+    "updated": "2026-11-29T17:15:56.878Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
@@ -7,170 +7,26 @@
         "avatar": "https://avatars.githubusercontent.com/u/35823785?v=4",
         "url": "https://github.com/dodio12138",
         "followers": 7,
-        "following": 36,
-        "publicRepos": 53
+        "following": 37,
+        "publicRepos": 54
     },
     "items": [
         {
-            "name": "naiwa-gothic-tarot",
-            "description": "奶蛙的暗黑命运 · 哥特塔罗抽卡网站（Naiwa Gothic Tarot）",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/naiwa-gothic-tarot",
-            "homepage": "https://dodio12138.github.io/naiwa-gothic-tarot/",
-            "pushed": "2026-11-25T01:12:38Z",
-            "created": "2026-11-24T19:31:14Z"
-        },
-        {
-            "name": "dodio12138.github.io",
-            "description": "Windows98-style personal website",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/dodio12138.github.io",
-            "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-11-24T21:33:20Z",
-            "created": "2023-04-03T18:37:34Z"
-        },
-        {
-            "name": "Block-the-Bot",
-            "description": "Asymmetric Tetris duel: a human picks the pieces, a 0.6B LLM (Qwen3-0.6B + LoRA) defends. C++ rules core, Python agent, Godot 4 client.",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/Block-the-Bot",
-            "homepage": "",
-            "pushed": "2026-11-24T18:01:00Z",
-            "created": "2026-11-24T16:43:46Z"
-        },
-        {
-            "name": "shift-pong",
-            "description": "SHIFT PONG — pixel-art 3D table tennis with SHIFT skills. GitHub Game Off 2026 entry (Godot 4.7).",
-            "language": "GDScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/shift-pong",
-            "homepage": "",
-            "pushed": "2026-11-24T17:01:07Z",
-            "created": "2026-11-04T04:53:54Z"
-        },
-        {
-            "name": "agent-ensemble",
-            "description": "Local multi-agent band with an authoritative MIDI timeline",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/agent-ensemble",
-            "homepage": "",
-            "pushed": "2026-11-21T05:18:11Z",
-            "created": "2026-11-21T00:51:31Z"
-        },
-        {
-            "name": "blog",
-            "description": "",
+            "name": "dongtai-xianzhi",
+            "description": "清嘉慶《東臺縣志》數字版：按原刻版式还原，附句读、译文与原书影像",
             "language": "HTML",
             "stars": 0,
             "forks": 0,
             "topics": [],
-            "url": "https://github.com/dodio12138/blog",
-            "homepage": "https://dodio12138.github.io/blog/",
-            "pushed": "2026-11-21T02:24:22Z",
-            "created": "2023-12-19T21:29:37Z"
-        },
-        {
-            "name": "military-unit-system",
-            "description": "简约兵牌与军事编制编辑器，支持分支折叠、预设管理和编制图导出",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/military-unit-system",
-            "homepage": "https://dodio12138.github.io/military-unit-system/",
-            "pushed": "2026-11-18T01:30:04Z",
-            "created": "2026-11-11T07:39:46Z"
-        },
-        {
-            "name": "pixel-hud-ui",
-            "description": "像素 HUD 风格 UI 框架 + Claude 技能：设计规范、CSS 套件、配色与控件 / A retro game-HUD UI framework packaged as a Claude Skill",
-            "language": "CSS",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "claude-skill",
-                "css",
-                "design-system",
-                "pixel-art",
-                "ui-framework"
-            ],
-            "url": "https://github.com/dodio12138/pixel-hud-ui",
-            "homepage": "",
-            "pushed": "2026-11-11T07:48:46Z",
-            "created": "2026-11-11T07:48:38Z"
-        },
-        {
-            "name": "penfall",
-            "description": "落笔 Penfall — 单线写字机 Web 工作台：工作区、纸面排版、公式、单线中文字库、G-code 模拟与 GRBL 发送",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "chinese",
-                "gcode",
-                "grbl",
-                "handwriting",
-                "pen-plotter",
-                "single-line-font"
-            ],
-            "url": "https://github.com/dodio12138/penfall",
-            "homepage": "",
-            "pushed": "2026-11-09T14:46:31Z",
-            "created": "2026-11-09T06:10:06Z"
-        },
-        {
-            "name": "dodio12138",
-            "description": "README on public profile.",
-            "language": "",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/dodio12138",
-            "homepage": "",
-            "pushed": "2026-11-07T10:24:27Z",
-            "created": "2023-08-15T12:31:15Z"
-        },
-        {
-            "name": "campaignandbattle",
-            "description": "汉末会战沙盘：回合制会战 + 战役大地图 + 战略 AI + 历史模式（单文件网页，无依赖）",
-            "language": "C++",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/campaignandbattle",
-            "homepage": "https://dodio12138.github.io/campaignandbattle/",
-            "pushed": "2026-10-29T04:13:15Z",
-            "created": "2026-10-19T18:44:17Z"
-        },
-        {
-            "name": "sanguo-cli",
-            "description": "终端三国：终端风格的三国策略游戏",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "game",
-                "sanguo",
-                "strategy-game"
-            ],
-            "url": "https://github.com/dodio12138/sanguo-cli",
-            "homepage": "https://dodio12138.github.io/sanguo-cli/",
-            "pushed": "2026-10-18T13:31:29Z",
-            "created": "2026-10-07T23:31:17Z"
+            "url": "https://github.com/dodio12138/dongtai-xianzhi",
+            "homepage": "https://dodio12138.github.io/dongtai-xianzhi/",
+            "pushed": "2026-11-29T16:24:14Z",
+            "created": "2026-11-29T16:10:04Z",
+            "languages": {
+                "HTML": 57945,
+                "CSS": 7237,
+                "JavaScript": 3563
+            }
         },
         {
             "name": "QYPOS",
@@ -195,8 +51,250 @@
             ],
             "url": "https://github.com/dodio12138/QYPOS",
             "homepage": "",
-            "pushed": "2026-10-12T00:07:47Z",
-            "created": "2026-04-27T13:55:51Z"
+            "pushed": "2026-11-29T16:13:42Z",
+            "created": "2026-04-27T13:55:51Z",
+            "languages": {
+                "JavaScript": 1284302,
+                "CSS": 189894,
+                "PLpgSQL": 2074,
+                "Dockerfile": 1607,
+                "Shell": 498
+            }
+        },
+        {
+            "name": "dodio12138.github.io",
+            "description": "Windows98-style personal website",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/dodio12138.github.io",
+            "homepage": "https://dodio12138.github.io/",
+            "pushed": "2026-11-29T03:25:48Z",
+            "created": "2023-04-03T18:37:34Z",
+            "languages": {
+                "JavaScript": 231348,
+                "CSS": 61158,
+                "HTML": 21451
+            }
+        },
+        {
+            "name": "naiwa-gothic-tarot",
+            "description": "奶蛙的暗黑命运 · 哥特塔罗抽卡网站（Naiwa Gothic Tarot）",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/naiwa-gothic-tarot",
+            "homepage": "https://dodio12138.github.io/naiwa-gothic-tarot/",
+            "pushed": "2026-11-28T22:45:53Z",
+            "created": "2026-11-24T19:31:14Z",
+            "languages": {
+                "JavaScript": 200801,
+                "Python": 164356,
+                "CSS": 65931,
+                "HTML": 40984,
+                "Jupyter Notebook": 24392,
+                "Shell": 1572
+            }
+        },
+        {
+            "name": "Block-the-Bot",
+            "description": "Asymmetric Tetris duel: a human picks the pieces, a 0.6B LLM (Qwen3-0.6B + LoRA) defends. C++ rules core, Python agent, Godot 4 client.",
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/Block-the-Bot",
+            "homepage": "",
+            "pushed": "2026-11-24T18:01:00Z",
+            "created": "2026-11-24T16:43:46Z",
+            "languages": {
+                "Python": 149760,
+                "C++": 87922,
+                "GDScript": 64632,
+                "Shell": 3665,
+                "CMake": 3502,
+                "Jupyter Notebook": 3177,
+                "C": 2261
+            }
+        },
+        {
+            "name": "shift-pong",
+            "description": "SHIFT PONG — pixel-art 3D table tennis with SHIFT skills. GitHub Game Off 2026 entry (Godot 4.7).",
+            "language": "GDScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/shift-pong",
+            "homepage": "",
+            "pushed": "2026-11-24T17:01:07Z",
+            "created": "2026-11-04T04:53:54Z",
+            "languages": {
+                "GDScript": 494899,
+                "Python": 19519,
+                "GDShader": 3275,
+                "HTML": 2335
+            }
+        },
+        {
+            "name": "agent-ensemble",
+            "description": "Local multi-agent band with an authoritative MIDI timeline",
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/agent-ensemble",
+            "homepage": "",
+            "pushed": "2026-11-21T05:18:11Z",
+            "created": "2026-11-21T00:51:31Z",
+            "languages": {
+                "Python": 744053,
+                "TypeScript": 157027,
+                "CSS": 47749,
+                "SuperCollider": 11166,
+                "Shell": 10643,
+                "C": 3283,
+                "HTML": 650
+            }
+        },
+        {
+            "name": "blog",
+            "description": "",
+            "language": "HTML",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/blog",
+            "homepage": "https://dodio12138.github.io/blog/",
+            "pushed": "2026-11-21T02:24:22Z",
+            "created": "2023-12-19T21:29:37Z",
+            "languages": {
+                "HTML": 2733
+            }
+        },
+        {
+            "name": "military-unit-system",
+            "description": "简约兵牌与军事编制编辑器，支持分支折叠、预设管理和编制图导出",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/military-unit-system",
+            "homepage": "https://dodio12138.github.io/military-unit-system/",
+            "pushed": "2026-11-18T01:30:04Z",
+            "created": "2026-11-11T07:39:46Z",
+            "languages": {
+                "JavaScript": 253314,
+                "CSS": 73960,
+                "HTML": 20871
+            }
+        },
+        {
+            "name": "pixel-hud-ui",
+            "description": "像素 HUD 风格 UI 框架 + Claude 技能：设计规范、CSS 套件、配色与控件 / A retro game-HUD UI framework packaged as a Claude Skill",
+            "language": "CSS",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "claude-skill",
+                "css",
+                "design-system",
+                "pixel-art",
+                "ui-framework"
+            ],
+            "url": "https://github.com/dodio12138/pixel-hud-ui",
+            "homepage": "",
+            "pushed": "2026-11-11T07:48:46Z",
+            "created": "2026-11-11T07:48:38Z",
+            "languages": {
+                "CSS": 36538,
+                "HTML": 17727,
+                "JavaScript": 10592
+            }
+        },
+        {
+            "name": "penfall",
+            "description": "落笔 Penfall — 单线写字机 Web 工作台：工作区、纸面排版、公式、单线中文字库、G-code 模拟与 GRBL 发送",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "chinese",
+                "gcode",
+                "grbl",
+                "handwriting",
+                "pen-plotter",
+                "single-line-font"
+            ],
+            "url": "https://github.com/dodio12138/penfall",
+            "homepage": "",
+            "pushed": "2026-11-09T14:46:31Z",
+            "created": "2026-11-09T06:10:06Z",
+            "languages": {
+                "JavaScript": 511919,
+                "Python": 123611,
+                "CSS": 47712,
+                "HTML": 45076,
+                "G-code": 185
+            }
+        },
+        {
+            "name": "dodio12138",
+            "description": "README on public profile.",
+            "language": "",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/dodio12138",
+            "homepage": "",
+            "pushed": "2026-11-07T10:24:27Z",
+            "created": "2023-08-15T12:31:15Z",
+            "languages": {}
+        },
+        {
+            "name": "campaignandbattle",
+            "description": "汉末会战沙盘：回合制会战 + 战役大地图 + 战略 AI + 历史模式（单文件网页，无依赖）",
+            "language": "C++",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/campaignandbattle",
+            "homepage": "https://dodio12138.github.io/campaignandbattle/",
+            "pushed": "2026-10-29T04:13:15Z",
+            "created": "2026-10-19T18:44:17Z",
+            "languages": {
+                "C++": 212353,
+                "JavaScript": 180938,
+                "CSS": 60009,
+                "HTML": 19638,
+                "Objective-C++": 2945,
+                "CMake": 1485,
+                "Python": 646
+            }
+        },
+        {
+            "name": "sanguo-cli",
+            "description": "终端三国：终端风格的三国策略游戏",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "game",
+                "sanguo",
+                "strategy-game"
+            ],
+            "url": "https://github.com/dodio12138/sanguo-cli",
+            "homepage": "https://dodio12138.github.io/sanguo-cli/",
+            "pushed": "2026-10-18T13:31:29Z",
+            "created": "2026-10-07T23:31:17Z",
+            "languages": {
+                "JavaScript": 1460750,
+                "CSS": 141899,
+                "HTML": 50005,
+                "Python": 3720,
+                "Shell": 185
+            }
         },
         {
             "name": "xgimi-z6x-xh25l-keystone-presets",
@@ -215,7 +313,11 @@
             "url": "https://github.com/dodio12138/xgimi-z6x-xh25l-keystone-presets",
             "homepage": "",
             "pushed": "2026-09-05T22:27:25Z",
-            "created": "2026-09-05T12:47:38Z"
+            "created": "2026-09-05T12:47:38Z",
+            "languages": {
+                "Java": 106711,
+                "Shell": 15684
+            }
         },
         {
             "name": "ThingsTerminal",
@@ -227,7 +329,13 @@
             "url": "https://github.com/dodio12138/ThingsTerminal",
             "homepage": "",
             "pushed": "2026-08-13T01:05:01Z",
-            "created": "2026-03-31T14:56:22Z"
+            "created": "2026-03-31T14:56:22Z",
+            "languages": {
+                "JavaScript": 145502,
+                "CSS": 39111,
+                "HTML": 30694,
+                "Dockerfile": 587
+            }
         },
         {
             "name": "HBYY",
@@ -239,7 +347,13 @@
             "url": "https://github.com/dodio12138/HBYY",
             "homepage": "https://dodio12138.github.io/HBYY/",
             "pushed": "2026-08-10T17:36:12Z",
-            "created": "2026-08-10T15:41:37Z"
+            "created": "2026-08-10T15:41:37Z",
+            "languages": {
+                "CSS": 32196,
+                "JavaScript": 13873,
+                "HTML": 9101,
+                "TypeScript": 136
+            }
         },
         {
             "name": "REMBG-Studio",
@@ -251,7 +365,15 @@
             "url": "https://github.com/dodio12138/REMBG-Studio",
             "homepage": "",
             "pushed": "2026-08-07T14:50:46Z",
-            "created": "2026-08-07T14:40:30Z"
+            "created": "2026-08-07T14:40:30Z",
+            "languages": {
+                "JavaScript": 54508,
+                "CSS": 11850,
+                "HTML": 9503,
+                "Python": 1769,
+                "Shell": 839,
+                "Dockerfile": 233
+            }
         },
         {
             "name": "MenuWeb",
@@ -263,7 +385,13 @@
             "url": "https://github.com/dodio12138/MenuWeb",
             "homepage": "",
             "pushed": "2026-07-17T03:47:02Z",
-            "created": "2026-07-15T22:31:49Z"
+            "created": "2026-07-15T22:31:49Z",
+            "languages": {
+                "JavaScript": 112176,
+                "CSS": 33569,
+                "HTML": 15148,
+                "Dockerfile": 238
+            }
         },
         {
             "name": "MergeCanvas",
@@ -275,7 +403,14 @@
             "url": "https://github.com/dodio12138/MergeCanvas",
             "homepage": "https://dodio12138.github.io/MergeCanvas/",
             "pushed": "2026-04-21T01:54:28Z",
-            "created": "2026-03-25T22:40:19Z"
+            "created": "2026-03-25T22:40:19Z",
+            "languages": {
+                "TypeScript": 80175,
+                "CSS": 23610,
+                "JavaScript": 616,
+                "HTML": 368,
+                "Dockerfile": 290
+            }
         },
         {
             "name": "weread-shelf-crawler",
@@ -287,7 +422,11 @@
             "url": "https://github.com/dodio12138/weread-shelf-crawler",
             "homepage": "",
             "pushed": "2026-04-19T17:23:48Z",
-            "created": "2026-04-19T17:23:45Z"
+            "created": "2026-04-19T17:23:45Z",
+            "languages": {
+                "JavaScript": 26578,
+                "Dockerfile": 2012
+            }
         },
         {
             "name": "Dashhhh",
@@ -299,7 +438,13 @@
             "url": "https://github.com/dodio12138/Dashhhh",
             "homepage": "",
             "pushed": "2026-04-18T13:45:56Z",
-            "created": "2026-04-18T00:38:27Z"
+            "created": "2026-04-18T00:38:27Z",
+            "languages": {
+                "JavaScript": 93291,
+                "CSS": 21339,
+                "HTML": 11116,
+                "Dockerfile": 524
+            }
         },
         {
             "name": "SSHDock",
@@ -311,7 +456,10 @@
             "url": "https://github.com/dodio12138/SSHDock",
             "homepage": "",
             "pushed": "2026-04-17T01:19:29Z",
-            "created": "2026-04-16T21:13:39Z"
+            "created": "2026-04-16T21:13:39Z",
+            "languages": {
+                "Swift": 81943
+            }
         },
         {
             "name": "DataAutomaticEngine",
@@ -323,7 +471,8 @@
             "url": "https://github.com/dodio12138/DataAutomaticEngine",
             "homepage": "",
             "pushed": "2026-04-14T20:23:50Z",
-            "created": "2025-12-20T01:36:15Z"
+            "created": "2025-12-20T01:36:15Z",
+            "languages": {}
         },
         {
             "name": "Monetra",
@@ -335,7 +484,10 @@
             "url": "https://github.com/dodio12138/Monetra",
             "homepage": "",
             "pushed": "2026-04-08T01:50:01Z",
-            "created": "2026-04-07T18:13:45Z"
+            "created": "2026-04-07T18:13:45Z",
+            "languages": {
+                "Kotlin": 23022
+            }
         },
         {
             "name": "fun-pages",
@@ -356,7 +508,12 @@
             "url": "https://github.com/dodio12138/fun-pages",
             "homepage": "https://dodio12138.github.io/fun-pages",
             "pushed": "2026-03-26T16:51:16Z",
-            "created": "2023-07-25T19:48:22Z"
+            "created": "2023-07-25T19:48:22Z",
+            "languages": {
+                "JavaScript": 101626,
+                "HTML": 35983,
+                "CSS": 33517
+            }
         },
         {
             "name": "TinyToolkit",
@@ -368,7 +525,10 @@
             "url": "https://github.com/dodio12138/TinyToolkit",
             "homepage": "https://dodio12138.github.io/TinyToolkit/",
             "pushed": "2026-03-26T13:50:30Z",
-            "created": "2025-04-04T17:46:30Z"
+            "created": "2025-04-04T17:46:30Z",
+            "languages": {
+                "HTML": 24348
+            }
         },
         {
             "name": "CyberBookcase",
@@ -380,7 +540,12 @@
             "url": "https://github.com/dodio12138/CyberBookcase",
             "homepage": "https://dodio12138.github.io/CyberBookcase/",
             "pushed": "2025-04-09T14:13:12Z",
-            "created": "2024-01-12T19:30:48Z"
+            "created": "2024-01-12T19:30:48Z",
+            "languages": {
+                "JavaScript": 4703,
+                "CSS": 2468,
+                "HTML": 333
+            }
         },
         {
             "name": "badge-generator",
@@ -400,7 +565,12 @@
             "url": "https://github.com/dodio12138/badge-generator",
             "homepage": "https://dodio12138.github.io/badge-generator",
             "pushed": "2025-04-09T13:14:56Z",
-            "created": "2023-08-21T11:43:39Z"
+            "created": "2023-08-21T11:43:39Z",
+            "languages": {
+                "JavaScript": 5652,
+                "HTML": 5567,
+                "CSS": 3416
+            }
         },
         {
             "name": "haidilao-waimai-heatmap",
@@ -412,7 +582,10 @@
             "url": "https://github.com/dodio12138/haidilao-waimai-heatmap",
             "homepage": "https://dodio12138.github.io/haidilao-waimai-heatmap/",
             "pushed": "2025-04-08T18:18:37Z",
-            "created": "2025-03-14T00:59:17Z"
+            "created": "2025-03-14T00:59:17Z",
+            "languages": {
+                "HTML": 203634
+            }
         },
         {
             "name": "Descent-Chart-Generator",
@@ -424,7 +597,11 @@
             "url": "https://github.com/dodio12138/Descent-Chart-Generator",
             "homepage": "https://dodio12138.github.io/Descent-Chart-Generator/",
             "pushed": "2024-09-27T15:13:16Z",
-            "created": "2024-09-25T10:56:23Z"
+            "created": "2024-09-25T10:56:23Z",
+            "languages": {
+                "HTML": 18759,
+                "CSS": 5378
+            }
         },
         {
             "name": "Fleet-Battle-Simulator",
@@ -436,7 +613,12 @@
             "url": "https://github.com/dodio12138/Fleet-Battle-Simulator",
             "homepage": "https://dodio12138.github.io/Fleet-Battle-Simulator/",
             "pushed": "2024-09-16T17:46:54Z",
-            "created": "2024-09-16T17:46:52Z"
+            "created": "2024-09-16T17:46:52Z",
+            "languages": {
+                "JavaScript": 8144,
+                "CSS": 2061,
+                "HTML": 1484
+            }
         },
         {
             "name": "Final-Research-QMUL",
@@ -448,7 +630,10 @@
             "url": "https://github.com/dodio12138/Final-Research-QMUL",
             "homepage": "",
             "pushed": "2024-08-26T21:13:19Z",
-            "created": "2024-08-21T12:43:10Z"
+            "created": "2024-08-21T12:43:10Z",
+            "languages": {
+                "Python": 1401
+            }
         },
         {
             "name": "MeTerminal",
@@ -465,7 +650,12 @@
             "url": "https://github.com/dodio12138/MeTerminal",
             "homepage": "https://dodio12138.github.io/MeTerminal/",
             "pushed": "2024-03-19T18:33:42Z",
-            "created": "2023-07-27T14:17:08Z"
+            "created": "2023-07-27T14:17:08Z",
+            "languages": {
+                "JavaScript": 13409,
+                "CSS": 10437,
+                "HTML": 4184
+            }
         },
         {
             "name": "MujocoQuickPreview",
@@ -477,7 +667,11 @@
             "url": "https://github.com/dodio12138/MujocoQuickPreview",
             "homepage": "",
             "pushed": "2024-02-17T15:24:40Z",
-            "created": "2024-02-17T13:12:25Z"
+            "created": "2024-02-17T13:12:25Z",
+            "languages": {
+                "JavaScript": 3518,
+                "HTML": 664
+            }
         },
         {
             "name": "WebPosterTemplates",
@@ -489,7 +683,12 @@
             "url": "https://github.com/dodio12138/WebPosterTemplates",
             "homepage": "",
             "pushed": "2024-01-27T21:23:25Z",
-            "created": "2024-01-27T18:15:36Z"
+            "created": "2024-01-27T18:15:36Z",
+            "languages": {
+                "CSS": 3384,
+                "HTML": 2096,
+                "JavaScript": 1378
+            }
         },
         {
             "name": "IsekaiFootballManager",
@@ -501,7 +700,10 @@
             "url": "https://github.com/dodio12138/IsekaiFootballManager",
             "homepage": "",
             "pushed": "2023-10-27T22:34:43Z",
-            "created": "2023-10-27T22:15:39Z"
+            "created": "2023-10-27T22:15:39Z",
+            "languages": {
+                "Python": 2643
+            }
         },
         {
             "name": "acute.css",
@@ -513,7 +715,11 @@
             "url": "https://github.com/dodio12138/acute.css",
             "homepage": "",
             "pushed": "2023-08-31T10:58:26Z",
-            "created": "2023-08-29T22:08:22Z"
+            "created": "2023-08-29T22:08:22Z",
+            "languages": {
+                "CSS": 884,
+                "HTML": 275
+            }
         },
         {
             "name": "auto-gaming",
@@ -529,7 +735,10 @@
             "url": "https://github.com/dodio12138/auto-gaming",
             "homepage": "",
             "pushed": "2023-08-28T21:58:31Z",
-            "created": "2021-04-13T13:47:27Z"
+            "created": "2021-04-13T13:47:27Z",
+            "languages": {
+                "Python": 3289
+            }
         },
         {
             "name": "random-units-generator",
@@ -541,7 +750,11 @@
             "url": "https://github.com/dodio12138/random-units-generator",
             "homepage": "",
             "pushed": "2023-08-28T21:54:34Z",
-            "created": "2021-03-31T08:08:48Z"
+            "created": "2021-03-31T08:08:48Z",
+            "languages": {
+                "JavaScript": 10595,
+                "Python": 4459
+            }
         },
         {
             "name": "politico-economic-simulator",
@@ -553,7 +766,10 @@
             "url": "https://github.com/dodio12138/politico-economic-simulator",
             "homepage": "",
             "pushed": "2023-08-28T21:54:05Z",
-            "created": "2021-04-02T11:59:02Z"
+            "created": "2021-04-02T11:59:02Z",
+            "languages": {
+                "Python": 7427
+            }
         },
         {
             "name": "awesome-websites",
@@ -565,7 +781,8 @@
             "url": "https://github.com/dodio12138/awesome-websites",
             "homepage": "",
             "pushed": "2023-08-24T09:41:26Z",
-            "created": "2023-08-23T15:13:59Z"
+            "created": "2023-08-23T15:13:59Z",
+            "languages": {}
         },
         {
             "name": "power-watcher",
@@ -577,7 +794,10 @@
             "url": "https://github.com/dodio12138/power-watcher",
             "homepage": "",
             "pushed": "2023-08-22T10:46:40Z",
-            "created": "2023-07-02T14:07:23Z"
+            "created": "2023-07-02T14:07:23Z",
+            "languages": {
+                "C#": 20358
+            }
         },
         {
             "name": "auto-tasker",
@@ -589,7 +809,10 @@
             "url": "https://github.com/dodio12138/auto-tasker",
             "homepage": "",
             "pushed": "2023-08-21T13:59:47Z",
-            "created": "2023-08-19T15:32:14Z"
+            "created": "2023-08-19T15:32:14Z",
+            "languages": {
+                "C#": 8523
+            }
         },
         {
             "name": "WAV-encryptor",
@@ -601,7 +824,10 @@
             "url": "https://github.com/dodio12138/WAV-encryptor",
             "homepage": "",
             "pushed": "2023-08-20T21:21:36Z",
-            "created": "2023-04-27T23:26:56Z"
+            "created": "2023-04-27T23:26:56Z",
+            "languages": {
+                "C#": 11063
+            }
         },
         {
             "name": "BMP-encryptor",
@@ -613,7 +839,11 @@
             "url": "https://github.com/dodio12138/BMP-encryptor",
             "homepage": "",
             "pushed": "2023-08-20T21:12:57Z",
-            "created": "2023-04-24T08:12:28Z"
+            "created": "2023-04-24T08:12:28Z",
+            "languages": {
+                "C++": 7908,
+                "C": 428
+            }
         },
         {
             "name": "against-short-videos",
@@ -630,7 +860,10 @@
             "url": "https://github.com/dodio12138/against-short-videos",
             "homepage": "",
             "pushed": "2023-08-20T16:20:23Z",
-            "created": "2023-05-12T13:48:35Z"
+            "created": "2023-05-12T13:48:35Z",
+            "languages": {
+                "JavaScript": 3412
+            }
         },
         {
             "name": "pro-tem-craft",
@@ -642,7 +875,10 @@
             "url": "https://github.com/dodio12138/pro-tem-craft",
             "homepage": "",
             "pushed": "2023-07-17T17:55:10Z",
-            "created": "2023-07-17T03:15:34Z"
+            "created": "2023-07-17T03:15:34Z",
+            "languages": {
+                "C#": 8199
+            }
         },
         {
             "name": "ChunQiu-Console",
@@ -654,7 +890,10 @@
             "url": "https://github.com/dodio12138/ChunQiu-Console",
             "homepage": "",
             "pushed": "2023-04-23T05:40:09Z",
-            "created": "2023-04-17T11:45:36Z"
+            "created": "2023-04-17T11:45:36Z",
+            "languages": {
+                "C++": 15874
+            }
         },
         {
             "name": "air",
@@ -666,7 +905,11 @@
             "url": "https://github.com/dodio12138/air",
             "homepage": "https://dodio12138.github.io/air",
             "pushed": "2021-04-24T08:24:12Z",
-            "created": "2021-04-24T07:56:35Z"
+            "created": "2021-04-24T07:56:35Z",
+            "languages": {
+                "CSS": 2795,
+                "HTML": 986
+            }
         },
         {
             "name": "Levy-dictionary",
@@ -678,7 +921,32 @@
             "url": "https://github.com/dodio12138/Levy-dictionary",
             "homepage": "",
             "pushed": "2020-09-30T13:56:45Z",
-            "created": "2020-09-25T14:28:50Z"
+            "created": "2020-09-25T14:28:50Z",
+            "languages": {}
         }
-    ]
+    ],
+    "languageColors": {
+        "HLSL": "#aace60",
+        "JavaScript": "#f1e05a",
+        "Python": "#3572A5",
+        "CSS": "#663399",
+        "HTML": "#e34c26",
+        "C++": "#f34b7d",
+        "C": "#555555",
+        "C#": "#7355dd",
+        "TypeScript": "#3178c6",
+        "Dockerfile": "#384d54",
+        "Kotlin": "#A97BFF",
+        "Swift": "#F05138",
+        "PLpgSQL": "#336790",
+        "Shell": "#89e051",
+        "Java": "#b07219",
+        "Objective-C++": "#6866fb",
+        "CMake": "#DA3434",
+        "GDScript": "#355570",
+        "GDShader": "#478CBF",
+        "G-code": "#D08CF2",
+        "SuperCollider": "#46390b",
+        "Jupyter Notebook": "#DA5B0B"
+    }
 }

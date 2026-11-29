@@ -85,11 +85,17 @@
 .projects-col-description { width: 50%; }
 .projects-col-type { width: 20%; }
 
-.github-col-name { width: 30%; }
-.github-col-description { width: 34%; }
-.github-col-language { width: 14%; }
-.github-col-stars { width: 8%; }
-.github-col-pushed { width: 14%; }
+.github-col-name { width: 24%; }
+.github-col-description { width: 30%; }
+.github-col-language { width: 13%; }
+.github-col-stars { width: 6%; }
+.github-col-created { width: 13.5%; }
+.github-col-pushed { width: 13.5%; }
+
+.github-langs-name { width: 34%; }
+.github-langs-repos { width: 18%; }
+.github-langs-size { width: 18%; }
+.github-langs-share { width: 30%; }
 
 .listview th {
     position: sticky;
@@ -808,4 +814,193 @@
 
 .mypc-viewby input[type="radio"]:checked {
     background-image: radial-gradient(circle, var(--ButtonText) 0 2px, transparent 2.5px);
+}
+
+/* ---------- GitHub：选项卡与统计页 ---------- */
+
+.github-tabs {
+    padding: 2px 4px 0;
+}
+
+.github-tabs .app-pane {
+    margin: 0;
+}
+
+.github-tabs .app-pane[hidden],
+.github-stats[hidden] {
+    display: none;
+}
+
+.github-stats {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: auto;
+}
+
+.github-stats-row {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.github-summary {
+    flex: 1 1 0;
+}
+
+.github-years-box {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.github-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 3px 10px;
+    margin: 0;
+}
+
+.github-facts dd {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 每年新建仓库的柱状图：凸起的蓝色柱子 */
+.github-years {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 4px;
+    height: 106px;
+    padding: 0 4px;
+}
+
+.github-year {
+    flex: 1;
+    max-width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.github-year-bar {
+    width: 100%;
+    max-width: 22px;
+    background: var(--Highlight);
+    box-shadow: var(--bevel-raised);
+}
+
+.github-year-label {
+    font-size: 12px;
+    color: var(--GrayText);
+}
+
+.github-code-box {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.github-code {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.github-pie {
+    flex-shrink: 0;
+    image-rendering: pixelated;
+}
+
+.github-legend {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 170px));
+    gap: 3px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.github-legend li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.github-legend-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.github-legend-pct {
+    margin-left: auto;
+    color: var(--GrayText);
+}
+
+.github-swatch {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    box-shadow: 0 0 0 1px var(--ButtonDkShadow) inset;
+    outline: 1px solid var(--ButtonDkShadow);
+    outline-offset: -1px;
+}
+
+/* 列表按内容撑开，整页在统计页里滚动 */
+.github-langs-pane {
+    flex: none;
+    overflow: visible;
+}
+
+/* 占比：Win98 进度条那样的方块 */
+.github-share {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.github-share-bar {
+    flex: 1;
+    height: 12px;
+    padding: 2px;
+    background: var(--ButtonHilight);
+    box-shadow: var(--bevel-sunken);
+}
+
+.github-share-fill {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(to right, var(--Highlight) 0 6px, transparent 6px 8px);
+}
+
+.github-share-pct {
+    width: 38px;
+    text-align: right;
+}
+
+.listview tr.selected .github-share-bar {
+    box-shadow: 0 0 0 1px var(--HighlightText);
+}
+
+@media (max-width: 600px) {
+    .github-stats-row,
+    .github-code {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .github-pie {
+        align-self: center;
+    }
 }

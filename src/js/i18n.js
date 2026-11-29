@@ -89,6 +89,12 @@ const ZH = {
     'Internet': 'Internet', 'Properties': '属性', 'Remove': '删除', 'Print...': '打印...',
     'Restore': '还原', 'Error': '错误', 'Loading...': '正在加载...', 'Name': '名称',
     'Description': '说明', 'Type': '类型', 'Size': '大小', 'Updated': '更新于',
+    'Created': '创建于', '&Repositories': '仓库(&R)', '&Statistics': '统计(&S)',
+    'Summary': '概要', 'Repositories:': '仓库：', 'Languages:': '语言：', 'Code size:': '代码量：',
+    'Stars / Forks:': '星标 / 派生：', 'First repository:': '第一个仓库：', 'Newest repository:': '最新仓库：',
+    'Last update:': '最近更新：', 'Repositories created per year': '每年新建的仓库',
+    'Code by language': '各语言代码量', 'Repositories': '仓库', 'Code size': '代码量', 'Share': '占比',
+    'Other': '其他', 'No language statistics yet.': '还没有语言统计。',
     'Original Location': '原位置', 'Date Deleted': '删除日期', 'Language': '语言',
     'Date': '日期', 'Time': '时间', 'Open in New Tab': '在新标签页中打开',
     '(Empty)': '（空）', '(Unavailable)': '（不可用）', '(Loading...)': '（正在加载...）',
@@ -156,6 +162,8 @@ const ZH = {
 // 带数字、名字的动态文字
 const ZH_PATTERNS = [
     [/^(\d+) object\(s\)$/, function (m, n) { return n + ' 个对象'; }],
+    [/^(\d+) language\(s\)$/, function (m, n) { return n + ' 种语言'; }],
+    [/^(.+): (\d+) repositories, (.+)$/, function (m, name, n, size) { return name + '：' + n + ' 个仓库，' + size; }],
     [/^(\d+) game\(s\)$/, function (m, n) { return n + ' 个作品'; }],
     [/^(\d+) photo\(s\)$/, function (m, n) { return n + ' 张照片'; }],
     [/^(\d{1,2}):(\d\d) (AM|PM)$/, function (m, h, min, ap) { return (ap === 'AM' ? '上午 ' : '下午 ') + h + ':' + min; }],
@@ -183,7 +191,7 @@ function t(text) {
 // ---------- 页面上的界面文字 ----------
 // 内容区域（项目说明、仓库、视频、记事本正文、作品页等）不翻译
 const I18N_SKIP = '.notepad-preview, .notepad-text, .listview tbody, .iconview-item, .card-title, .card-text, ' +
-    '.folder-side-name, .browser-game h1, .browser-game-info > p:not(.browser-detail), .mypc-leaf, .start-menu-band, textarea, script, style';
+    '.folder-side-name, .github-facts dd, .github-legend-name, .browser-game h1, .browser-game-info > p:not(.browser-detail), .mypc-leaf, .start-menu-band, textarea, script, style';
 
 function translateTextNode(node) {
     const raw = node.nodeValue;

@@ -42,7 +42,7 @@ function readJson(file, fallback) {
 
 // 播放量、星标等每天都会变的数字：只有它们变化时，最多每周写一次，避免每天都产生提交
 // pushed（仓库最近推送时间）也算易变：机器人自己的提交每天都会改变本仓库的推送时间
-const VOLATILE = new Set(['plays', 'comments', 'stars', 'forks', 'followers', 'following', 'publicRepos', 'pushed', 'updated']);  // Instagram 粉丝数同理
+const VOLATILE = new Set(['plays', 'comments', 'stars', 'forks', 'followers', 'following', 'publicRepos', 'pushed', 'updated', 'languages']);  // Instagram 粉丝数同理
 const WEEK = 7 * 24 * 3600 * 1000;
 
 // 比较“结构”时去掉易变字段，并忽略列表顺序（排序依据往往就是易变字段）
@@ -101,6 +101,7 @@ async function fetchGithub() {
         repos.push(...batch);
         if (batch.length < 100) break;
     }
+    const languages = await fetchGithubLanguages(headers);
     return {
         profile: {
             login: user.login,
@@ -125,9 +126,63 @@ async function fetchGithub() {
                 url: repo.html_url,
                 homepage: repo.homepage || (repo.has_pages ? `${SITE}/${repo.name}/` : ''),
                 pushed: repo.pushed_at,
-                created: repo.created_at
-            }))
+                created: repo.created_at,
+                languages: languages[repo.name] || {}
+            })),
+        languageColors: languages.colors || {}
     };
+}
+
+// 每个仓库各语言的代码字节数：GraphQL 一次请求拿到全部仓库（REST 要每个仓库请求一次）。
+// GraphQL 必须带令牌：工作流里有 GITHUB_TOKEN；本地没有时跳过，保留上一次的统计。
+async function fetchGithubLanguages(headers) {
+    const previous = readJson(path.join(DATA_DIR, 'github.json'), null);
+    const keep = () => {
+        const out = { colors: (previous && previous.languageColors) || {} };
+        ((previous && previous.items) || []).forEach((repo) => { if (repo.languages) out[repo.name] = repo.languages; });
+        return out;
+    };
+    if (!headers.Authorization) {
+        warn('[github] GITHUB_TOKEN is not set: kept previous language statistics');
+        return keep();
+    }
+    const query = `query($login: String!, $after: String) {
+        user(login: $login) {
+            repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC) {
+                pageInfo { hasNextPage endCursor }
+                nodes { name languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } } }
+            }
+        }
+    }`;
+    const out = { colors: {} };
+    try {
+        let after = null;
+        for (let page = 0; page < 10; page++) {
+            const res = await fetch('https://api.github.com/graphql', {
+                method: 'POST',
+                headers: { 'User-Agent': UA, ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query, variables: { login: ACCOUNTS.github, after } })
+            });
+            if (!res.ok) throw new Error(`GraphQL → HTTP ${res.status}`);
+            const json = await res.json();
+            if (json.errors) throw new Error(json.errors[0].message);
+            const repos = json.data.user.repositories;
+            repos.nodes.forEach((node) => {
+                const sizes = {};
+                node.languages.edges.forEach((edge) => {
+                    sizes[edge.node.name] = edge.size;
+                    if (edge.node.color) out.colors[edge.node.name] = edge.node.color;
+                });
+                out[node.name] = sizes;
+            });
+            if (!repos.pageInfo.hasNextPage) break;
+            after = repos.pageInfo.endCursor;
+        }
+    } catch (error) {
+        warn(`[github] language statistics kept from last run: ${error.message}`);
+        return keep();
+    }
+    return out;
 }
 
 // ---------- itch.io ----------
