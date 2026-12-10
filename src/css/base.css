@@ -37,9 +37,7 @@
     --InfoWindow: rgb(255, 255, 225);
     --Window: rgb(240, 248, 255);
     --WindowText: rgb(0, 0, 0);
-    --NewBadge: rgb(204, 0, 0);
     --LogoGold: #f0c040;
-    --NewBadgeText: rgb(255, 255, 255);
 
     /* 立体边框（box-shadow），配合 border: none 使用 */
     --bevel-raised:

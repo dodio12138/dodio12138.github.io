@@ -396,24 +396,25 @@
 
 /* ---------- 文件夹 Web 视图（My Projects） ---------- */
 
-/* 最近 30 天发布的作品（main.js 的 newBadge），也用在开始菜单里 */
+/* 最近 30 天发布的作品（main.js 的 newBadge，19×10 像素图），也用在开始菜单里 */
 .new-badge {
-    display: inline-block;
+    width: 19px;
+    height: 10px;
+    flex-shrink: 0;
     margin-left: 4px;
-    padding: 0 2px;
-    line-height: 12px;
     vertical-align: 1px;
-    background: var(--NewBadge);
-    color: var(--NewBadgeText);
-    box-shadow: 1px 1px 0 var(--ButtonDkShadow);
 }
 
-.iconview-item .new-badge {
-    padding: 0 2px;
+/* 图标视图、列表和开始菜单里的 img 规则会把它撑成 16/32px，这里按原尺寸覆盖 */
+.iconview-item img.new-badge,
+.cell-name img.new-badge,
+.start-submenu .start-menu-item img.new-badge {
+    width: 19px;
+    height: 10px;
 }
 
-.iconview-item.selected .new-badge {
-    background: var(--NewBadge);
+.iconview-item.selected img.new-badge {
+    filter: none;
 }
 
 /* 工具栏：Up 按钮 + 只读地址栏 */

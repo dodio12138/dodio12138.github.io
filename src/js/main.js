@@ -332,10 +332,13 @@ function isNewProject(project) {
     return age >= 0 && age < PROJECT_NEW_DAYS * 24 * 3600 * 1000;
 }
 
-// NEW 小标签（My Projects 窗口和开始菜单共用）
+// NEW 小标签（My Projects 窗口和开始菜单共用）：19×10 的像素图，1:1 显示
 function newBadge() {
-    // 标签在列表和图标区里（I18N_SKIP），所以显式翻译
-    return createEl('span', 'new-badge', t('NEW'));
+    const img = createEl('img', 'new-badge');
+    img.src = 'res/icon/badge-new.png';
+    img.alt = t('NEW');
+    img.title = t('NEW');
+    return img;
 }
 
 function projectsIn(catalog, categoryId) {
