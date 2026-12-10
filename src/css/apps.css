@@ -206,7 +206,8 @@
     overflow-wrap: anywhere;
 }
 
-.iconview-item.selected img {
+.iconview-item.selected img,
+.iconview-item.selected .pixel-thumb {
     filter: brightness(0.6) sepia(1) hue-rotate(190deg) saturate(4);
 }
 
@@ -306,6 +307,22 @@
     color: var(--ButtonText);
 }
 
+/* 名称旁边的平台小图标（GitHub 窗口里的 itch.io、itch.io 窗口里的 GitHub），见 main.js 的 platformLink */
+.platform-link {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-left: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: var(--cursor-pointer);
+}
+
+.platform-link img {
+    width: 16px;
+    height: 16px;
+}
+
 /* ---------- 播放器（Bilibili） ---------- */
 
 .player {
@@ -378,6 +395,26 @@
 }
 
 /* ---------- 文件夹 Web 视图（My Projects） ---------- */
+
+/* 最近 30 天发布的作品（main.js 的 newBadge），也用在开始菜单里 */
+.new-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 2px;
+    line-height: 12px;
+    vertical-align: 1px;
+    background: var(--NewBadge);
+    color: var(--NewBadgeText);
+    box-shadow: 1px 1px 0 var(--ButtonDkShadow);
+}
+
+.iconview-item .new-badge {
+    padding: 0 2px;
+}
+
+.iconview-item.selected .new-badge {
+    background: var(--NewBadge);
+}
 
 /* 工具栏：Up 按钮 + 只读地址栏 */
 .folder-toolbar {
@@ -463,7 +500,7 @@
 .folder-side-rule {
     height: 2px;
     margin: 6px 0 10px;
-    background: linear-gradient(to right, var(--ActiveTitle), var(--GradientActiveTitle) 45%, #f0c040 75%, transparent);
+    background: linear-gradient(to right, var(--ActiveTitle), var(--GradientActiveTitle) 45%, var(--LogoGold) 75%, transparent);
 }
 
 .folder-side-body p {
@@ -478,6 +515,17 @@
 .folder-side-type,
 .folder-side-hint {
     color: var(--GrayText);
+}
+
+/* 选中作品的封面预览（截图或 itch.io 封面，不是像素图标） */
+.folder-side-preview {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    margin: 6px 0 8px;
+    padding: 2px;
+    background: var(--ButtonFace);
+    box-shadow: var(--bevel-sunken);
 }
 
 .folder-side-links {
@@ -1064,4 +1112,91 @@
     .github-pie {
         align-self: center;
     }
+}
+
+/* ---------- 查找（Find）和运行（Run），见 find.js ---------- */
+
+.find-form {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    margin: 0 2px 4px;
+    padding: 6px 6px 4px;
+}
+
+.find-fields {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.find-fields .field,
+.run-field .field {
+    height: 22px;
+    min-width: 0;
+    padding: 0 4px;
+    border: none;
+    font: inherit;
+    outline: none;
+}
+
+.find-hint {
+    grid-column: 1 / -1;
+    color: var(--GrayText);
+}
+
+.find-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+}
+
+.find-anim {
+    width: 32px;
+    height: 32px;
+    align-self: center;
+}
+
+.find-col-name { width: 46%; }
+.find-col-folder { width: 30%; }
+.find-col-type { width: 24%; }
+
+.run-form {
+    padding: 4px 6px 0;
+}
+
+.run-field {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.run-form .dialog-buttons {
+    margin-top: 12px;
+}
+
+/* ---------- Sounds Properties（startup.js） ---------- */
+
+.sounds-list {
+    flex: none;
+}
+
+.sounds-option {
+    height: 22px;
+}
+
+.sounds-option span {
+    flex: 1;
+}
+
+.sounds-test {
+    min-width: 0;
+    width: 22px;
+    height: 18px;
+    padding: 0;
 }

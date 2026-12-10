@@ -291,6 +291,51 @@ window[data-maximized="true"] .size-grip {
     margin-top: 4px;
 }
 
+/* Display Properties 的两个标签页（Background / Screen Saver） */
+.display-tabs {
+    padding: 6px 6px 0;
+}
+
+.display-page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.display-page[hidden] {
+    display: none;
+}
+
+.display-saver {
+    display: block;
+    background: black;
+}
+
+.display-saver-list {
+    flex: none;
+    min-height: 0;
+}
+
+.display-wait {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.display-wait-input {
+    width: 48px;
+    height: 22px;
+    border: none;
+    font: inherit;
+    outline: none;
+}
+
+.display-wait .btn {
+    margin-left: auto;
+}
+
 .display-list {
     flex: 1;
     min-height: 60px;

@@ -1,5 +1,5 @@
 // 缓存空间名称：只有修改 CACHE_FILES 列表时才需要改版本号（替换图片不需要）
-const CACHE_VERSION = 'sw_v22';
+const CACHE_VERSION = 'sw_v23';
 //首页需预缓存的文件
 const CACHE_FILES = [
     '/',
@@ -30,6 +30,9 @@ const CACHE_FILES = [
     '/src/js/bilibili.js',
     '/src/js/mypc.js',
     '/src/js/recyclebin.js',
+    '/src/js/find.js',
+    '/src/js/screensaver.js',
+    '/src/js/startup.js',
     '/src/js/startmenu.js',
     '/src/js/clock.js',
     '/res/fonts/w95fa.woff2'

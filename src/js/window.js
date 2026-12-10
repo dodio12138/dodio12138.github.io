@@ -293,6 +293,8 @@ function messageBox(options) {
     return new Promise(function (resolve) {
         const buttons = options.buttons || ['OK'];
         const win = dialogWindow(options.title || 'Message', icon16(options.icon || 'info'), 340, 0);
+        // 系统声音（startup.js，默认关闭）
+        if (typeof playSound === 'function') playSound(options.icon === 'warning' ? 'exclamation' : 'asterisk');
         const content = win.querySelector('.wincontent');
         content.style.height = 'auto';
         let done = false;

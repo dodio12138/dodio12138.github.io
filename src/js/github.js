@@ -43,6 +43,7 @@ function createGithub(initialUrl) {
     let selected = null;
     let tab = 'repos';
     let lastData = null;
+    let catalog = null;     // My Projects：找出同时发在 itch.io 上的仓库
 
     const header = createEl('div', 'app-header');
     const pane = createEl('div', 'app-pane white');
@@ -153,6 +154,8 @@ function createGithub(initialUrl) {
             '-',
             { label: 'Visit &Website', disabled: !hasSite, action: function () { openUrl(repo.homepage); } },
             { label: 'Open on &GitHub', action: function () { openExternal(repo.url); } },
+            { label: 'Open on &itch.io', icon: icon16('itch'), disabled: !(projectOf(repo) && projectOf(repo).itch), action: function () { openUrl(projectOf(repo).itch); } },
+            { label: 'Show in My &Projects', disabled: !projectOf(repo), action: function () { const p = projectOf(repo); projectswin(p.category, p.name); } },
             '-',
             { label: '&Copy Link', disabled: !navigator.clipboard, action: function () { navigator.clipboard.writeText(repo.url); } }
         ];
@@ -165,6 +168,16 @@ function createGithub(initialUrl) {
             select(repo, element);
             openPopupMenu(repoMenu(repo), event.clientX, event.clientY);
         });
+    }
+
+    function projectOf(repo) {
+        return projectForUrl(catalog, repo.url);
+    }
+
+    // 名称后面的小图标：这个仓库也发在 itch.io 上
+    function crossLinks(repo) {
+        const project = projectOf(repo);
+        return project && project.itch ? [platformLink('itch', 'Also on itch.io', project.itch)] : [];
     }
 
     function repoIcon(repo, size) {
@@ -197,7 +210,7 @@ function createGithub(initialUrl) {
             const img = createEl('img');
             img.src = repoIcon(repo, 16);
             img.alt = '';
-            name.append(img, createEl('span', '', repo.name));
+            name.append(img, createEl('span', '', repo.name), ...crossLinks(repo));
             nameCell.appendChild(name);
             tr.append(
                 nameCell,
@@ -402,6 +415,13 @@ function createGithub(initialUrl) {
 
     openWindow(win);
     showTab('repos');
+
+    loadCatalog()
+        .then(function (data) {
+            catalog = data;
+            if (repos.length && tab === 'repos') render();
+        })
+        .catch(function () {});
 
     loadData('github')
         .then(function (data) {

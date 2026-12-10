@@ -29,13 +29,15 @@ function writeNotepadStore(data) {
 // 读取文件：优先用访客保存的版本，其次是网站内置文件
 function readNotepadFile(name) {
     const saved = readNotepadStore();
-    if (Object.prototype.hasOwnProperty.call(saved, name)) return Promise.resolve(saved[name]);
+    // 打开成功的文件记进开始菜单的 Documents
+    const remember = function (text) { recordRecent({ file: name }); return text; };
+    if (Object.prototype.hasOwnProperty.call(saved, name)) return Promise.resolve(remember(saved[name]));
     const url = NOTEPAD_BUILTIN[name];
     if (!url) return Promise.reject(new Error('Cannot find the ' + name + ' file.'));
     return fetch(url).then(function (response) {
         if (!response.ok) throw new Error('Cannot open ' + name + '.');
         return response.text();
-    });
+    }).then(remember);
 }
 
 function notepadFileList() {

@@ -16,6 +16,7 @@
 
     DesktopActions.shutdown = function () {
         shutdownScreen.classList.add('show');
+        if (typeof playSound === 'function') playSound('shutdown');
     };
 
     function isOpen() {
@@ -23,7 +24,10 @@
     }
 
     function setOpen(open) {
-        if (open) loadThumbs();
+        if (open) {
+            loadThumbs();
+            fillDocuments();
+        }
         menu.classList.toggle('open', open);
         startButton.classList.toggle('pressed', open);
         startButton.setAttribute('aria-expanded', String(open));
@@ -119,6 +123,70 @@
         list.replaceChildren(createEl('li', 'start-menu-empty', text));
     }
 
+    // Documents 子菜单：每次打开开始菜单时按 readRecent() 重建；名字和图标尽量用作品、仓库、视频的
+    const documentsMenu = document.getElementById('start-documents');
+    let documentNames = null;   // url → { name, icon }
+
+    function loadDocumentNames() {
+        if (documentNames) return Promise.resolve(documentNames);
+        const names = new Map();
+        const add = function (url, name, icon) { if (url) names.set(new URL(url, location.href).href.replace(/\/+$/, ''), { name: name, icon: icon }); };
+        return Promise.all([
+            loadCatalog().then(function (catalog) {
+                catalog.projects.forEach(function (p) {
+                    add(p.url, p.name, projectKind(p).icon);
+                    if (p.itch) add(p.itch, p.name, 'itch');
+                    if (p.github) add(p.github, p.name, 'github');
+                });
+            }).catch(function () {}),
+            loadData('github').then(function (data) {
+                (data.items || []).forEach(function (repo) { if (!names.has(repo.url)) add(repo.url, repo.name, 'github'); });
+            }).catch(function () {}),
+            loadData('bilibili').then(function (data) {
+                (data.items || []).forEach(function (video) { add(video.url, video.title, 'bilibili'); });
+            }).catch(function () {})
+        ]).then(function () {
+            documentNames = names;
+            return names;
+        });
+    }
+
+    function documentLabel(url) {
+        const known = documentNames && documentNames.get(url.replace(/\/+$/, ''));
+        if (known) return known;
+        try {
+            const parsed = new URL(url);
+            const app = appForUrl(url);
+            const path = parsed.pathname.replace(/\/+$/, '');
+            return { name: parsed.hostname.replace(/^www\./, '') + (path ? path : ''), icon: app && app !== 'meterminal' ? app : 'web-file' };
+        } catch (error) {
+            return { name: url, icon: 'web-file' };
+        }
+    }
+
+    function fillDocuments() {
+        if (!documentsMenu) return;
+        const render = function () {
+            const recent = readRecent();
+            documentsMenu.replaceChildren();
+            if (!recent.length) {
+                documentsMenu.appendChild(createEl('li', 'start-menu-empty', '(Empty)'));
+                return;
+            }
+            recent.forEach(function (entry) {
+                if (entry.file) {
+                    documentsMenu.appendChild(submenuItem(entry.file, icon16('text-file'), { action: 'notepadfile', arg: entry.file }));
+                    return;
+                }
+                const label = documentLabel(entry.url);
+                documentsMenu.appendChild(submenuItem(label.name, icon16(label.icon), { href: entry.url, title: entry.url }));
+            });
+            documentsMenu.append(separator(), submenuItem('Clear Documents', icon16('recycle-bin'), { action: 'cleardocuments' }));
+        };
+        render();
+        if (!documentNames) loadDocumentNames().then(render);
+    }
+
     // 作品图标用封面缩略图（itch.io 作品）；第一次打开开始菜单时才下载封面（先显示普通图标）
     let thumbsWanted = false;
     function loadThumbs() {
@@ -144,11 +212,14 @@
             const label = project.studio ? project.name + ' (' + project.studio + ')' : project.name;
             const entry = submenuItem(label, projectIcon(project, 16), { href: project.url, title: project.description });
             if (project.cover) entry.dataset.cover = project.cover;
+            if (isNewProject(project)) entry.appendChild(newBadge());
             list.appendChild(entry);
         });
         if (!projects.length) list.appendChild(createEl('li', 'start-menu-empty', '(Empty)'));
         list.append(separator(), submenuItem('Open Folder', icon16(category.icon), { action: 'projects', arg: category.id }));
-        item.append(icon, createEl('span', 'label', category.name), list);
+        item.append(icon, createEl('span', 'label', category.name));
+        if (projects.some(isNewProject)) item.appendChild(newBadge());
+        item.appendChild(list);
         return item;
     }
 

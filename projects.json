@@ -43,6 +43,7 @@
             "year": 2026,
             "description": "A late-Han battle sandbox: turn-based battles, a campaign map, strategic AI and a history mode, in a single web page.",
             "url": "https://dodio12138.github.io/campaignandbattle/",
+            "cover": "res/img/projects/campaignandbattle.jpg",
             "github": "https://github.com/dodio12138/campaignandbattle"
         },
         {
@@ -60,6 +61,7 @@
             "year": 2024,
             "description": "A naval fleet battle simulator in the browser.",
             "url": "https://dodio12138.github.io/Fleet-Battle-Simulator/",
+            "cover": "res/img/projects/fleet-battle-simulator.jpg",
             "github": "https://github.com/dodio12138/Fleet-Battle-Simulator"
         },
         {
@@ -89,6 +91,7 @@
             "year": 2026,
             "description": "A gothic tarot card draw starring Naiwa: draw a card and see what fate says.",
             "url": "https://dodio12138.github.io/naiwa-gothic-tarot/",
+            "cover": "res/img/projects/naiwa-gothic-tarot.jpg",
             "icon": "naiwa-tarot",
             "github": "https://github.com/dodio12138/naiwa-gothic-tarot"
         },
@@ -126,6 +129,7 @@
             "year": 2026,
             "description": "Lossless image stitching and annotation in the browser.",
             "url": "https://dodio12138.github.io/MergeCanvas/",
+            "cover": "res/img/projects/mergecanvas.jpg",
             "github": "https://github.com/dodio12138/MergeCanvas"
         },
         {
@@ -134,6 +138,7 @@
             "year": 2025,
             "description": "A collection of small, useful tools I made.",
             "url": "https://dodio12138.github.io/TinyToolkit/",
+            "cover": "res/img/projects/tinytoolkit.jpg",
             "github": "https://github.com/dodio12138/TinyToolkit"
         },
         {
@@ -142,6 +147,7 @@
             "year": 2024,
             "description": "Draw family lineage charts (世系图谱) in the browser.",
             "url": "https://dodio12138.github.io/Descent-Chart-Generator/",
+            "cover": "res/img/projects/descent-chart-generator.jpg",
             "github": "https://github.com/dodio12138/Descent-Chart-Generator"
         },
         {
@@ -150,6 +156,7 @@
             "year": 2023,
             "description": "Easy and fast badge generation based on shields.io, with support for custom icons.",
             "url": "https://dodio12138.github.io/badge-generator/src/index.html",
+            "cover": "res/img/projects/badge-generator.jpg",
             "github": "https://github.com/dodio12138/badge-generator"
         },
         {
@@ -158,6 +165,7 @@
             "year": 2026,
             "description": "A digital edition of the Qing Jiaqing-era Dongtai County Gazetteer (東臺縣志): the original woodblock layout, with punctuation, translation and scans of the book.",
             "url": "https://dodio12138.github.io/dongtai-xianzhi/",
+            "cover": "res/img/projects/dongtai-xianzhi.jpg",
             "github": "https://github.com/dodio12138/dongtai-xianzhi"
         },
         {
@@ -166,6 +174,7 @@
             "year": 2024,
             "description": "A cyber bookcase that shows the books you've read.",
             "url": "https://dodio12138.github.io/CyberBookcase/",
+            "cover": "res/img/projects/cyberbookcase.jpg",
             "github": "https://github.com/dodio12138/CyberBookcase"
         },
         {

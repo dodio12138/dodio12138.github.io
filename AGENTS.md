@@ -16,7 +16,10 @@ The home page (`index.html`) is a Windows 95-style desktop built from these laye
 | Desktop icons: selection, rubber-band select, right-click, Arrange Icons, Properties | `index.css` | `desktop.js` |
 | Desktop pet: Godzilla the lionhead bunny peeking up in the bottom-right corner (sprite `res/img/desk-bunny.png`, made from her photo) | `index.css` | `deskbunny.js` |
 | Apps that open inside windows | `instagram.css`, `browser.css`, `apps.css` | `projects.js`, `notepad.js`, `meterminal.js`, `instagram.js`, `browser.js`, `github.js`, `itch.js`, `bilibili.js`, `mypc.js` (Levy's PC: System Properties with the real machine specs in `LEVY_PC`), `recyclebin.js` (Recycle Bin: `RECYCLE_ITEMS`) |
-| Start menu | `startmenu.css` | `startmenu.js` |
+| Find and Run dialogs (`findwin()`, `runDialog()`) | `apps.css` | `find.js` |
+| Screen saver (idle timer, `runScreenSaver()`; settings in Display Properties → Screen Saver) | `index.css` | `screensaver.js` |
+| Boot screen (once per tab session) and opt-in system sounds (`playSound()`, Start → Settings → Sounds; synthesized with Web Audio, no audio files) | `index.css`, `apps.css` | `startup.js` |
+| Start menu (Programs, My Projects, Documents = recent items from `readRecent()`, Links, Settings, Find, Run) | `startmenu.css` | `startmenu.js` |
 | Taskbar clock and Date/Time Properties | `apps.css` | `clock.js` |
 
 Pages in `src/page/` and `404.html` are standalone mini pages with their own CSS/JS; they do not load the desktop layers.
@@ -71,6 +74,8 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 - **My Projects** holds every work Levy made, one entry per work whichever platform it is on, in category folders (`categories` in `projects.json`: Games, Tools, Websites, Archive). The My Projects window, the Start menu's My Projects submenus, and Levy Browser's home page and Favorites all show this same catalog.
 - **Links** holds places that are not works: the studio site, the blog, the FunPages collection, and Levy's social accounts (GitHub, itch.io, Bilibili and Instagram open the matching app; Dribbble, DeviantArt and Steam open in a new tab).
 - Each project in `projects.json` has `name`, `category`, optional `year`, `description`, `icon` (a 16/32 icon name for its own web page), and its addresses: `url` (its own web page), `itch`, `github`. Double-click opens `url`, else `itch`, else `github`; the others show as "Available on". Do not link private repositories.
+- Optional `cover` is a screenshot in `res/img/projects/` (240×180 JPEG); itch.io works get their itch cover automatically. Covers show as pixel thumbnails in the folder's Large Icons view and as a preview when a work is selected.
+- A work is marked NEW for 30 days after its release date: `released` in `projects.json`, else its itch.io publish date, else its GitHub repository's creation date.
 - `loadCatalog()` merges `data/itch.json` in: an itch.io work whose URL matches a project's `itch` fills in its missing description and cover; one that matches nothing (a new release) is added at the top of Games or Tools by its itch.io classification. GitHub repositories are never added automatically.
 
 ### HTML rules
@@ -90,6 +95,7 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 - Do not edit `data/*.json` by hand; change the script instead and run `node scripts/update-data.mjs` locally (Node 20+, no dependencies).
 - The script identifies itself honestly, makes one request per source per run, and keeps the previous data when a source refuses or fails. Never add tricks to get around a site's bot protection.
 - Play counts, stars and similar numbers alone only trigger a rewrite once a week; new videos, games or repositories are written immediately.
+- `scripts/check-links.mjs` runs after the data update and checks the hand-written external links (`projects.json`, `index.html`, `AboutMe.md`, Levy Browser's favorites). 404 / 410 / unknown domains show as warnings in the Actions run, with a summary table; 403 / 429 / 5xx count only as "could not verify". It never changes files.
 - `data/status.json` records when each source was last checked successfully and is rewritten every run (so there is one small bot commit a day); the GitHub, itch.io and Bilibili windows show that date as "Synced …" in the status bar, falling back to the data file's own `updated`.
 - Apps read the files with `loadData(name)` from `main.js`. The Instagram window falls back to the built-in `INSTAGRAM_POSTS` when `data/instagram.json` does not exist.
 - itch.io blocks page requests from GitHub's runners, so the workflow needs the `ITCH_API_KEY` secret (official API `https://api.itch.io/profile/games`, setup: `scripts/ITCH_SETUP.md`); without it the script parses the profile page, which only works locally.

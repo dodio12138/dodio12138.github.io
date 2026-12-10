@@ -160,7 +160,38 @@ function isExternalUrl(url) {
     }
 }
 
+// ---------- 最近打开的文档（开始菜单 Documents） ----------
+// 存在访客自己的浏览器里：{ url } 是打开过的网址，{ file } 是 Notepad 打开过的文件，最新的在前
+const RECENT_KEY = 'levy95-recent';
+const RECENT_LIMIT = 15;
+
+function readRecent() {
+    try {
+        const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function recordRecent(entry) {
+    const key = entry.url || entry.file;
+    if (!key) return;
+    const list = readRecent().filter(function (old) { return (old.url || old.file) !== key; });
+    list.unshift(entry.url ? { url: entry.url } : { file: entry.file });
+    try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_LIMIT)));
+    } catch (error) {
+        // 无痕模式或存储已满：不记录
+    }
+}
+
+function clearRecent() {
+    try { localStorage.removeItem(RECENT_KEY); } catch (error) { /* 忽略 */ }
+}
+
 function openUrl(url) {
+    recordRecent({ url: new URL(url, location.href).href });
     const app = appForUrl(url);
     if (app) {
         DesktopActions[app](url);
@@ -230,10 +261,11 @@ function loadCatalog() {
             if (!response.ok) throw new Error('projects.json: HTTP ' + response.status);
             return response.json();
         });
-        // itch.io 数据只是补充：读不到时照样显示 projects.json
+        // itch.io 和 GitHub 数据只是补充（描述、封面、发布日期）：读不到时照样显示 projects.json
         const itchFile = loadData('itch').catch(function () { return { items: [] }; });
-        catalogPromise = Promise.all([projectsFile, itchFile])
-            .then(function (files) { return buildCatalog(files[0], files[1].items || []); })
+        const githubFile = loadData('github').catch(function () { return { items: [] }; });
+        catalogPromise = Promise.all([projectsFile, itchFile, githubFile])
+            .then(function (files) { return buildCatalog(files[0], files[1].items || [], files[2].items || []); })
             .catch(function (error) {
                 catalogPromise = null; // 失败后允许重试
                 throw error;
@@ -242,7 +274,7 @@ function loadCatalog() {
     return catalogPromise;
 }
 
-function buildCatalog(data, itchItems) {
+function buildCatalog(data, itchItems, repos) {
     const categories = data.categories || [];
     const projects = (data.projects || []).map(function (project) { return Object.assign({}, project); });
     const added = [];
@@ -251,6 +283,7 @@ function buildCatalog(data, itchItems) {
         if (match) {
             if (!match.description) match.description = game.text || '';
             if (!match.cover) match.cover = game.cover;
+            if (!match.released && game.published) match.released = game.published;
             if (game.studio) match.studio = game.studio;
             return;
         }
@@ -260,13 +293,21 @@ function buildCatalog(data, itchItems) {
             description: game.text || '',
             itch: game.url,
             cover: game.cover,
+            released: game.published,
             studio: game.studio
+        });
+    });
+    // 发布日期：projects.json 的 released > itch.io 发布日期 > GitHub 仓库创建日期
+    (repos || []).forEach(function (repo) {
+        projects.forEach(function (project) {
+            if (!project.released && sameUrl(project.github, repo.url) && repo.created) project.released = repo.created.slice(0, 10);
         });
     });
     // 新发布的作品排在所属分类最前面
     const all = added.concat(projects).map(function (project) {
         project.url = project.url || project.itch || project.github;
         project.description = project.description || '';
+        if (!project.year && project.released) project.year = Number(project.released.slice(0, 4));
         if (!categories.some(function (c) { return c.id === project.category; })) project.category = categories.length ? categories[0].id : '';
         return project;
     });
@@ -280,6 +321,21 @@ function buildCatalog(data, itchItems) {
 
 function loadProjects() {
     return loadCatalog().then(function (catalog) { return catalog.projects; });
+}
+
+// 最近 30 天发布的作品显示 NEW 标记
+const PROJECT_NEW_DAYS = 30;
+
+function isNewProject(project) {
+    if (!project.released) return false;
+    const age = Date.now() - new Date(project.released + 'T00:00:00Z').getTime();
+    return age >= 0 && age < PROJECT_NEW_DAYS * 24 * 3600 * 1000;
+}
+
+// NEW 小标签（My Projects 窗口和开始菜单共用）
+function newBadge() {
+    // 标签在列表和图标区里（I18N_SKIP），所以显式翻译
+    return createEl('span', 'new-badge', t('NEW'));
 }
 
 function projectsIn(catalog, categoryId) {
@@ -300,6 +356,32 @@ function projectKind(project) {
 function projectIcon(project, size) {
     const name = projectKind(project).icon;
     return size === 32 ? icon32(name) : icon16(name);
+}
+
+// 按 GitHub 仓库或 itch.io 页面地址找到对应的作品（GitHub / itch.io 窗口里的互相跳转）
+function projectForUrl(catalog, url) {
+    if (!catalog || !url) return null;
+    return catalog.projects.find(function (project) {
+        return sameUrl(project.github, url) || sameUrl(project.itch, url);
+    }) || null;
+}
+
+// 平台小图标按钮：点击打开 url，不触发所在行的选中和双击
+function platformLink(icon, title, url) {
+    const button = createEl('button', 'platform-link');
+    button.type = 'button';
+    button.title = title;
+    const img = createEl('img');
+    img.src = icon16(icon);
+    img.alt = title;
+    button.appendChild(img);
+    button.addEventListener('mousedown', function (event) { event.stopPropagation(); });
+    button.addEventListener('dblclick', function (event) { event.stopPropagation(); });
+    button.addEventListener('click', function (event) {
+        event.stopPropagation();
+        openUrl(url);
+    });
+    return button;
 }
 
 // 作品在其他平台的地址（详情面板的 "Also on"、右键菜单）
@@ -325,7 +407,11 @@ const DesktopActions = {
     meterminal: function () { meterminalwin(); },
     instagram: function () { instagramwin(); },
     mypc: function () { mypcwin(); },
-    recyclebin: function () { recyclebinwin(); }
+    recyclebin: function () { recyclebinwin(); },
+    notepadfile: function (name) { notepadwin(name); },
+    find: function (text) { findwin(text); },
+    run: function () { runDialog(); },
+    cleardocuments: function () { clearRecent(); }
 };
 
 // 执行带 data-action 或 href / data-href 的元素

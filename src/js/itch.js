@@ -69,10 +69,17 @@ function createItch(initialUrl) {
         statusMain.textContent = game ? describe(game) : games.length + ' game(s)';
     }
 
+    let catalog = null;     // My Projects：找出有 GitHub 仓库的作品
+    function projectOf(game) {
+        return projectForUrl(catalog, game.url);
+    }
+
     function gameMenu(game) {
         return [
             { label: '&Open', bold: true, action: function () { openUrl(game.url); } },
             { label: 'Open in &New Tab', action: function () { openExternal(game.url); } },
+            { label: 'View &Source on GitHub', icon: icon16('github'), disabled: !(projectOf(game) && projectOf(game).github), action: function () { openUrl(projectOf(game).github); } },
+            { label: 'Show in My &Projects', disabled: !projectOf(game), action: function () { const p = projectOf(game); projectswin(p.category, p.name); } },
             '-',
             { label: '&Copy Link', disabled: !navigator.clipboard, action: function () { navigator.clipboard.writeText(game.url); } }
         ];
@@ -99,6 +106,8 @@ function createItch(initialUrl) {
             if (game.studio) meta.appendChild(createEl('span', 'card-tag', game.studio));
             if (game.genre) meta.appendChild(createEl('span', 'card-tag', game.genre));
             game.platforms.forEach(function (p) { meta.appendChild(createEl('span', 'card-tag', p)); });
+            const project = projectOf(game);
+            if (project && project.github) meta.appendChild(platformLink('github', 'Source on GitHub', project.github));
 
             card.append(thumb, createEl('div', 'card-title', game.title), createEl('div', 'card-text', game.text), meta);
             card.addEventListener('mousedown', function () { select(game, card); });
@@ -128,6 +137,13 @@ function createItch(initialUrl) {
     });
 
     openWindow(win);
+
+    loadCatalog()
+        .then(function (data) {
+            catalog = data;
+            if (games.length) render();
+        })
+        .catch(function () {});
 
     loadData('itch')
         .then(function (data) {

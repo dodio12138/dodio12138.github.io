@@ -235,6 +235,8 @@ async function fetchItchApi(key, account = ACCOUNTS.itch) {
             // itch.io 的分类：game / tool / assets 等；开始菜单的 Games 和 Tools 按它分组
             kind: g.classification || '',
             web: g.type === 'html',
+            // 发布日期：My Projects 用它给最近 30 天的新作品加 NEW 标记
+            published: String(g.published_at || '').slice(0, 10),
             platforms: itchPlatforms(g)
         }));
     // API 只返回自己上传或可编辑的游戏；之前从主页收录的合作游戏（API 里完全没有的）继续保留
@@ -262,10 +264,14 @@ async function fetchItch() {
         own.items = (previous.items || []).filter((g) => g.studio).concat(own.items);
         if (previous.studio) own.studio = previous.studio;
     }
-    // 主页解析拿不到分类：沿用上一次数据里同一游戏的分类
-    const kindById = new Map((readJson(path.join(DATA_DIR, 'itch.json'), { items: [] }).items || [])
-        .map((g) => [String(g.id), g.kind]));
-    own.items.forEach((g) => { if (!g.kind) g.kind = kindById.get(String(g.id)) || ''; });
+    // 主页解析拿不到分类和发布日期：沿用上一次数据里同一游戏的值
+    const previousById = new Map((readJson(path.join(DATA_DIR, 'itch.json'), { items: [] }).items || [])
+        .map((g) => [String(g.id), g]));
+    own.items.forEach((g) => {
+        const previous = previousById.get(String(g.id)) || {};
+        if (!g.kind) g.kind = previous.kind || '';
+        if (!g.published && previous.published) g.published = previous.published;
+    });
     return own;
 }
 

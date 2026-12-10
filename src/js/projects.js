@@ -5,17 +5,17 @@
 
 let projectsInstance = null;
 
-// folder：要直接打开的分类 id（开始菜单的 "Open Folder" 传入）
-function projectswin(folder) {
+// folder：要直接打开的分类 id（开始菜单的 "Open Folder" 传入）；name：打开后选中的作品
+function projectswin(folder, name) {
     if (projectsInstance && projectsInstance.isConnected) {
         focusWindow(projectsInstance);
-        if (folder) projectsInstance.openFolder(folder);
+        if (folder) projectsInstance.openFolder(folder, name);
         return;
     }
-    projectsInstance = createProjects(folder);
+    projectsInstance = createProjects(folder, name);
 }
 
-function createProjects(startFolder) {
+function createProjects(startFolder, startName) {
     const win = createWindow('projectswin', 600, 400, 'My Projects', icon16('folder'), { minWidth: 360, minHeight: 220 });
     const content = win.querySelector('.wincontent');
     content.classList.add('app-wincontent');
@@ -134,9 +134,10 @@ function createProjects(startFolder) {
     }
 
     // ---------- 导航 ----------
-    function openFolder(id) {
+    function openFolder(id, name) {
         if (!catalog) {
             startFolder = id;
+            startName = name;
             return;
         }
         folder = id ? categoryById(id) : null;
@@ -152,6 +153,17 @@ function createProjects(startFolder) {
         render();
         renderSide();
         statusMain.textContent = countText(itemsHere().length);
+        if (name) reveal(name);
+    }
+
+    // 选中某个作品并滚动到它（GitHub / itch.io 窗口的 "Show in My Projects"）
+    function reveal(name) {
+        const items = itemsHere();
+        const index = items.findIndex(function (item) { return item.project && item.project.name === name; });
+        if (index === -1) return;
+        const el = pane.querySelectorAll('.iconview-item, tbody tr')[index];
+        select(items[index], el);
+        if (el) el.scrollIntoView({ block: 'nearest' });
     }
     win.openFolder = openFolder;
 
@@ -201,6 +213,15 @@ function createProjects(startFolder) {
             createEl('strong', 'folder-side-name', project.name),
             createEl('p', 'folder-side-type', t(projectKind(project).type) + (project.year ? ' · ' + project.year : ''))
         ];
+        // Win98 Web 视图里选中图片时显示的预览
+        if (project.cover) {
+            const preview = createEl('img', 'folder-side-preview');
+            preview.src = project.cover;
+            preview.alt = '';
+            preview.addEventListener('error', function () { preview.remove(); });
+            parts.push(preview);
+        }
+        if (project.released) parts.push(createEl('p', 'folder-side-hint', 'Released ' + project.released));
         if (project.description) parts.push(createEl('p', 'folder-side-desc', project.description));
         if (project.studio) parts.push(createEl('p', 'folder-side-hint', project.studio));
         const links = projectLinks(project);
@@ -255,11 +276,19 @@ function createProjects(startFolder) {
         const grid = createEl('div', 'iconview');
         itemsHere().forEach(function (item) {
             const el = createEl('div', 'iconview-item');
-            const img = createEl('img');
-            img.src = itemIcon(item, 32);
-            img.alt = '';
+            // 有封面（itch.io 封面或网页截图）的作品用像素缩略图，其余用图标
+            let img;
+            if (item.project && item.project.cover) {
+                img = pixelThumb(item.project.cover, 32, itemIcon(item, 32));
+            } else {
+                img = createEl('img');
+                img.src = itemIcon(item, 32);
+                img.alt = '';
+            }
             // 只在驼峰处换行，避免把单词从中间截断
-            el.append(img, createEl('span', '', itemName(item).replace(/([a-z])([A-Z])/g, '$1​$2')));
+            const label = createEl('span', '', itemName(item).replace(/([a-z])([A-Z])/g, '$1​$2'));
+            if (item.project && isNewProject(item.project)) label.appendChild(newBadge());
+            el.append(img, label);
             el.title = itemDescription(item);
             bind(el, item);
             grid.appendChild(el);
@@ -293,6 +322,7 @@ function createProjects(startFolder) {
             img.src = itemIcon(item, 16);
             img.alt = '';
             name.append(img, createEl('span', '', itemName(item)));
+            if (item.project && isNewProject(item.project)) name.appendChild(newBadge());
             nameCell.appendChild(name);
             tr.append(nameCell, createEl('td', 'muted', item.folder ? countText(projectsIn(catalog, item.folder.id).length) : itemDescription(item)));
             if (folder) tr.appendChild(createEl('td', '', item.project.year ? String(item.project.year) : ''));
@@ -341,7 +371,7 @@ function createProjects(startFolder) {
     loadCatalog()
         .then(function (data) {
             catalog = data;
-            openFolder(startFolder || null);
+            openFolder(startFolder || null, startName);
         })
         .catch(function (error) {
             pane.replaceChildren(createEl('p', 'app-message', 'Could not load projects. ' + error.message));

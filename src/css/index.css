@@ -312,3 +312,102 @@ a.app::before {
     80% { opacity: 1; }
     to { transform: translateY(-27px); opacity: 0; }
 }
+
+/* ---------- 屏幕保护程序（screensaver.js） ---------- */
+
+.screensaver {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: black;
+    cursor: none;
+}
+
+.screensaver-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- 开机画面（startup.js） ---------- */
+
+.boot-screen {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: linear-gradient(to bottom, var(--ActiveTitle), var(--Desktop));
+    color: var(--TitleText);
+    transition: opacity 0.3s;
+    cursor: var(--cursor-default);
+}
+
+.boot-screen.done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.boot-logo {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* 桌面宠物精灵图的第一帧，1:1 */
+.boot-bunny {
+    width: 80px;
+    height: 94px;
+    background: url('../../res/img/desk-bunny.png') 0 0 no-repeat;
+}
+
+.boot-title {
+    font-size: 56px;
+    line-height: 64px;
+    text-shadow: 3px 3px 0 var(--ButtonDkShadow);
+}
+
+.boot-title span {
+    color: var(--LogoGold);
+}
+
+.boot-sub {
+    letter-spacing: 2px;
+}
+
+.boot-bar {
+    width: 240px;
+    height: 16px;
+    padding: 2px;
+    background: var(--ButtonFace);
+    box-shadow: var(--bevel-sunken);
+    overflow: hidden;
+}
+
+/* Win9x 开机条：一段渐变色块从左往右循环滑动 */
+.boot-bar-fill {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, var(--GradientActiveTitle), var(--ActiveTitle), transparent);
+    animation: boot-slide 1.1s linear infinite;
+}
+
+@keyframes boot-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+
+.boot-hint {
+    color: var(--DesktopText);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boot-bar-fill {
+        animation: none;
+        width: 100%;
+    }
+}

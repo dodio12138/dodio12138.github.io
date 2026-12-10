@@ -1,4 +1,4 @@
-# 每天自动更新桌面应用的数据（GitHub 仓库、itch.io 游戏、Bilibili 视频、Instagram 照片）和 sitemap.xml。
+# 每天自动更新桌面应用的数据（GitHub 仓库、itch.io 游戏、Bilibili 视频、Instagram 照片）和 sitemap.xml，并检查网站上的外部链接。
 # 有变化才提交；也可以在仓库的 Actions → "Update profile data" → "Run workflow" 手动运行。
 #
 # 可选的 Secrets（Settings → Secrets and variables → Actions），设置方法见 scripts/INSTAGRAM_SETUP.md：
@@ -40,6 +40,11 @@ jobs:
                   ITCH_STUDIO_API_KEY: ${{ secrets.ITCH_STUDIO_API_KEY }}
                   INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
                   INSTAGRAM_TOKEN_FILE: ${{ runner.temp }}/instagram-token
+
+            # 检查手写的外部链接（projects.json、开始菜单、AboutMe 等）；坏链接显示为黄色警告，不影响后面的步骤
+            - name: Check links
+              run: node scripts/check-links.mjs
+              continue-on-error: true
 
             # Instagram 令牌 60 天过期：脚本每次都会续期，这里把新令牌存回 Secrets
             - name: Save refreshed Instagram token

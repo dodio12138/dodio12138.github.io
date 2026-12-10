@@ -253,11 +253,14 @@
     function displayProperties() {
         const saved = readColor() || DESKTOP_COLORS[0].value;
         let choice = saved;
+        const saver = readScreenSaver();
+        let stopPreview = null;
 
-        const win = createWindow('displaywin', 340, 330, 'Display Properties', icon16('computer'), { resizable: false });
+        const win = createWindow('displaywin', 340, 360, 'Display Properties', icon16('computer'), { resizable: false });
         const content = win.querySelector('.wincontent');
         content.classList.add('dialog-wincontent');
 
+        // ---------- Background ----------
         const monitor = createEl('div', 'display-monitor');
         const screen = createEl('div', 'display-screen');
         monitor.appendChild(screen);
@@ -286,20 +289,110 @@
             list.appendChild(option);
         });
 
+        const backgroundPanel = createEl('div', 'display-page');
+        backgroundPanel.append(monitor, label, list);
+
+        // ---------- Screen Saver（screensaver.js） ----------
+        const saverMonitor = createEl('div', 'display-monitor');
+        const saverScreen = createEl('canvas', 'display-screen display-saver');
+        saverMonitor.appendChild(saverScreen);
+        const saverLabel = createEl('p', 'dialog-label');
+        saverLabel.appendChild(menuLabel('&Screen Saver'));
+        const saverList = createEl('div', 'display-list display-saver-list');
+        saverList.setAttribute('role', 'listbox');
+        saverList.tabIndex = 0;
+        SCREENSAVERS.forEach(function (item) {
+            const option = createEl('div', 'display-option');
+            option.dataset.value = item.id;
+            option.setAttribute('role', 'option');
+            option.appendChild(createEl('span', '', item.name));
+            option.addEventListener('click', function () { saver.id = item.id; updateSaver(); });
+            saverList.appendChild(option);
+        });
+        const waitRow = createEl('div', 'display-wait');
+        const waitLabel = createEl('label');
+        waitLabel.appendChild(menuLabel('&Wait:'));
+        const wait = createEl('input', 'field display-wait-input');
+        wait.type = 'number';
+        wait.min = '1';
+        wait.max = '60';
+        wait.value = String(saver.wait);
+        wait.id = 'display-wait';
+        waitLabel.htmlFor = wait.id;
+        wait.addEventListener('change', function () {
+            saver.wait = Math.min(60, Math.max(1, Math.round(Number(wait.value)) || 5));
+            wait.value = String(saver.wait);
+        });
+        const preview = createEl('button', 'btn');
+        preview.type = 'button';
+        preview.appendChild(menuLabel('Pre&view'));
+        preview.addEventListener('click', function () {
+            if (saver.id !== 'none') startScreenSaver(saver.id);
+        });
+        waitRow.append(waitLabel, wait, createEl('span', '', 'minutes'), preview);
+
+        function updateSaver() {
+            saverList.querySelectorAll('.display-option').forEach(function (option) {
+                option.classList.toggle('active', option.dataset.value === saver.id);
+            });
+            preview.disabled = saver.id === 'none';
+            wait.disabled = saver.id === 'none';
+            if (stopPreview) stopPreview();
+            stopPreview = null;
+            const ctx = saverScreen.getContext('2d');
+            ctx.fillStyle = saver.id === 'none' ? choice : '#000';
+            ctx.fillRect(0, 0, saverScreen.width, saverScreen.height);
+            // 只在这一页显示时播放小预览
+            if (saver.id !== 'none' && !saverPanel.hidden) stopPreview = runScreenSaver(saver.id, saverScreen);
+        }
+
+        const saverPanel = createEl('div', 'display-page');
+        saverPanel.append(saverMonitor, saverLabel, saverList, waitRow);
+
+        // ---------- 标签页 ----------
+        const tabs = createEl('div', 'tabs display-tabs');
+        const strip = createEl('div', 'tab-strip');
+        const panel = createEl('div', 'tab-panel');
+        const pages = { background: backgroundPanel, saver: saverPanel };
+        const tabButtons = {};
+        [['background', '&Background'], ['saver', '&Screen Saver']].forEach(function (spec) {
+            const button = createEl('button', 'tab');
+            button.type = 'button';
+            button.appendChild(menuLabel(spec[1]));
+            button.addEventListener('click', function () { showTab(spec[0]); });
+            tabButtons[spec[0]] = button;
+            strip.appendChild(button);
+        });
+        panel.append(backgroundPanel, saverPanel);
+        tabs.append(strip, panel);
+
+        function showTab(key) {
+            Object.keys(pages).forEach(function (k) {
+                pages[k].hidden = k !== key;
+                tabButtons[k].classList.toggle('active', k === key);
+            });
+            updateSaver();
+        }
+
         function apply() {
             applyColor(choice);
             try { localStorage.setItem(COLOR_KEY, choice); } catch (error) { /* 无痕模式等：只在本次生效 */ }
+            saveScreenSaver({ id: saver.id, wait: saver.wait });
+            document.dispatchEvent(new Event('screensaverchange'));
         }
 
-        const panel = createEl('div', 'dialog-panel');
-        panel.append(monitor, label, list);
-        content.append(panel, dialogButtons([
+        win.beforeClose = function () {
+            if (stopPreview) stopPreview();
+            return true;
+        };
+        content.append(tabs, dialogButtons([
             { label: 'OK', primary: true, action: function () { apply(); closeWindow(win); } },
             { label: 'Cancel', action: function () { closeWindow(win); } },
             { label: 'Apply', action: apply }
         ]));
         update();
         openWindow(win);
+        showTab('background');
     }
 
     // 开始菜单 Settings → Display Properties

@@ -68,6 +68,25 @@ const ZH = {
     'Untitled - Notepad': '无标题 - 记事本', 'Untitled': '无标题', 'Save As': '另存为', 'Find': '查找',
     'All on itch.io': 'itch.io 上的全部作品', 'Open My Projects Folder': '打开“我的项目”文件夹',
 
+    // ---------- 开始菜单：Documents / Find / Run / Sounds ----------
+    '&Documents': '文档(&D)', '&Find...': '查找(&F)...', '&Run...': '运行(&R)...', 'Sounds': '声音',
+    'Clear Documents': '清除文档列表', 'Programs': '程序',
+    'Find: All Files': '查找: 所有文件', '&Named:': '名称(&N):', 'Find Now': '开始查找', 'New Search': '新搜索',
+    '&New Search': '新搜索(&N)', 'In Folder': '所在文件夹', 'Type a name to search.': '输入名称开始搜索。',
+    'Looks in Programs, My Projects, Notepad files, GitHub repositories and Bilibili videos.': '在程序、我的项目、记事本文件、GitHub 仓库和 Bilibili 视频中查找。',
+    'Text Document': '文本文档', 'Video': '视频',
+    'Run': '运行', '&Open:': '打开(&O):', 'Browse...': '浏览...',
+    'Type the name of a program, project or file, or an Internet address, and Levy95 will open it for you.': '请输入程序、项目或文件的名称，或者网址，Levy95 将为你打开它。',
+    '&Background': '背景(&B)', '&Screen Saver': '屏幕保护程序(&S)', '&Wait:': '等待(&W):', 'minutes': '分钟',
+    'Pre&view': '预览(&V)', '(None)': '（无）', 'Flying Bunnies': '飞翔的兔子', 'Project Slideshow': '作品幻灯片',
+    'Sounds Properties': '声音 属性', 'Play system sounds': '播放系统声音', 'Events:': '事件:', 'Preview': '试听',
+    'Levy95 can play a short sound when it starts, shows a message or shuts down. Sounds are off until you turn them on here.':
+        'Levy95 可以在启动、弹出提示和关机时播放一小段声音。在这里打开之前，声音一直是关闭的。',
+    'Start Levy95': '启动 Levy95', 'Asterisk': '星号', 'Exclamation': '感叹号', 'Exit Levy95': '退出 Levy95',
+    'Starting Levy95...': '正在启动 Levy95...', 'NEW': '新',
+    'Open on &itch.io': '在 itch.io 上打开(&I)', 'View &Source on GitHub': '在 GitHub 上查看源码(&S)',
+    'Show in My &Projects': '在“我的项目”中显示(&P)', 'Also on itch.io': '也发布在 itch.io', 'Source on GitHub': 'GitHub 上的源码',
+
     // ---------- My Projects 分类文件夹 ----------
     'Games': '游戏', 'Tools': '工具', 'Websites': '网站', 'Archive': '归档',
     'Things to play.': '可以玩的东西。', 'Things to make or do something with.': '用来做点什么的工具。',
@@ -176,6 +195,10 @@ const ZH = {
 const ZH_PATTERNS = [
     [/^(\d+) object\(s\)$/, function (m, n) { return n + ' 个对象'; }],
     [/^Open on (.+)$/, function (m, place) { return '在 ' + place + ' 上打开'; }],
+    [/^(\d+) file\(s\) found$/, function (m, n) { return '找到 ' + n + ' 个文件'; }],
+    [/^Cannot find '(.+)'\. Make sure you typed the name correctly, and then try again\. To search for it, click Browse\.$/,
+        function (m, name) { return '找不到“' + name + '”。请确认名称输入正确，然后重试。要搜索它，请单击“浏览”。'; }],
+    [/^Released (\d{4}-\d\d-\d\d)$/, function (m, date) { return '发布于 ' + date; }],
     [/^Synced (.+)$/, function (m, date) { return '同步于 ' + date; }],
     [/^Updated (\d{4}-\d\d-\d\d)$/, function (m, date) { return '更新于 ' + date; }],
     [/^(\d+) language\(s\)$/, function (m, n) { return n + ' 种语言'; }],

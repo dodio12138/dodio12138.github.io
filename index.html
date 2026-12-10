@@ -241,6 +241,14 @@
                     <li class="start-menu-empty">(Loading...)</li>
                 </ul>
             </li>
+            <!-- Documents：最近打开过的网页和 Notepad 文件，存在访客的浏览器里（见 startmenu.js） -->
+            <li class="start-menu-item has-submenu" role="menuitem">
+                <img src="res/icon/32/documents.png" alt="">
+                <span class="label"><u>D</u>ocuments</span>
+                <ul id="start-documents" class="start-submenu" role="menu">
+                    <li class="start-menu-empty">(Empty)</li>
+                </ul>
+            </li>
             <!-- Links：不是作品的地方（工作室、博客、合集、社交账号）；应用在 Programs，作品在 My Projects -->
             <li class="start-menu-item has-submenu" role="menuitem">
                 <img src="res/icon/32/folder-links.png" alt="">
@@ -306,7 +314,19 @@
                         <img src="res/icon/16/globe.png" alt="">
                         <span class="label">Regional Settings</span>
                     </li>
+                    <li class="start-menu-item" role="menuitem" data-action="sounds">
+                        <img src="res/icon/16/speaker.png" alt="">
+                        <span class="label">Sounds</span>
+                    </li>
                 </ul>
+            </li>
+            <li class="start-menu-item" role="menuitem" data-action="find">
+                <img src="res/icon/32/find.png" alt="">
+                <span class="label"><u>F</u>ind...</span>
+            </li>
+            <li class="start-menu-item" role="menuitem" data-action="run">
+                <img src="res/icon/32/run.png" alt="">
+                <span class="label"><u>R</u>un...</span>
             </li>
             <li class="start-menu-separator" role="separator"></li>
             <li class="start-menu-item" role="menuitem" data-action="shutdown">
@@ -337,6 +357,9 @@
     <script src="src/js/bilibili.js" defer></script>
     <script src="src/js/mypc.js" defer></script>
     <script src="src/js/recyclebin.js" defer></script>
+    <script src="src/js/find.js" defer></script>
+    <script src="src/js/screensaver.js" defer></script>
+    <script src="src/js/startup.js" defer></script>
     <script src="src/js/startmenu.js" defer></script>
     <script src="src/js/clock.js" defer></script>
 </body>
