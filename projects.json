@@ -22,15 +22,6 @@
             "github": "https://github.com/dodio12138/Block-the-Bot"
         },
         {
-            "name": "Naiwa Gothic Tarot",
-            "category": "games",
-            "year": 2026,
-            "description": "A gothic tarot card draw starring Naiwa: draw a card and see what fate says.",
-            "url": "https://dodio12138.github.io/naiwa-gothic-tarot/",
-            "icon": "naiwa-tarot",
-            "github": "https://github.com/dodio12138/naiwa-gothic-tarot"
-        },
-        {
             "name": "Edit Duel",
             "category": "games",
             "itch": "https://dodio12138.itch.io/edit-duel"
@@ -91,6 +82,15 @@
             "category": "tools",
             "year": 2026,
             "itch": "https://dodio12138.itch.io/cloud-generator"
+        },
+        {
+            "name": "Naiwa Gothic Tarot",
+            "category": "tools",
+            "year": 2026,
+            "description": "A gothic tarot card draw starring Naiwa: draw a card and see what fate says.",
+            "url": "https://dodio12138.github.io/naiwa-gothic-tarot/",
+            "icon": "naiwa-tarot",
+            "github": "https://github.com/dodio12138/naiwa-gothic-tarot"
         },
         {
             "name": "Penfall",
