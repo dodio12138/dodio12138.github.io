@@ -147,10 +147,25 @@ function appForUrl(url) {
 
 // 站内统一入口：属于某个应用的网址交给该应用（应用会收到这个网址，可定位到具体项目/视频），
 // 其余在 Levy Browser 窗口中打开
+// 不允许被嵌入、也没有对应桌面应用的网站（开始菜单 Links 里的社交账号）：
+// 直接在真正的浏览器新标签页打开，省掉 Levy Browser 的“无法显示”那一页
+const EXTERNAL_HOSTS = ['dribbble.com', 'deviantart.com', 'steamcommunity.com'];
+
+function isExternalUrl(url) {
+    try {
+        const host = new URL(url, location.href).hostname.replace(/^www\./, '');
+        return EXTERNAL_HOSTS.indexOf(host) !== -1;
+    } catch (error) {
+        return false;
+    }
+}
+
 function openUrl(url) {
     const app = appForUrl(url);
     if (app) {
         DesktopActions[app](url);
+    } else if (isExternalUrl(url)) {
+        openExternal(url);
     } else {
         browserwin(url);
     }

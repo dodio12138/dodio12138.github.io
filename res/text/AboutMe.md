@@ -75,6 +75,9 @@ how I pick projects.
 - itch.io: [dodio12138.itch.io](https://dodio12138.itch.io/)
 - Bilibili: [space.bilibili.com/12027943](https://space.bilibili.com/12027943)
 - Instagram: [@dodio_12138](https://www.instagram.com/dodio_12138/)
+- Dribbble: [dribbble.com/Dodio12138](https://dribbble.com/Dodio12138)
+- DeviantArt: [deviantart.com/dodio12138](https://www.deviantart.com/dodio12138)
+- Steam: [Dodio](https://steamcommunity.com/profiles/76561198806925309/)
 - Blog: [dodio12138.github.io/blog](https://dodio12138.github.io/blog/)
 
 ---
@@ -172,6 +175,9 @@ Curious first, practical second, never quite done.
 - itch.io：[dodio12138.itch.io](https://dodio12138.itch.io/)
 - B 站：[space.bilibili.com/12027943](https://space.bilibili.com/12027943)
 - Instagram：[@dodio_12138](https://www.instagram.com/dodio_12138/)
+- Dribbble：[dribbble.com/Dodio12138](https://dribbble.com/Dodio12138)
+- DeviantArt：[deviantart.com/dodio12138](https://www.deviantart.com/dodio12138)
+- Steam：[Dodio](https://steamcommunity.com/profiles/76561198806925309/)
 - 博客：[dodio12138.github.io/blog](https://dodio12138.github.io/blog/)
 
 ---
