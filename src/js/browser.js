@@ -100,8 +100,8 @@ function createBrowser() {
     let loading = false;
     let idleStatus = 'Done';
     let progressTimer = null;
-    let projectList = null;  // Favorites 菜单用，提前加载好
-    loadProjects().then(function (list) { projectList = list; }).catch(function () {});
+    let catalog = null;  // Favorites 菜单用，提前加载好
+    loadCatalog().then(function (data) { catalog = data; }).catch(function () {});
 
     // ---------- 工具栏 ----------
     const toolbar = createEl('div', 'browser-band browser-toolbar');
@@ -270,13 +270,20 @@ function createBrowser() {
         const favorites = createEl('div', 'browser-links');
         BROWSER_FAVORITES.forEach(function (link) { favorites.appendChild(linkItem(link)); });
 
-        const projects = createEl('div', 'browser-links');
+        // 主页只列出 Archive 以外的分类，每个分类一个小标题
+        const projects = createEl('div');
         projects.appendChild(createEl('p', 'browser-muted', 'Loading projects...'));
-        loadProjects()
-            .then(function (list) {
-                projects.replaceChildren(...list.map(function (project) {
-                    return linkItem({ title: project.name, url: project.url, icon: projectIcon(project, 16), desc: project.description });
-                }));
+        loadCatalog()
+            .then(function (data) {
+                const groups = [];
+                data.categories.filter(function (category) { return category.id !== 'archive'; }).forEach(function (category) {
+                    const links = createEl('div', 'browser-links');
+                    projectsIn(data, category.id).forEach(function (project) {
+                        links.appendChild(linkItem({ title: project.name, url: project.url, icon: projectIcon(project, 16), desc: project.description }));
+                    });
+                    groups.push(createEl('h3', 'browser-group', category.name), links);
+                });
+                projects.replaceChildren(...groups);
             })
             .catch(function () {
                 projects.replaceChildren(createEl('p', 'browser-muted', 'Projects are unavailable right now.'));
@@ -561,8 +568,11 @@ function createBrowser() {
     }
 
     function favoritesMenu() {
-        const projectItems = projectList ? projectList.map(function (project) {
-            return { label: project.name, icon: projectIcon(project, 16), action: function () { navigate(project.url); } };
+        // 和 My Projects 一样按分类分子菜单
+        const projectItems = catalog ? catalog.categories.map(function (category) {
+            return { label: category.name, icon: icon16(category.icon), items: projectsIn(catalog, category.id).map(function (project) {
+                return { label: project.name, icon: projectIcon(project, 16), action: function () { navigate(project.url); } };
+            }) };
         }) : [{ label: '(Unavailable)', disabled: true }];
         return favoritesItems().concat(['-', { label: '&My Projects', icon: icon16('folder'), items: projectItems }]);
     }

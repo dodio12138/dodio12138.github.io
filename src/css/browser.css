@@ -361,6 +361,18 @@
     padding: 14px 24px 4px;
 }
 
+/* 首页 My Projects 的分类小标题 */
+.browser-group {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: bold;
+}
+
+.browser-group:first-child {
+    margin-top: 0;
+}
+
 .browser-links {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));

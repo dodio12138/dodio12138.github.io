@@ -81,8 +81,9 @@
 }
 
 /* 各窗口的列宽 */
-.projects-col-name { width: 30%; }
-.projects-col-description { width: 50%; }
+.projects-col-name { width: 28%; }
+.projects-col-description { width: 40%; }
+.projects-col-year { width: 12%; }
 .projects-col-type { width: 20%; }
 
 .github-col-name { width: 24%; }
@@ -378,6 +379,51 @@
 
 /* ---------- 文件夹 Web 视图（My Projects） ---------- */
 
+/* 工具栏：Up 按钮 + 只读地址栏 */
+.folder-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin: 0 2px 2px;
+    padding: 2px;
+}
+
+.folder-up {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0 8px 0 4px;
+}
+
+.folder-up:disabled img {
+    filter: grayscale(1) opacity(0.45) drop-shadow(1px 1px 0 var(--ButtonHilight));
+}
+
+.folder-address-label {
+    color: var(--ButtonText);
+}
+
+.folder-address {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 4px;
+    background: var(--Window);
+    box-shadow: var(--bevel-sunken);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.folder-address-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .folder-body {
     flex: 1;
     min-height: 0;
@@ -432,6 +478,21 @@
 .folder-side-type,
 .folder-side-hint {
     color: var(--GrayText);
+}
+
+.folder-side-links {
+    margin-top: 4px;
+}
+
+.folder-side-links .folder-side-hint {
+    margin-bottom: 4px;
+}
+
+.folder-side-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
 }
 
 @media (max-width: 520px) {

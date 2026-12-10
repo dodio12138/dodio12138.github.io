@@ -68,6 +68,19 @@ const ZH = {
     'Untitled - Notepad': '无标题 - 记事本', 'Untitled': '无标题', 'Save As': '另存为', 'Find': '查找',
     'All on itch.io': 'itch.io 上的全部作品', 'Open My Projects Folder': '打开“我的项目”文件夹',
 
+    // ---------- My Projects 分类文件夹 ----------
+    'Games': '游戏', 'Tools': '工具', 'Websites': '网站', 'Archive': '归档',
+    'Things to play.': '可以玩的东西。', 'Things to make or do something with.': '用来做点什么的工具。',
+    'Sites to read and browse.': '可以阅读和浏览的网站。', 'Older experiments, kept for the record.': '早年的小实验，留作纪念。',
+    'File Folder': '文件夹', 'Web Game': '网页游戏', 'Web App': '网页应用', 'Web Page': '网页',
+    'itch.io Page': 'itch.io 页面', 'GitHub Repository': 'GitHub 仓库', 'Application': '应用程序',
+    'Up': '向上', 'Up One Level': '向上一级', '&Up One Level': '向上一级(&U)', 'Open Folder': '打开文件夹',
+    'Year': '年份', 'Available on:': '发布于：', 'Website': '网站',
+    'Everything I made, sorted into folders.': '我做的所有东西，按文件夹分类。',
+    'Double-click a folder to open it.': '双击文件夹即可打开。',
+    'Everything I made, one entry per work, whichever platform it is on.': '我做的所有作品，不论发布在哪个平台，每个作品一项。',
+    'Edit projects.json to change this list; new itch.io releases are added automatically.': '修改 projects.json 可以调整列表；itch.io 上新发布的作品会自动加入。',
+
     // ---------- 桌面图标提示 ----------
     'Click here to begin.': '单击这里开始。',
     'Every link opens here.': '所有链接都在这里打开。',
@@ -162,6 +175,7 @@ const ZH = {
 // 带数字、名字的动态文字
 const ZH_PATTERNS = [
     [/^(\d+) object\(s\)$/, function (m, n) { return n + ' 个对象'; }],
+    [/^Open on (.+)$/, function (m, place) { return '在 ' + place + ' 上打开'; }],
     [/^Synced (.+)$/, function (m, date) { return '同步于 ' + date; }],
     [/^Updated (\d{4}-\d\d-\d\d)$/, function (m, date) { return '更新于 ' + date; }],
     [/^(\d+) language\(s\)$/, function (m, n) { return n + ' 种语言'; }],

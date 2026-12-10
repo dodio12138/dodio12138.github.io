@@ -196,38 +196,104 @@ function formatCount(n) {
     return Number(n || 0).toLocaleString('en-US');
 }
 
-// ---------- 我的项目（projects.json，手动维护） ----------
+// ---------- 我的项目（projects.json + itch.io 数据） ----------
+// 每个作品只占一项，按 category 分进文件夹（Games / Tools / Websites / Archive）。
+// projects.json 写分类、顺序、说明和各平台地址（url 网页版 / itch / github）；
+// data/itch.json 里对不上任何一项的作品（新发布的）自动加到对应分类最前面。
 // My Projects 窗口、开始菜单、浏览器主页和收藏夹共用这一份数据。
 
-let projectsPromise = null;
+let catalogPromise = null;
 
-function loadProjects() {
-    if (!projectsPromise) {
-        projectsPromise = fetch('projects.json')
-            .then(function (response) {
-                if (!response.ok) throw new Error('projects.json: HTTP ' + response.status);
-                return response.json();
-            })
-            .then(function (data) { return data.projects; })
+function sameUrl(a, b) {
+    const clean = function (url) { return String(url || '').toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, ''); };
+    return Boolean(a && b) && clean(a) === clean(b);
+}
+
+function loadCatalog() {
+    if (!catalogPromise) {
+        const projectsFile = fetch('projects.json').then(function (response) {
+            if (!response.ok) throw new Error('projects.json: HTTP ' + response.status);
+            return response.json();
+        });
+        // itch.io 数据只是补充：读不到时照样显示 projects.json
+        const itchFile = loadData('itch').catch(function () { return { items: [] }; });
+        catalogPromise = Promise.all([projectsFile, itchFile])
+            .then(function (files) { return buildCatalog(files[0], files[1].items || []); })
             .catch(function (error) {
-                projectsPromise = null; // 失败后允许重试
+                catalogPromise = null; // 失败后允许重试
                 throw error;
             });
     }
-    return projectsPromise;
+    return catalogPromise;
 }
 
-// 项目类型由链接决定：属于桌面应用的网址 → 应用；GitHub 仓库 → 仓库；其余 → 网页
+function buildCatalog(data, itchItems) {
+    const categories = data.categories || [];
+    const projects = (data.projects || []).map(function (project) { return Object.assign({}, project); });
+    const added = [];
+    itchItems.forEach(function (game) {
+        const match = projects.find(function (project) { return sameUrl(project.itch, game.url); });
+        if (match) {
+            if (!match.description) match.description = game.text || '';
+            if (!match.cover) match.cover = game.cover;
+            if (game.studio) match.studio = game.studio;
+            return;
+        }
+        added.push({
+            name: game.title,
+            category: game.kind === 'tool' ? 'tools' : 'games',
+            description: game.text || '',
+            itch: game.url,
+            cover: game.cover,
+            studio: game.studio
+        });
+    });
+    // 新发布的作品排在所属分类最前面
+    const all = added.concat(projects).map(function (project) {
+        project.url = project.url || project.itch || project.github;
+        project.description = project.description || '';
+        if (!categories.some(function (c) { return c.id === project.category; })) project.category = categories.length ? categories[0].id : '';
+        return project;
+    });
+    return {
+        categories: categories,
+        projects: categories.reduce(function (list, category) {
+            return list.concat(all.filter(function (project) { return project.category === category.id; }));
+        }, [])
+    };
+}
+
+function loadProjects() {
+    return loadCatalog().then(function (catalog) { return catalog.projects; });
+}
+
+function projectsIn(catalog, categoryId) {
+    return catalog.projects.filter(function (project) { return project.category === categoryId; });
+}
+
+// 项目类型和图标由主链接决定：桌面应用的网址 → 应用；自己的网页 → 网页；itch.io → itch；GitHub → 仓库
+const PROJECT_WEB_TYPES = { games: 'Web Game', tools: 'Web App' };
+
 function projectKind(project) {
     const app = appForUrl(project.url);
     if (app && app !== 'github') return { type: 'Application', icon: app === 'meterminal' ? 'console' : app };
     if (/github\.com\//i.test(project.url)) return { type: 'GitHub Repository', icon: 'github' };
-    return { type: 'Web Page', icon: 'web-file' };
+    if (/\.itch\.io\//i.test(project.url)) return { type: 'itch.io Page', icon: 'itch' };
+    return { type: PROJECT_WEB_TYPES[project.category] || 'Web Page', icon: project.icon || 'web-file' };
 }
 
 function projectIcon(project, size) {
     const name = projectKind(project).icon;
     return size === 32 ? icon32(name) : icon16(name);
+}
+
+// 作品在其他平台的地址（详情面板的 "Also on"、右键菜单）
+function projectLinks(project) {
+    const links = [];
+    if (project.url !== project.itch && project.url !== project.github && project.url) links.push({ label: 'Website', url: project.url, icon: 'web-file' });
+    if (project.itch) links.push({ label: 'itch.io', url: project.itch, icon: 'itch' });
+    if (project.github) links.push({ label: 'GitHub', url: project.github, icon: 'github' });
+    return links;
 }
 
 // ---------- 应用注册表 ----------
@@ -238,7 +304,7 @@ const DesktopActions = {
     github: function (url) { githubwin(url); },
     itch: function (url) { itchwin(url); },
     bilibili: function (url) { bilibiliwin(url); },
-    projects: function () { projectswin(); },
+    projects: function (folder) { projectswin(folder); },
     notepad: function () { notepadwin(); },
     aboutme: function () { notepadwin('AboutMe.md'); },
     meterminal: function () { meterminalwin(); },
@@ -254,7 +320,8 @@ function runDesktopItem(element) {
     if (href) {
         openUrl(href);
     } else if (action && DesktopActions[action]) {
-        DesktopActions[action]();
+        // data-arg：传给应用的参数（例如开始菜单让 My Projects 直接打开某个分类）
+        DesktopActions[action](element.getAttribute('data-arg') || undefined);
     }
 }
 

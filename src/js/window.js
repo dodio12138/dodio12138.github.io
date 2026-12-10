@@ -395,13 +395,16 @@ function aboutDialog(id, title, icon, lines) {
     openWindow(win);
 }
 
-// 更新窗口标题（标题栏 + 任务栏按钮）
-function setWindowTitle(win, title) {
+// 更新窗口标题（标题栏 + 任务栏按钮）；icon 可选，同时换掉两处的图标
+function setWindowTitle(win, title, icon) {
     win.querySelector('.windows-title').textContent = title;
+    if (icon) win.querySelector('.window-icon').src = icon;
     const button = taskButtonOf(win.id);
     if (button) {
         button.title = title;
         button.querySelector('span').textContent = title;
+        const buttonIcon = button.querySelector('img');
+        if (icon && buttonIcon) buttonIcon.src = icon;
     }
 }
 

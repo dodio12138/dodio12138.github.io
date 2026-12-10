@@ -1,36 +1,59 @@
-// My Projects 窗口：Win98 文件夹“Web 视图”——左侧标题与选中项目的说明，右侧大图标 / 详细信息视图。
-// 数据来自 projects.json（loadProjects），双击用 openUrl 打开（网页进浏览器，应用和仓库交给对应应用）。
+// My Projects 窗口：Win98 文件夹“Web 视图”——左侧标题与选中项的说明，右侧大图标 / 详细信息视图。
+// 顶层是分类文件夹（Games / Tools / Websites / Archive），双击进入；Backspace 或工具栏 Up 返回上一级。
+// 数据来自 loadCatalog()（projects.json + itch.io），作品双击用 openUrl 打开
+// （网页进浏览器，应用和仓库交给对应应用）。
 
 let projectsInstance = null;
 
-function projectswin() {
+// folder：要直接打开的分类 id（开始菜单的 "Open Folder" 传入）
+function projectswin(folder) {
     if (projectsInstance && projectsInstance.isConnected) {
         focusWindow(projectsInstance);
+        if (folder) projectsInstance.openFolder(folder);
         return;
     }
-    projectsInstance = createProjects();
+    projectsInstance = createProjects(folder);
 }
 
-function createProjects() {
-    const win = createWindow('projectswin', 560, 380, 'My Projects', icon16('folder'), { minWidth: 360, minHeight: 220 });
+function createProjects(startFolder) {
+    const win = createWindow('projectswin', 600, 400, 'My Projects', icon16('folder'), { minWidth: 360, minHeight: 220 });
     const content = win.querySelector('.wincontent');
     content.classList.add('app-wincontent');
 
-    let projects = [];
+    let catalog = null;
+    let folder = null;      // 当前分类；null 为顶层
     let view = 'icons';
-    let selected = null;
+    let selected = null;    // 选中的项：{ folder: category } 或 { project: project }
+
+    // ---------- 工具栏：Up + 地址 ----------
+    const toolbar = createEl('div', 'folder-toolbar');
+    const upButton = createEl('button', 'btn folder-up');
+    upButton.type = 'button';
+    upButton.title = 'Up One Level';
+    const upIcon = createEl('img');
+    upIcon.src = icon16('folder-up');
+    upIcon.alt = '';
+    upButton.append(upIcon, createEl('span', '', 'Up'));
+    upButton.addEventListener('click', function () { goUp(); });
+    const addressLabel = createEl('span', 'folder-address-label', 'Address');
+    const address = createEl('div', 'folder-address');
+    const addressIcon = createEl('img');
+    addressIcon.alt = '';
+    const addressText = createEl('span', 'folder-address-text');
+    address.append(addressIcon, addressText);
+    toolbar.append(upButton, addressLabel, address);
 
     // ---------- 左侧 Web 视图面板 ----------
     const side = createEl('div', 'folder-side');
     const sideIcon = createEl('img', 'folder-side-icon');
-    sideIcon.src = icon32('folder');
     sideIcon.alt = '';
-    const sideTitle = createEl('h2', 'folder-side-title', 'My Projects');
+    const sideTitle = createEl('h2', 'folder-side-title');
     const sideRule = createEl('div', 'folder-side-rule');
     const sideBody = createEl('div', 'folder-side-body');
     side.append(sideIcon, sideTitle, sideRule, sideBody);
 
     const pane = createEl('div', 'app-pane white');
+    pane.tabIndex = 0;
     pane.appendChild(createEl('p', 'app-message', 'Loading projects...'));
 
     const body = createEl('div', 'folder-body');
@@ -43,8 +66,8 @@ function createProjects() {
     const menubar = createMenuBar([
         { label: '&File', items: function () {
             return [
-                { label: '&Open', bold: true, disabled: !selected, action: function () { openUrl(selected.url); } },
-                { label: 'Open in New &Tab', disabled: !selected, action: function () { openExternal(selected.url); } },
+                { label: '&Open', bold: true, disabled: !selected, action: function () { openItem(selected); } },
+                { label: 'Open in New &Tab', disabled: !(selected && selected.project), action: function () { openExternal(selected.project.url); } },
                 '-',
                 { label: '&Close', action: function () { closeWindow(win); } }
             ];
@@ -55,85 +78,206 @@ function createProjects() {
                 { label: '&Details', checked: view === 'details', radio: true, action: function () { setView('details'); } }
             ];
         } },
+        { label: '&Go', items: function () {
+            const folders = catalog ? catalog.categories.map(function (category) {
+                return { label: t(category.name), icon: icon16(category.icon), checked: folder === category, radio: true, action: function () { openFolder(category.id); } };
+            }) : [];
+            return [
+                { label: '&Up One Level', shortcut: 'Backspace', disabled: !folder, action: goUp },
+                { label: '&My Projects', icon: icon16('folder'), checked: !folder, radio: true, action: function () { openFolder(null); } },
+                '-'
+            ].concat(folders);
+        } },
         { label: '&Help', items: function () {
             return [{ label: '&About My Projects', action: function () {
                 aboutDialog('projectsabout', 'My Projects', icon32('folder'), [
-                    'Things I made in my spare time.',
-                    'Edit projects.json to change this list.'
+                    'Everything I made, one entry per work, whichever platform it is on.',
+                    'Edit projects.json to change this list; new itch.io releases are added automatically.'
                 ]);
             } }];
         } }
     ]);
 
-    content.append(menubar, body, status);
+    content.append(menubar, toolbar, body, status);
+
+    // ---------- 数据 ----------
+    function categoryById(id) {
+        return catalog.categories.find(function (category) { return category.id === id; }) || null;
+    }
+
+    function itemsHere() {
+        if (!folder) return catalog.categories.map(function (category) { return { folder: category }; });
+        return projectsIn(catalog, folder.id).map(function (project) { return { project: project }; });
+    }
+
+    function countText(n) {
+        return n + ' object(s)';
+    }
+
+    // 分类名、说明和类型是界面文字，作品内容不翻译；列表和图标区在 I18N_SKIP 里，所以这里显式 t()
+    function itemName(item) {
+        return item.folder ? t(item.folder.name) : item.project.name;
+    }
+
+    function itemDescription(item) {
+        if (item.folder) return t(item.folder.description || '');
+        return item.project.description;
+    }
+
+    function itemType(item) {
+        return t(item.folder ? 'File Folder' : projectKind(item.project).type);
+    }
+
+    function itemIcon(item, size) {
+        if (item.folder) return size === 32 ? icon32(item.folder.icon) : icon16(item.folder.icon);
+        return projectIcon(item.project, size);
+    }
+
+    // ---------- 导航 ----------
+    function openFolder(id) {
+        if (!catalog) {
+            startFolder = id;
+            return;
+        }
+        folder = id ? categoryById(id) : null;
+        selected = null;
+        const title = folder ? t(folder.name) : 'My Projects';
+        const icon = folder ? folder.icon : 'folder';
+        setWindowTitle(win, title, icon16(icon));
+        addressIcon.src = icon16(icon);
+        addressText.textContent = folder ? t('My Projects') + '\\' + t(folder.name) : 'My Projects';
+        sideIcon.src = icon32(icon);
+        sideTitle.textContent = title;
+        upButton.disabled = !folder;
+        render();
+        renderSide();
+        statusMain.textContent = countText(itemsHere().length);
+    }
+    win.openFolder = openFolder;
+
+    function goUp() {
+        if (folder) openFolder(null);
+    }
+
+    function openItem(item) {
+        if (!item) return;
+        if (item.folder) openFolder(item.folder.id);
+        else openUrl(item.project.url);
+    }
+
+    // ---------- 左侧面板 ----------
+    function sideLink(link) {
+        const a = createEl('a', 'folder-side-link');
+        a.href = link.url;
+        const img = createEl('img');
+        img.src = icon16(link.icon);
+        img.alt = '';
+        a.append(img, createEl('span', '', link.label));
+        return a;
+    }
 
     function renderSide() {
         if (!selected) {
+            const hint = folder ? t(folder.description || '') : 'Everything I made, sorted into folders.';
             sideBody.replaceChildren(
-                createEl('p', '', 'Things I made in my spare time.'),
-                createEl('p', 'folder-side-hint', 'Select an item to view its description. Double-click to open it.')
+                createEl('p', '', hint || ''),
+                createEl('p', 'folder-side-hint', folder
+                    ? 'Select an item to view its description. Double-click to open it.'
+                    : 'Double-click a folder to open it.')
             );
             return;
         }
-        const kind = projectKind(selected);
-        sideBody.replaceChildren(
-            createEl('strong', 'folder-side-name', selected.name),
-            createEl('p', 'folder-side-type', kind.type),
-            createEl('p', '', selected.description)
-        );
+        if (selected.folder) {
+            sideBody.replaceChildren(
+                createEl('strong', 'folder-side-name', t(selected.folder.name)),
+                createEl('p', 'folder-side-type', 'File Folder'),
+                createEl('p', '', t(selected.folder.description || '')),
+                createEl('p', 'folder-side-hint', countText(projectsIn(catalog, selected.folder.id).length))
+            );
+            return;
+        }
+        const project = selected.project;
+        const parts = [
+            createEl('strong', 'folder-side-name', project.name),
+            createEl('p', 'folder-side-type', t(projectKind(project).type) + (project.year ? ' · ' + project.year : ''))
+        ];
+        if (project.description) parts.push(createEl('p', 'folder-side-desc', project.description));
+        if (project.studio) parts.push(createEl('p', 'folder-side-hint', project.studio));
+        const links = projectLinks(project);
+        if (links.length) {
+            const list = createEl('div', 'folder-side-links');
+            list.append(createEl('p', 'folder-side-hint', 'Available on:'));
+            links.forEach(function (link) { list.appendChild(sideLink(link)); });
+            parts.push(list);
+        }
+        sideBody.replaceChildren(...parts);
     }
 
-    function select(project, el) {
-        selected = project;
+    // ---------- 选择与右键 ----------
+    function select(item, el) {
+        selected = item;
         pane.querySelectorAll('.selected').forEach(function (node) { node.classList.remove('selected'); });
         if (el) el.classList.add('selected');
-        statusMain.textContent = project ? project.description : projects.length + ' object(s)';
+        statusMain.textContent = item ? (itemDescription(item) || itemName(item)) : countText(itemsHere().length);
         renderSide();
     }
 
-    function projectMenu(project) {
-        return [
-            { label: '&Open', bold: true, action: function () { openUrl(project.url); } },
+    function itemMenu(item) {
+        if (item.folder) {
+            return [{ label: '&Open', bold: true, action: function () { openFolder(item.folder.id); } }];
+        }
+        const project = item.project;
+        const items = [{ label: '&Open', bold: true, action: function () { openUrl(project.url); } }];
+        projectLinks(project).forEach(function (link) {
+            if (link.url !== project.url) {
+                items.push({ label: 'Open on ' + link.label, icon: icon16(link.icon), action: function () { openUrl(link.url); } });
+            }
+        });
+        items.push(
             { label: 'Open in New &Tab', action: function () { openExternal(project.url); } },
             '-',
             { label: '&Copy Link', disabled: !navigator.clipboard, action: function () { navigator.clipboard.writeText(project.url); } }
-        ];
+        );
+        return items;
     }
 
-    function bind(el, project) {
-        el.addEventListener('mousedown', function () { select(project, el); });
-        el.addEventListener('dblclick', function () { openUrl(project.url); });
+    function bind(el, item) {
+        el.addEventListener('mousedown', function () { select(item, el); });
+        el.addEventListener('dblclick', function () { openItem(item); });
         el.addEventListener('contextmenu', function (event) {
-            select(project, el);
-            openPopupMenu(projectMenu(project), event.clientX, event.clientY);
+            select(item, el);
+            openPopupMenu(itemMenu(item), event.clientX, event.clientY);
         });
     }
 
+    // ---------- 视图 ----------
     function renderIcons() {
         const grid = createEl('div', 'iconview');
-        projects.forEach(function (project) {
-            const item = createEl('div', 'iconview-item');
+        itemsHere().forEach(function (item) {
+            const el = createEl('div', 'iconview-item');
             const img = createEl('img');
-            img.src = projectIcon(project, 32);
+            img.src = itemIcon(item, 32);
             img.alt = '';
             // 只在驼峰处换行，避免把单词从中间截断
-            item.append(img, createEl('span', '', project.name.replace(/([a-z])([A-Z])/g, '$1​$2')));
-            item.title = project.description;
-            if (project === selected) item.classList.add('selected');
-            bind(item, project);
-            grid.appendChild(item);
+            el.append(img, createEl('span', '', itemName(item).replace(/([a-z])([A-Z])/g, '$1​$2')));
+            el.title = itemDescription(item);
+            bind(el, item);
+            grid.appendChild(el);
         });
         pane.replaceChildren(grid);
     }
 
     function renderDetails() {
+        const columns = folder
+            ? [['name', 'Name'], ['description', 'Description'], ['year', 'Year'], ['type', 'Type']]
+            : [['name', 'Name'], ['description', 'Description'], ['type', 'Type']];
         const table = createEl('table', 'listview');
         const colgroup = createEl('colgroup');
         const head = createEl('tr');
-        ['name', 'description', 'type'].forEach(function (key) {
-            colgroup.appendChild(createEl('col', 'projects-col-' + key));
+        columns.forEach(function (column) {
+            colgroup.appendChild(createEl('col', 'projects-col-' + column[0]));
             const th = createEl('th');
-            const button = createEl('button', '', key.charAt(0).toUpperCase() + key.slice(1));
+            const button = createEl('button', '', column[1]);
             button.type = 'button';
             th.appendChild(button);
             head.appendChild(th);
@@ -141,42 +285,63 @@ function createProjects() {
         const thead = createEl('thead');
         thead.appendChild(head);
         const tbody = createEl('tbody');
-        projects.forEach(function (project) {
+        itemsHere().forEach(function (item) {
             const tr = createEl('tr');
             const nameCell = createEl('td');
             const name = createEl('div', 'cell-name');
             const img = createEl('img');
-            img.src = projectIcon(project, 16);
+            img.src = itemIcon(item, 16);
             img.alt = '';
-            name.append(img, createEl('span', '', project.name));
+            name.append(img, createEl('span', '', itemName(item)));
             nameCell.appendChild(name);
-            tr.append(nameCell, createEl('td', 'muted', project.description), createEl('td', '', projectKind(project).type));
-            tr.title = project.description;
-            if (project === selected) tr.classList.add('selected');
-            bind(tr, project);
+            tr.append(nameCell, createEl('td', 'muted', item.folder ? countText(projectsIn(catalog, item.folder.id).length) : itemDescription(item)));
+            if (folder) tr.appendChild(createEl('td', '', item.project.year ? String(item.project.year) : ''));
+            tr.appendChild(createEl('td', '', itemType(item)));
+            tr.title = itemDescription(item);
+            bind(tr, item);
             tbody.appendChild(tr);
         });
         table.append(colgroup, thead, tbody);
         pane.replaceChildren(table);
     }
 
+    function render() {
+        if (view === 'details') renderDetails(); else renderIcons();
+    }
+
     function setView(next) {
         view = next;
-        if (view === 'details') renderDetails(); else renderIcons();
+        if (catalog) {
+            render();
+            select(null);
+        }
     }
 
     pane.addEventListener('mousedown', function (event) {
         if (!event.target.closest('.iconview-item, tbody tr')) select(null);
     });
 
-    openWindow(win);
-    renderSide();
+    // Backspace 返回上一级，Enter 打开选中项（与 Windows 资源管理器一致）
+    win.addEventListener('keydown', function (event) {
+        if (event.target.closest('input, textarea')) return;
+        if (event.key === 'Backspace' && folder) {
+            event.preventDefault();
+            goUp();
+        } else if (event.key === 'Enter' && selected) {
+            event.preventDefault();
+            openItem(selected);
+        }
+    });
 
-    loadProjects()
-        .then(function (list) {
-            projects = list;
-            setView(view);
-            select(null);
+    openWindow(win);
+    sideIcon.src = icon32('folder');
+    sideTitle.textContent = 'My Projects';
+    upButton.disabled = true;
+
+    loadCatalog()
+        .then(function (data) {
+            catalog = data;
+            openFolder(startFolder || null);
         })
         .catch(function (error) {
             pane.replaceChildren(createEl('p', 'app-message', 'Could not load projects. ' + error.message));

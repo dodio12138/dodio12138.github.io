@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is a static personal website served from the repository root. Entry pages live at `index.html` and `404.html`. Feature pages are under `src/page/`, JavaScript under `src/js/`, and styles under `src/css/`. Static assets are in `res/`, grouped by `fonts/`, `icon/`, and `img/`. Site metadata and PWA files live at the root: `manifest.json`, `sw.js`, `robots.txt`, `sitemap.xml`, and `projects.json` (the hand-maintained My Projects list). Generated app data lives in `data/` (see Automation below).
+This repository is a static personal website served from the repository root. Entry pages live at `index.html` and `404.html`. Feature pages are under `src/page/`, JavaScript under `src/js/`, and styles under `src/css/`. Static assets are in `res/`, grouped by `fonts/`, `icon/`, and `img/`. Site metadata and PWA files live at the root: `manifest.json`, `sw.js`, `robots.txt`, `sitemap.xml`, and `projects.json` (the hand-maintained My Projects catalog, see below). Generated app data lives in `data/` (see Automation below).
 
 The home page (`index.html`) is a Windows 95-style desktop built from these layers, loaded in this order:
 
@@ -52,7 +52,7 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 
 - Use `const`/`let`, never implicit globals, never string arguments to `setTimeout`/`setInterval`. Do not name variables `window` or `document`.
 - Each file exposes a small set of named globals (desktop apps are functions like `instagramwin()`); everything else stays inside a function or IIFE.
-- **Shared helpers live in `main.js`**: `asset(path)` for desktop asset URLs, `loadProjects()` (cached `projects.json` fetch), `projectKind()` / `projectIcon()` (type and icon from a project's URL), `openUrl(url)`, `openExternal(url)`, `isMobile`, and the `DesktopActions` registry. Desktop icons and Start menu items both trigger apps through `DesktopActions` via `data-action` / `data-href` attributes — do not add inline `onclick`/`ondblclick` handlers in HTML or JS.
+- **Shared helpers live in `main.js`**: `asset(path)` for desktop asset URLs, `loadCatalog()` / `loadProjects()` / `projectsIn()` (the My Projects catalog), `projectKind()` / `projectIcon()` / `projectLinks()` (type, icon and platform links of a project), `openUrl(url)`, `openExternal(url)`, `isMobile`, and the `DesktopActions` registry. Desktop icons and Start menu items both trigger apps through `DesktopActions` via `data-action` / `data-href` attributes — do not add inline `onclick`/`ondblclick` handlers in HTML or JS.
 - **All links open in Levy Browser.** Navigate with `openUrl(url)`, never `window.open` or `target="_blank"`; plain `<a href>` inside `#windows` is routed there automatically. `openExternal(url)` (a real new tab) is reserved for sites that refuse to be framed: the browser's fallback page and explicit menu items such as "Open on GitHub" or "Open in New Tab". To let another site of yours display inside the browser, add its host to `EMBEDDABLE_HOSTS` in `browser.js`. URLs that belong to a desktop app (MeTerminal, GitHub, itch.io, Bilibili) are listed in `URL_APPS` in `main.js`; `openUrl` and the browser open that app's window instead, passing the URL so the app can select the matching item.
 - Desktop icons open on double-click on desktop and on single tap on mobile.
 - **Menus** (right-click, menu bars, drop-down lists) always go through `menu.js`: `openPopupMenu(items, x, y)` and `createMenuBar(menus)`. Items are `'-'` or `{ label: '&Open', action, shortcut, disabled, checked, bold, icon, items }`; build them in a function at open time so disabled/checked state is current. Right-click handlers call `openPopupMenu` from a `contextmenu` listener; the browser's own context menu is suppressed globally except in text inputs.
@@ -64,6 +64,14 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 - Windows are always created with `createWindow(id, width, height, title, icon)` and appended with `openWindow(windowElement)`; app content goes into `.wincontent`. Change a title later with `setWindowTitle(windowElement, title)`.
 - **Interface language** lives in `i18n.js` (Start → Settings → Regional Settings; saved in the visitor's `localStorage`, applied after a reload). Write UI text in English; when you add a menu item, button, dialog or label, add its Chinese to `ZH` (menu labels keep the mnemonic as `文件(&F)`; strings with numbers or names go in `ZH_PATTERNS`). Content (project names, repo descriptions, Notepad text) is never translated; mark new content areas in `I18N_SKIP`.
 - Comments may be Chinese or English; keep them short and explain *why*.
+
+### Where things go: Programs, My Projects, Links
+
+- **Programs** (Start menu) holds only the apps built into this desktop, the ones that open a window here: Levy Browser, Notepad, MeTerminal, GitHub, itch.io, Bilibili, Instagram.
+- **My Projects** holds every work Levy made, one entry per work whichever platform it is on, in category folders (`categories` in `projects.json`: Games, Tools, Websites, Archive). The My Projects window, the Start menu's My Projects submenus, and Levy Browser's home page and Favorites all show this same catalog.
+- **Links** holds places that are not works: the studio site, the blog, the FunPages collection.
+- Each project in `projects.json` has `name`, `category`, optional `year`, `description`, `icon` (a 16/32 icon name for its own web page), and its addresses: `url` (its own web page), `itch`, `github`. Double-click opens `url`, else `itch`, else `github`; the others show as "Available on". Do not link private repositories.
+- `loadCatalog()` merges `data/itch.json` in: an itch.io work whose URL matches a project's `itch` fills in its missing description and cover; one that matches nothing (a new release) is added at the top of Games or Tools by its itch.io classification. GitHub repositories are never added automatically.
 
 ### HTML rules
 
