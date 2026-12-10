@@ -220,7 +220,9 @@ async function fetchItchApi(key, account = ACCOUNTS.itch) {
     const previous = (readJson(path.join(DATA_DIR, 'itch.json'), { items: [] }).items || [])
         .filter((g) => (account === ACCOUNTS.itchStudio) === Boolean(g.studio));
     const genreById = new Map(previous.map((g) => [String(g.id), g.genre]));
-    const games = (json.games || [])
+    // 账号下没有游戏时 API 返回的是空对象 {} 而不是空数组
+    const list = Array.isArray(json.games) ? json.games : Object.values(json.games || {});
+    const games = list
         .filter((g) => g.published)
         .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))
         .map((g) => ({
@@ -236,7 +238,7 @@ async function fetchItchApi(key, account = ACCOUNTS.itch) {
             platforms: itchPlatforms(g)
         }));
     // API 只返回自己上传或可编辑的游戏；之前从主页收录的合作游戏（API 里完全没有的）继续保留
-    const known = new Set((json.games || []).map((g) => String(g.id)));
+    const known = new Set(list.map((g) => String(g.id)));
     const extra = previous.filter((g) => !known.has(String(g.id)));
     return { profile: { url: `https://${account}.itch.io/` }, items: games.concat(extra) };
 }
