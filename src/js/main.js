@@ -179,6 +179,14 @@ function loadData(name) {
     return dataCache[name];
 }
 
+// 状态栏的同步日期：data/status.json 里每天的检查时间；没有时退回数据文件最后一次变化的时间
+function syncedText(name, data) {
+    return loadData('status')
+        .then(function (status) { return (status.checked && status.checked[name]) || data.updated; })
+        .catch(function () { return data.updated; })
+        .then(function (date) { return 'Synced ' + formatDate(date); });
+}
+
 function formatDate(iso) {
     const d = new Date(iso);
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());

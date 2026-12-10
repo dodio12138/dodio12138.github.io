@@ -415,7 +415,7 @@ function createGithub(initialUrl) {
                 createEl('span', '', (profile.bio ? profile.bio + '  ·  ' : '') + profile.publicRepos + ' repositories  ·  ' + profile.followers + ' followers')
             );
             header.replaceChildren(avatar, text);
-            statusUpdated.textContent = 'Updated ' + formatDate(data.updated);
+            syncedText('github', data).then(function (text) { statusUpdated.textContent = text; });
             select(null);
             render();
             if (tab === 'stats') renderStats();

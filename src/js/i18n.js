@@ -162,6 +162,8 @@ const ZH = {
 // 带数字、名字的动态文字
 const ZH_PATTERNS = [
     [/^(\d+) object\(s\)$/, function (m, n) { return n + ' 个对象'; }],
+    [/^Synced (.+)$/, function (m, date) { return '同步于 ' + date; }],
+    [/^Updated (\d{4}-\d\d-\d\d)$/, function (m, date) { return '更新于 ' + date; }],
     [/^(\d+) language\(s\)$/, function (m, n) { return n + ' 种语言'; }],
     [/^(.+): (\d+) repositories, (.+)$/, function (m, name, n, size) { return name + '：' + n + ' 个仓库，' + size; }],
     [/^(\d+) game\(s\)$/, function (m, n) { return n + ' 个作品'; }],

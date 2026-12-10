@@ -134,7 +134,7 @@ function createItch(initialUrl) {
             games = data.items;
             if (data.profile && data.profile.url) profileUrl = data.profile.url;
             if (data.studio && data.studio.url) studioUrl = data.studio.url;
-            statusUpdated.textContent = 'Updated ' + formatDate(data.updated);
+            syncedText('itch', data).then(function (text) { statusUpdated.textContent = text; });
             select(null);
             render();
             reveal(initialUrl);

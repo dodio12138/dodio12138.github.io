@@ -179,7 +179,7 @@ function createBilibili(initialUrl) {
         .then(function (data) {
             videos = data.items;
             if (data.profile && data.profile.url) spaceUrl = data.profile.url;
-            statusUpdated.textContent = 'Updated ' + formatDate(data.updated);
+            syncedText('bilibili', data).then(function (text) { statusUpdated.textContent = text; });
             select(null);
             render();
             reveal(initialUrl);

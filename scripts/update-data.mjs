@@ -69,12 +69,18 @@ function writeData(name, payload) {
     console.log(`[${name}] updated (${payload.items.length} items)`);
 }
 
+// 每个来源最近一次成功检查的时间。数据本身没变时文件不重写（updated 停在上次变化的日期），
+// 应用窗口状态栏显示的是这里的检查时间，所以每天都会写一次 status.json。
+const STATUS_FILE = path.join(DATA_DIR, 'status.json');
+const status = readJson(STATUS_FILE, { checked: {} });
+
 async function source(name, fetcher) {
     attempts++;
     try {
         const payload = await fetcher();
         if (!payload.items.length) throw new Error('no items returned');
         writeData(name, payload);
+        status.checked[name] = new Date().toISOString();
         return payload;
     } catch (error) {
         failures++;
@@ -289,7 +295,10 @@ async function fetchItchPage(account = ACCOUNTS.itch) {
             web: /class="web_flag"/.test(cell),
             platforms: ['windows8', 'tux', 'apple', 'android'].filter((p) => cell.includes(`icon-${p}`))
                 .map((p) => ({ windows8: 'Windows', tux: 'Linux', apple: 'macOS', android: 'Android' })[p])
-        })).filter((game) => game.id && game.title && game.url)
+        }))
+            .filter((game) => game.id && game.title && game.url)
+            // 主页的“精选”区会把同一个作品再列一次
+            .filter((game, i, all) => all.findIndex((other) => other.id === game.id) === i)
     };
 }
 
@@ -467,6 +476,10 @@ if (process.env.INSTAGRAM_TOKEN) {
     console.log('[instagram] skipped: INSTAGRAM_TOKEN is not set (see scripts/INSTAGRAM_SETUP.md)');
 }
 updateSitemap(github);
+if (failures < attempts) {
+    fs.writeFileSync(STATUS_FILE, JSON.stringify(status, null, 4) + '\n');
+    console.log('[status] checked: ' + Object.keys(status.checked).join(', '));
+}
 
 // 只有所有来源都失败时才让工作流报错（部分成功时照常提交成功的部分）
 if (failures === attempts) {
