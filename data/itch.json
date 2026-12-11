@@ -1,5 +1,5 @@
 {
-    "updated": "2026-11-25T03:26:40.570Z",
+    "updated": "2026-12-11T03:30:53.854Z",
     "profile": {
         "url": "https://dodio12138.itch.io/"
     },
@@ -13,6 +13,7 @@
             "genre": "",
             "kind": "game",
             "web": true,
+            "published": "2026-11-24",
             "platforms": [
                 "Windows",
                 "Linux",
@@ -28,6 +29,7 @@
             "genre": "",
             "kind": "tool",
             "web": true,
+            "published": "2026-11-21",
             "platforms": [
                 "Windows",
                 "Linux",
@@ -43,6 +45,7 @@
             "genre": "",
             "kind": "tool",
             "web": true,
+            "published": "2026-11-18",
             "platforms": []
         },
         {
@@ -54,6 +57,7 @@
             "genre": "",
             "kind": "game",
             "web": true,
+            "published": "2026-11-07",
             "platforms": [
                 "Windows",
                 "macOS"
@@ -68,6 +72,7 @@
             "genre": "Puzzle",
             "kind": "game",
             "web": true,
+            "published": "2026-11-07",
             "platforms": [
                 "Windows",
                 "Linux",
@@ -83,6 +88,7 @@
             "genre": "Puzzle",
             "kind": "game",
             "web": true,
+            "published": "2026-10-25",
             "platforms": []
         },
         {
@@ -94,6 +100,7 @@
             "genre": "Strategy",
             "kind": "game",
             "web": true,
+            "published": "2026-10-19",
             "platforms": []
         },
         {
@@ -105,6 +112,7 @@
             "genre": "",
             "kind": "tool",
             "web": true,
+            "published": "2023-08-14",
             "platforms": []
         },
         {
@@ -116,6 +124,7 @@
             "genre": "Platformer",
             "kind": "game",
             "web": true,
+            "published": "2023-06-24",
             "platforms": [
                 "Windows"
             ]
@@ -129,6 +138,7 @@
             "genre": "",
             "kind": "tool",
             "web": false,
+            "published": "2023-05-11",
             "platforms": [
                 "Windows"
             ]
@@ -142,6 +152,7 @@
             "genre": "",
             "kind": "tool",
             "web": false,
+            "published": "2023-04-24",
             "platforms": [
                 "Windows"
             ]
@@ -157,5 +168,8 @@
             "platforms": [],
             "kind": ""
         }
-    ]
+    ],
+    "studio": {
+        "url": "https://levyflightstudio.itch.io/"
+    }
 }
