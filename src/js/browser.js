@@ -22,7 +22,7 @@ const BROWSER_ICONS = {
 // 允许在 iframe 里显示的站点。GitHub Pages 不禁止被嵌入；
 // 大部分其他网站（instagram.com、github.com 等）会拒绝，改为显示提示页。
 // itch.io 也禁止被嵌入（frame-ancestors 只允许 itch.io 自己），作品页改用内置的作品页面（itchGamePage）
-const EMBEDDABLE_HOSTS = [location.hostname, 'dodio12138.github.io', 'levyflight.uk'];
+const EMBEDDABLE_HOSTS = [location.hostname, 'dodio12138.github.io', 'levyflight.uk', 'holo-paper.holopaper.workers.dev'];
 
 // itch.io 作品页：<作者>.itch.io/<作品>
 const ITCH_GAME_URL = /^https?:\/\/[a-z0-9-]+\.itch\.io\/[^/?#]+/i;
