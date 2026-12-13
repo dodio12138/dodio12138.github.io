@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-11T03:30:53.694Z",
+    "updated": "2026-12-13T03:31:24.813Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
@@ -7,7 +7,7 @@
         "avatar": "https://avatars.githubusercontent.com/u/35823785?v=4",
         "url": "https://github.com/dodio12138",
         "followers": 8,
-        "following": 37,
+        "following": 38,
         "publicRepos": 55
     },
     "items": [
@@ -20,33 +20,13 @@
             "topics": [],
             "url": "https://github.com/dodio12138/homebase",
             "homepage": "",
-            "pushed": "2026-12-10T22:39:30Z",
+            "pushed": "2026-12-13T03:21:03Z",
             "created": "2026-12-10T21:47:36Z",
             "languages": {
-                "JavaScript": 186975,
-                "CSS": 50825,
-                "HTML": 3457,
-                "Shell": 369
-            }
-        },
-        {
-            "name": "naiwa-gothic-tarot",
-            "description": "奶蛙的暗黑命运 · 哥特塔罗抽卡网站（Naiwa Gothic Tarot）",
-            "language": "Python",
-            "stars": 1,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/naiwa-gothic-tarot",
-            "homepage": "https://dodio12138.github.io/naiwa-gothic-tarot/",
-            "pushed": "2026-12-10T19:47:55Z",
-            "created": "2026-11-24T19:31:14Z",
-            "languages": {
-                "Python": 234349,
-                "JavaScript": 211380,
-                "Jupyter Notebook": 84429,
-                "CSS": 65931,
-                "HTML": 40984,
-                "Shell": 1572
+                "JavaScript": 1055591,
+                "CSS": 81729,
+                "HTML": 4968,
+                "Shell": 571
             }
         },
         {
@@ -58,12 +38,32 @@
             "topics": [],
             "url": "https://github.com/dodio12138/dodio12138.github.io",
             "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-10T16:09:19Z",
+            "pushed": "2026-12-13T02:40:29Z",
             "created": "2023-04-03T18:37:34Z",
             "languages": {
-                "JavaScript": 318674,
+                "JavaScript": 318710,
                 "CSS": 70950,
-                "HTML": 24010
+                "HTML": 24461
+            }
+        },
+        {
+            "name": "naiwa-gothic-tarot",
+            "description": "奶蛙的暗黑命运 · 哥特塔罗抽卡网站（Naiwa Gothic Tarot）",
+            "language": "JavaScript",
+            "stars": 1,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/naiwa-gothic-tarot",
+            "homepage": "https://dodio12138.github.io/naiwa-gothic-tarot/",
+            "pushed": "2026-12-13T01:54:10Z",
+            "created": "2026-11-24T19:31:14Z",
+            "languages": {
+                "JavaScript": 329862,
+                "Python": 290667,
+                "Jupyter Notebook": 162293,
+                "CSS": 112439,
+                "HTML": 41545,
+                "Shell": 1572
             }
         },
         {
@@ -195,7 +195,7 @@
             "name": "military-unit-system",
             "description": "简约兵牌与军事编制编辑器，支持分支折叠、预设管理和编制图导出",
             "language": "JavaScript",
-            "stars": 0,
+            "stars": 1,
             "forks": 0,
             "topics": [],
             "url": "https://github.com/dodio12138/military-unit-system",

@@ -1,9 +1,33 @@
 {
-    "updated": "2026-12-11T03:30:53.854Z",
+    "updated": "2026-12-13T03:31:25.314Z",
     "profile": {
         "url": "https://dodio12138.itch.io/"
     },
     "items": [
+        {
+            "id": "5594366",
+            "title": "Slotwich",
+            "url": "https://dodio12138.itch.io/slotwich",
+            "text": "Spin the reels, stack the burger, serve before your guest leaves.",
+            "cover": "https://img.itch.zone/aW1nLzMzNzg2MjIyLnBuZw==/315x250%23c/83PgfZ.png",
+            "genre": "",
+            "kind": "game",
+            "web": true,
+            "published": "2026-12-13",
+            "platforms": []
+        },
+        {
+            "id": "5594291",
+            "title": "Vintage Iron Gate Generator",
+            "url": "https://dodio12138.itch.io/vintage-iron-gate-generator",
+            "text": "Old Chinese iron gates, a new one every click. Export PNG or SVG.",
+            "cover": "https://img.itch.zone/aW1nLzMzNzg1ODgzLnBuZw==/315x250%23c/5L3F1b.png",
+            "genre": "",
+            "kind": "tool",
+            "web": true,
+            "published": "2026-12-13",
+            "platforms": []
+        },
         {
             "id": "5437155",
             "title": "SHIFT PONG",
