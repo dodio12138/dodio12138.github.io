@@ -81,6 +81,14 @@
             "itch": "https://xarce.itch.io/damjam"
         },
         {
+            "name": "Vintage Iron Gate Generator",
+            "category": "tools",
+            "year": 2026,
+            "released": "2026-12-13",
+            "description": "来扇铁门: old Chinese iron gates, a new one every click. Export PNG or SVG.",
+            "itch": "https://dodio12138.itch.io/vintage-iron-gate-generator"
+        },
+        {
             "name": "Unit Symbol Editor",
             "category": "tools",
             "year": 2026,
