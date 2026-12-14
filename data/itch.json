@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-13T03:31:25.314Z",
+    "updated": "2026-12-14T03:33:52.949Z",
     "profile": {
         "url": "https://dodio12138.itch.io/"
     },
@@ -14,7 +14,11 @@
             "kind": "game",
             "web": true,
             "published": "2026-12-13",
-            "platforms": []
+            "platforms": [
+                "Windows",
+                "Linux",
+                "macOS"
+            ]
         },
         {
             "id": "5594291",
