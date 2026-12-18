@@ -12,7 +12,7 @@
             "year": 2026,
             "released": "2026-12-04",
             "description": "学术决斗: pull real arXiv papers as holographic trading cards, collect them in a card album and duel with them.",
-            "url": "https://holo-paper.holopaper.workers.dev/",
+            "url": "https://www.holopaper.workers.dev/",
             "cover": "res/img/projects/holo-paper.jpg",
             "icon": "holo-paper"
         },
