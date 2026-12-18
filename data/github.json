@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-13T03:31:24.813Z",
+    "updated": "2026-12-18T03:23:48.953Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
@@ -12,22 +12,17 @@
     },
     "items": [
         {
-            "name": "homebase",
-            "description": "A new tab page for Chrome that you edit visually: drag modules, restyle colors, add sites from the toolbar.",
-            "language": "JavaScript",
+            "name": "blog",
+            "description": "",
+            "language": "",
             "stars": 0,
             "forks": 0,
             "topics": [],
-            "url": "https://github.com/dodio12138/homebase",
-            "homepage": "",
-            "pushed": "2026-12-13T03:21:03Z",
-            "created": "2026-12-10T21:47:36Z",
-            "languages": {
-                "JavaScript": 1055591,
-                "CSS": 81729,
-                "HTML": 4968,
-                "Shell": 571
-            }
+            "url": "https://github.com/dodio12138/blog",
+            "homepage": "https://dodio12138.github.io/blog/",
+            "pushed": "2026-12-17T23:54:03Z",
+            "created": "2023-12-19T21:29:37Z",
+            "languages": {}
         },
         {
             "name": "dodio12138.github.io",
@@ -38,12 +33,30 @@
             "topics": [],
             "url": "https://github.com/dodio12138/dodio12138.github.io",
             "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-13T02:40:29Z",
+            "pushed": "2026-12-17T03:22:13Z",
             "created": "2023-04-03T18:37:34Z",
             "languages": {
                 "JavaScript": 318710,
                 "CSS": 70950,
                 "HTML": 24461
+            }
+        },
+        {
+            "name": "homebase",
+            "description": "A new tab page for Chrome that you edit visually: drag modules, restyle colors, add sites from the toolbar.",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/homebase",
+            "homepage": "",
+            "pushed": "2026-12-14T18:44:56Z",
+            "created": "2026-12-10T21:47:36Z",
+            "languages": {
+                "JavaScript": 1660214,
+                "CSS": 99839,
+                "HTML": 5472,
+                "Shell": 571
             }
         },
         {
@@ -174,21 +187,6 @@
                 "Shell": 10643,
                 "C": 3283,
                 "HTML": 650
-            }
-        },
-        {
-            "name": "blog",
-            "description": "",
-            "language": "HTML",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/blog",
-            "homepage": "https://dodio12138.github.io/blog/",
-            "pushed": "2026-11-21T02:24:22Z",
-            "created": "2023-12-19T21:29:37Z",
-            "languages": {
-                "HTML": 2733
             }
         },
         {
