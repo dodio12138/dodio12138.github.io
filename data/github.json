@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-18T03:23:48.953Z",
+    "updated": "2026-12-19T03:22:51.739Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
@@ -8,9 +8,59 @@
         "url": "https://github.com/dodio12138",
         "followers": 8,
         "following": 38,
-        "publicRepos": 55
+        "publicRepos": 57
     },
     "items": [
+        {
+            "name": "loki",
+            "description": "Loki: an event-driven LLM narrative director (game master) agent for games — typed tool calls, rule validation, memory, replay",
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/loki",
+            "homepage": "",
+            "pushed": "2026-12-18T22:13:05Z",
+            "created": "2026-12-18T22:08:21Z",
+            "languages": {
+                "Python": 262582,
+                "HTML": 15672
+            }
+        },
+        {
+            "name": "postclock",
+            "description": "When to post, in your time zone: a 24-hour dial of posting windows for V2EX, Bilibili, X, Reddit, Show HN, Product Hunt, Steam and more.",
+            "language": "TypeScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/postclock",
+            "homepage": "https://dodio12138.github.io/postclock/",
+            "pushed": "2026-12-18T21:31:02Z",
+            "created": "2026-12-18T17:41:14Z",
+            "languages": {
+                "TypeScript": 133439,
+                "CSS": 26103,
+                "HTML": 3128
+            }
+        },
+        {
+            "name": "dodio12138.github.io",
+            "description": "Windows98-style personal website",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/dodio12138.github.io",
+            "homepage": "https://dodio12138.github.io/",
+            "pushed": "2026-12-18T18:23:44Z",
+            "created": "2023-04-03T18:37:34Z",
+            "languages": {
+                "JavaScript": 318703,
+                "CSS": 70950,
+                "HTML": 24447
+            }
+        },
         {
             "name": "blog",
             "description": "",
@@ -23,23 +73,6 @@
             "pushed": "2026-12-17T23:54:03Z",
             "created": "2023-12-19T21:29:37Z",
             "languages": {}
-        },
-        {
-            "name": "dodio12138.github.io",
-            "description": "Windows98-style personal website",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/dodio12138.github.io",
-            "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-17T03:22:13Z",
-            "created": "2023-04-03T18:37:34Z",
-            "languages": {
-                "JavaScript": 318710,
-                "CSS": 70950,
-                "HTML": 24461
-            }
         },
         {
             "name": "homebase",
