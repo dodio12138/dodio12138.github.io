@@ -1,9 +1,21 @@
 {
-    "updated": "2026-12-14T03:33:52.949Z",
+    "updated": "2026-12-22T03:23:45.588Z",
     "profile": {
         "url": "https://dodio12138.itch.io/"
     },
     "items": [
+        {
+            "id": "5689390",
+            "title": "Up and to the Right",
+            "url": "https://dodio12138.itch.io/up-and-to-the-right",
+            "text": "A sokoban about making the quarterly chart go up.",
+            "cover": "https://img.itch.zone/aW1nLzM0Mzg4NTQyLnBuZw==/315x250%23c/GhOVa1.png",
+            "genre": "",
+            "kind": "game",
+            "web": true,
+            "published": "2026-12-21",
+            "platforms": []
+        },
         {
             "id": "5594366",
             "title": "Slotwich",
