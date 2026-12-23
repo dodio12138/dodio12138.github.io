@@ -38,6 +38,11 @@
     --Window: rgb(240, 248, 255);
     --WindowText: rgb(0, 0, 0);
     --LogoGold: #f0c040;
+    /* 开机画面：Lévy Flight Studio 的品牌色，金色只用在一处强调 */
+    --BootInk: #121314;
+    --BootCream: #e8e2d4;
+    --BootMuted: #8a867d;
+    --BootGold: #e9b65f;
 
     /* 立体边框（box-shadow），配合 border: none 使用 */
     --bevel-raised:

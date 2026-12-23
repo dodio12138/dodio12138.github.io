@@ -149,7 +149,7 @@ function appForUrl(url) {
 // 其余在 Levy Browser 窗口中打开
 // 不允许被嵌入、也没有对应桌面应用的网站（开始菜单 Links 里的社交账号）：
 // 直接在真正的浏览器新标签页打开，省掉 Levy Browser 的“无法显示”那一页
-const EXTERNAL_HOSTS = ['dribbble.com', 'deviantart.com', 'steamcommunity.com'];
+const EXTERNAL_HOSTS = ['dribbble.com', 'deviantart.com', 'steamcommunity.com', 'chromewebstore.google.com'];
 
 function isExternalUrl(url) {
     try {

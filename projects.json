@@ -81,6 +81,34 @@
             "itch": "https://xarce.itch.io/damjam"
         },
         {
+            "name": "Postclock",
+            "category": "tools",
+            "year": 2026,
+            "released": "2026-12-18",
+            "description": "When to post, in your own time zone: a 24-hour dial of posting windows for V2EX, Bilibili, X, Reddit, Steam and more.",
+            "url": "https://dodio12138.github.io/postclock/",
+            "cover": "res/img/projects/postclock.jpg",
+            "github": "https://github.com/dodio12138/postclock"
+        },
+        {
+            "name": "Loki",
+            "category": "tools",
+            "year": 2026,
+            "released": "2026-12-18",
+            "description": "An early LLM game master that sits outside a game and can only act through the verbs the game gives it.",
+            "github": "https://github.com/dodio12138/loki"
+        },
+        {
+            "name": "Homebase",
+            "category": "tools",
+            "year": 2026,
+            "released": "2026-12-10",
+            "description": "A new tab page for Chrome that you edit visually: drag modules, restyle colors, add sites from the toolbar.",
+            "url": "https://chromewebstore.google.com/detail/homebase/cepimdbjbggondjgkhmompjeaibhddfe",
+            "cover": "res/img/projects/homebase.jpg",
+            "github": "https://github.com/dodio12138/homebase"
+        },
+        {
             "name": "Vintage Iron Gate Generator",
             "category": "tools",
             "year": 2026,
