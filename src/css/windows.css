@@ -77,10 +77,14 @@ windowTitlebar {
 .winbaricon.restore { background-image: url('../../res/icon/restore.svg'); }
 .winbaricon.close { background-image: url('../../res/icon/close.svg'); }
 
+/* 上限 = 屏幕减去窗口外框（左右各 3px）、标题栏（20px）和任务栏：小屏幕上窗口自动收进屏幕 */
 .wincontent {
     display: flex;
     align-items: stretch;
     min-height: 0;
+    max-width: calc(100vw - 6px);
+    max-height: calc(100vh - var(--taskbar-height) - 26px);
+    max-height: calc(100dvh - var(--taskbar-height) - 26px);
     padding: 6px;
     overflow: hidden;
     background: var(--Window);
@@ -199,6 +203,13 @@ window[data-maximized="true"] .size-grip {
     padding: 6px;
     background: var(--ButtonFace);
     box-shadow: var(--bevel-window);
+}
+
+/* 手机横屏：窗口变矮，选项卡内容改为滚动 */
+@media (max-height: 480px) {
+    .tab-panel {
+        overflow: auto;
+    }
 }
 
 /* ---------- 对话框（属性窗口等） ---------- */

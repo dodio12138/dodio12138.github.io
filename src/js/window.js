@@ -61,7 +61,9 @@ function createTaskbarButton(windowId, title, icon) {
 // ---------- 窗口操作 ----------
 
 function focusWindow(win) {
+    const hidden = win.style.display === 'none';
     win.style.display = '';
+    if (hidden) keepOnScreen(win); // 最小化期间屏幕可能变小了
     const maxZ = Math.max(0, ...allWindows().map(function (w) {
         return parseInt(w.style.zIndex, 10) || 0;
     }));
@@ -100,6 +102,7 @@ function toggleMaximize(win) {
         content.style.height = win.dataset.restoreHeight;
         win.dataset.maximized = 'false';
         icon.className = 'winbaricon maximize';
+        keepOnScreen(win);
     } else {
         win.dataset.restoreLeft = win.style.left;
         win.dataset.restoreTop = win.style.top;
@@ -178,7 +181,7 @@ function createWindow(id, width, height, title, icon, options) {
         });
     }
 
-    // 初始位置：水平居中，垂直略偏上
+    // 初始位置：水平居中，垂直略偏上（内容区最大不超过屏幕，见 windows.css 的 .wincontent）
     const outerWidth = width + WINDOW_FRAME * 2;
     const outerHeight = height + WINDOW_FRAME * 2 + WINDOW_CHROME;
     win.style.left = Math.max(0, Math.round((window.innerWidth - outerWidth) / 2)) + 'px';
@@ -243,8 +246,22 @@ function cascadeWindows() {
         win.style.left = (24 + i * 28) + 'px';
         win.style.top = (16 + i * 28) + 'px';
         focusWindow(win);
+        keepOnScreen(win);
     });
 }
+
+// 把露在屏幕外的窗口拉回来（最大化和最小化的不用管）
+function keepOnScreen(win) {
+    if (win.dataset.maximized === 'true' || win.style.display === 'none') return;
+    const r = win.getBoundingClientRect();
+    // 不用 innerWidth：手机上有内容超出屏幕时它会被撑大
+    const screen = document.documentElement;
+    win.style.left = Math.max(0, Math.min(Math.round(r.left), Math.floor(screen.clientWidth - r.width))) + 'px';
+    win.style.top = Math.max(0, Math.min(Math.round(r.top), Math.floor(screen.clientHeight - taskbarHeight() - r.height))) + 'px';
+}
+
+// 手机转屏、浏览器窗口变小时
+window.addEventListener('resize', function () { allWindows().forEach(keepOnScreen); });
 
 document.addEventListener('contextmenu', function (event) {
     const titlebar = event.target.closest('windowTitlebar');
