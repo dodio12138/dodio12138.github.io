@@ -89,11 +89,18 @@ const ZH = {
 
     // ---------- My Projects 分类文件夹 ----------
     'Games': '游戏', 'Tools': '工具', 'Websites': '网站', 'Archive': '归档',
-    'Things to play.': '可以玩的东西。', 'Things to make or do something with.': '用来做点什么的工具。',
+    'AI & Robotics': 'AI 与机器人', 'Apps': '应用', 'Generators': '生成器',
+    'Things to play.': '可以玩的东西。', 'Agents, models and robots.': '智能体、模型和机器人。',
+    'Full applications to install or host yourself.': '要安装或自己部署的完整应用。',
+    'One click, one new thing.': '点一下，生成一个新东西。', 'Small tools that run in the browser.': '打开网页就能用的小工具。',
     'Sites to read and browse.': '可以阅读和浏览的网站。', 'Older experiments, kept for the record.': '早年的小实验，留作纪念。',
     'File Folder': '文件夹', 'Web Game': '网页游戏', 'Web App': '网页应用', 'Web Page': '网页',
     'itch.io Page': 'itch.io 页面', 'GitHub Repository': 'GitHub 仓库', 'Application': '应用程序',
     'Up': '向上', 'Up One Level': '向上一级', '&Up One Level': '向上一级(&U)', 'Open Folder': '打开文件夹',
+    // 作品标签（projects.json 的 tags）
+    'Ta&gs': '标签(&G)', 'Tags:': '标签：', 'Works from every folder with this tag.': '所有文件夹里带这个标签的作品。',
+    'Robotics': '机器人', 'Strategy': '策略', 'Puzzle': '解谜', 'History': '历史', 'Pixel art': '像素画', 'Cards': '卡牌',
+    'Design': '设计', 'Generator': '生成器', 'Browser': '浏览器', 'Self-hosted': '自托管', 'Utility': '实用工具',
     'Year': '年份', 'Available on:': '发布于：', 'Website': '网站',
     'Everything I made, sorted into folders.': '我做的所有东西，按文件夹分类。',
     'Double-click a folder to open it.': '双击文件夹即可打开。',

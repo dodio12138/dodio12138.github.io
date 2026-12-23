@@ -243,7 +243,8 @@ function formatCount(n) {
 }
 
 // ---------- 我的项目（projects.json + itch.io 数据） ----------
-// 每个作品只占一项，按 category 分进文件夹（Games / Tools / Websites / Archive）。
+// 每个作品只占一项，按 category 分进文件夹（projects.json 的 categories），
+// 再用 tags 标出跟什么有关（词表是 projects.json 的 tags，可以有几个）。
 // projects.json 写分类、顺序、说明和各平台地址（url 网页版 / itch / github）；
 // data/itch.json 里对不上任何一项的作品（新发布的）自动加到对应分类最前面。
 // My Projects 窗口、开始菜单、浏览器主页和收藏夹共用这一份数据。
@@ -307,12 +308,14 @@ function buildCatalog(data, itchItems, repos) {
     const all = added.concat(projects).map(function (project) {
         project.url = project.url || project.itch || project.github;
         project.description = project.description || '';
+        project.tags = project.tags || [];
         if (!project.year && project.released) project.year = Number(project.released.slice(0, 4));
         if (!categories.some(function (c) { return c.id === project.category; })) project.category = categories.length ? categories[0].id : '';
         return project;
     });
     return {
         categories: categories,
+        tags: data.tags || [],
         projects: categories.reduce(function (list, category) {
             return list.concat(all.filter(function (project) { return project.category === category.id; }));
         }, [])
@@ -341,12 +344,16 @@ function newBadge() {
     return img;
 }
 
+function projectsTagged(catalog, tag) {
+    return catalog.projects.filter(function (project) { return project.tags.indexOf(tag) !== -1; });
+}
+
 function projectsIn(catalog, categoryId) {
     return catalog.projects.filter(function (project) { return project.category === categoryId; });
 }
 
 // 项目类型和图标由主链接决定：桌面应用的网址 → 应用；自己的网页 → 网页；itch.io → itch；GitHub → 仓库
-const PROJECT_WEB_TYPES = { games: 'Web Game', tools: 'Web App' };
+const PROJECT_WEB_TYPES = { games: 'Web Game', ai: 'Web App', apps: 'Web App', generators: 'Web App', tools: 'Web App' };
 
 function projectKind(project) {
     const app = appForUrl(project.url);

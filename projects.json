@@ -1,14 +1,31 @@
 {
     "categories": [
         { "id": "games", "name": "Games", "icon": "folder-games", "description": "Things to play." },
-        { "id": "tools", "name": "Tools", "icon": "folder-tools", "description": "Things to make or do something with." },
+        { "id": "ai", "name": "AI & Robotics", "icon": "folder-ai", "description": "Agents, models and robots." },
+        { "id": "apps", "name": "Apps", "icon": "folder-apps", "description": "Full applications to install or host yourself." },
+        { "id": "generators", "name": "Generators", "icon": "folder-generators", "description": "One click, one new thing." },
+        { "id": "tools", "name": "Tools", "icon": "folder-tools", "description": "Small tools that run in the browser." },
         { "id": "websites", "name": "Websites", "icon": "web-files", "description": "Sites to read and browse." },
         { "id": "archive", "name": "Archive", "icon": "folder-archive", "description": "Older experiments, kept for the record." }
     ],
+    "tags": ["AI", "Robotics", "Strategy", "Puzzle", "History", "Pixel art", "Cards", "Design", "Generator", "Browser", "Self-hosted", "Utility", "Game jam"],
     "projects": [
+        {
+            "name": "Up and to the Right",
+            "category": "games",
+            "tags": ["Puzzle"],
+            "itch": "https://dodio12138.itch.io/up-and-to-the-right"
+        },
+        {
+            "name": "Slotwich",
+            "category": "games",
+            "tags": ["Strategy", "Pixel art", "Game jam"],
+            "itch": "https://dodio12138.itch.io/slotwich"
+        },
         {
             "name": "Holo Paper",
             "category": "games",
+            "tags": ["Cards"],
             "year": 2026,
             "released": "2026-12-04",
             "description": "学术决斗: pull real arXiv papers as holographic trading cards, collect them in a card album and duel with them.",
@@ -19,6 +36,7 @@
         {
             "name": "SHIFT PONG",
             "category": "games",
+            "tags": ["Pixel art", "Game jam"],
             "year": 2026,
             "description": "Pixel-art 3D table tennis where the rules keep shifting. Hold SHIFT, bend the rules.",
             "itch": "https://dodio12138.itch.io/shift-pong",
@@ -27,6 +45,7 @@
         {
             "name": "Block-the-Bot",
             "category": "games",
+            "tags": ["AI", "Puzzle"],
             "year": 2026,
             "description": "Asymmetric Tetris duel: a human picks the pieces, a small local LLM tries to survive them.",
             "github": "https://github.com/dodio12138/Block-the-Bot"
@@ -34,22 +53,26 @@
         {
             "name": "Edit Duel",
             "category": "games",
+            "tags": ["Strategy", "Pixel art", "Game jam"],
             "itch": "https://dodio12138.itch.io/edit-duel"
         },
         {
             "name": "Let the Boss Win",
             "category": "games",
+            "tags": ["Puzzle", "Pixel art"],
             "itch": "https://dodio12138.itch.io/let-the-boss-win"
         },
         {
             "name": "Final_Final_v7",
             "category": "games",
+            "tags": ["Puzzle", "Design"],
             "year": 2026,
             "itch": "https://dodio12138.itch.io/final-final-v7"
         },
         {
             "name": "Campaign and Battle",
             "category": "games",
+            "tags": ["Strategy", "History"],
             "year": 2026,
             "description": "A late-Han battle sandbox: turn-based battles, a campaign map, strategic AI and a history mode, in a single web page.",
             "url": "https://dodio12138.github.io/campaignandbattle/",
@@ -59,6 +82,7 @@
         {
             "name": "终端三国",
             "category": "games",
+            "tags": ["Strategy", "History"],
             "year": 2026,
             "description": "A Three Kingdoms grand strategy game in a terminal: pick a scenario and a faction, then fight for the realm in real time.",
             "url": "https://dodio12138.github.io/sanguo-cli/",
@@ -68,6 +92,7 @@
         {
             "name": "Fleet Battle Simulator",
             "category": "games",
+            "tags": ["Strategy"],
             "year": 2024,
             "description": "A naval fleet battle simulator in the browser.",
             "url": "https://dodio12138.github.io/Fleet-Battle-Simulator/",
@@ -77,30 +102,47 @@
         {
             "name": "DamJam",
             "category": "games",
+            "tags": ["Game jam"],
             "year": 2023,
             "itch": "https://xarce.itch.io/damjam"
         },
         {
-            "name": "Postclock",
-            "category": "tools",
-            "year": 2026,
-            "released": "2026-12-18",
-            "description": "When to post, in your own time zone: a 24-hour dial of posting windows for V2EX, Bilibili, X, Reddit, Steam and more.",
-            "url": "https://dodio12138.github.io/postclock/",
-            "cover": "res/img/projects/postclock.jpg",
-            "github": "https://github.com/dodio12138/postclock"
-        },
-        {
             "name": "Loki",
-            "category": "tools",
+            "category": "ai",
+            "tags": ["AI"],
             "year": 2026,
             "released": "2026-12-18",
             "description": "An early LLM game master that sits outside a game and can only act through the verbs the game gives it.",
             "github": "https://github.com/dodio12138/loki"
         },
         {
+            "name": "Agent Ensemble",
+            "category": "ai",
+            "tags": ["AI"],
+            "year": 2026,
+            "description": "A local multi-agent band that plays on an authoritative MIDI timeline.",
+            "github": "https://github.com/dodio12138/agent-ensemble"
+        },
+        {
+            "name": "Robot Walking Research",
+            "category": "ai",
+            "tags": ["AI", "Robotics"],
+            "year": 2024,
+            "description": "My master's research at QMUL: using a guide model in reinforcement learning to teach a robot to walk.",
+            "github": "https://github.com/dodio12138/Final-Research-QMUL"
+        },
+        {
+            "name": "MujocoQuickPreview",
+            "category": "ai",
+            "tags": ["Robotics"],
+            "year": 2024,
+            "description": "A quick browser preview for MuJoCo XML models, drawn with three.js.",
+            "github": "https://github.com/dodio12138/MujocoQuickPreview"
+        },
+        {
             "name": "Homebase",
-            "category": "tools",
+            "category": "apps",
+            "tags": ["Browser"],
             "year": 2026,
             "released": "2026-12-10",
             "description": "A new tab page for Chrome that you edit visually: drag modules, restyle colors, add sites from the toolbar.",
@@ -109,16 +151,112 @@
             "github": "https://github.com/dodio12138/homebase"
         },
         {
+            "name": "QYPOS",
+            "category": "apps",
+            "tags": ["Self-hosted"],
+            "year": 2026,
+            "description": "An open-source, lightweight POS system for small restaurants, for dine-in and takeaway.",
+            "github": "https://github.com/dodio12138/QYPOS"
+        },
+        {
+            "name": "Penfall",
+            "category": "apps",
+            "tags": ["Design"],
+            "year": 2026,
+            "description": "落笔: a web workbench for single-line pen plotters, with page layout, formulas, a single-line Chinese font, G-code preview and GRBL output.",
+            "github": "https://github.com/dodio12138/penfall"
+        },
+        {
+            "name": "REMBG Studio",
+            "category": "apps",
+            "tags": ["AI", "Self-hosted"],
+            "year": 2026,
+            "description": "A self-hosted studio for removing image backgrounds in batches, powered by rembg. Public alpha.",
+            "github": "https://github.com/dodio12138/REMBG-Studio"
+        },
+        {
+            "name": "MenuWeb",
+            "category": "apps",
+            "tags": ["Design", "Self-hosted"],
+            "year": 2026,
+            "description": "A modular restaurant menu editor that exports PDF, PNG, JPEG and CMYK JPEG.",
+            "github": "https://github.com/dodio12138/MenuWeb"
+        },
+        {
+            "name": "Dashhhh",
+            "category": "apps",
+            "tags": ["Self-hosted"],
+            "year": 2026,
+            "description": "A modular home dashboard for a NAS: system status, Docker service discovery and personal stats.",
+            "github": "https://github.com/dodio12138/Dashhhh"
+        },
+        {
+            "name": "SSHDock",
+            "category": "apps",
+            "tags": ["Utility"],
+            "year": 2026,
+            "description": "A native macOS app for saving, tagging and launching SSH connections in Terminal or iTerm.",
+            "github": "https://github.com/dodio12138/SSHDock"
+        },
+        {
+            "name": "Things Terminal",
+            "category": "apps",
+            "tags": ["Self-hosted"],
+            "year": 2026,
+            "description": "A self-hosted inventory of my personal devices, with a Windows 98 interface.",
+            "github": "https://github.com/dodio12138/ThingsTerminal"
+        },
+        {
             "name": "Vintage Iron Gate Generator",
-            "category": "tools",
+            "category": "generators",
+            "tags": ["Generator"],
             "year": 2026,
             "released": "2026-12-13",
             "description": "来扇铁门: old Chinese iron gates, a new one every click. Export PNG or SVG.",
             "itch": "https://dodio12138.itch.io/vintage-iron-gate-generator"
         },
         {
+            "name": "Cloud Generator",
+            "category": "generators",
+            "tags": ["Generator", "Pixel art"],
+            "year": 2026,
+            "itch": "https://dodio12138.itch.io/cloud-generator"
+        },
+        {
+            "name": "Descent Chart Generator",
+            "category": "generators",
+            "tags": ["Generator", "History"],
+            "year": 2024,
+            "description": "Draw family lineage charts (世系图谱) in the browser.",
+            "url": "https://dodio12138.github.io/Descent-Chart-Generator/",
+            "cover": "res/img/projects/descent-chart-generator.jpg",
+            "github": "https://github.com/dodio12138/Descent-Chart-Generator"
+        },
+        {
+            "name": "BadgeGenerator",
+            "category": "generators",
+            "tags": ["Generator", "Design"],
+            "year": 2023,
+            "description": "Easy and fast badge generation based on shields.io, with support for custom icons.",
+            "url": "https://dodio12138.github.io/badge-generator/src/index.html",
+            "cover": "res/img/projects/badge-generator.jpg",
+            "github": "https://github.com/dodio12138/badge-generator"
+        },
+        {
+            "name": "Postclock",
+            "category": "tools",
+            "tags": ["Utility"],
+            "year": 2026,
+            "released": "2026-12-18",
+            "description": "When to post, in your own time zone: a 24-hour dial of posting windows for V2EX, Bilibili, X, Reddit, Steam and more.",
+            "url": "https://dodio12138.github.io/postclock/",
+            "cover": "res/img/projects/postclock.jpg",
+            "github": "https://github.com/dodio12138/postclock"
+        },
+        {
             "name": "Unit Symbol Editor",
             "category": "tools",
+            "tags": ["Strategy", "Design"],
             "year": 2026,
             "description": "Build military orders of battle with NATO-style unit symbols: collapsible branches, presets and chart export.",
             "url": "https://dodio12138.github.io/military-unit-system/",
@@ -126,14 +264,9 @@
             "github": "https://github.com/dodio12138/military-unit-system"
         },
         {
-            "name": "Cloud Generator",
-            "category": "tools",
-            "year": 2026,
-            "itch": "https://dodio12138.itch.io/cloud-generator"
-        },
-        {
             "name": "Naiwa Gothic Tarot",
             "category": "tools",
+            "tags": ["Cards"],
             "year": 2026,
             "description": "A gothic tarot card draw starring Naiwa: draw a card and see what fate says.",
             "url": "https://dodio12138.github.io/naiwa-gothic-tarot/",
@@ -142,36 +275,17 @@
             "github": "https://github.com/dodio12138/naiwa-gothic-tarot"
         },
         {
-            "name": "Penfall",
-            "category": "tools",
-            "year": 2026,
-            "description": "落笔: a web workbench for single-line pen plotters, with page layout, formulas, a single-line Chinese font, G-code preview and GRBL output.",
-            "github": "https://github.com/dodio12138/penfall"
-        },
-        {
             "name": "Pixel HUD UI",
             "category": "tools",
+            "tags": ["Pixel art", "Design"],
             "year": 2026,
             "description": "A retro game-HUD UI framework: design rules, a CSS kit, palettes and controls, plus a Claude skill.",
             "github": "https://github.com/dodio12138/pixel-hud-ui"
         },
         {
-            "name": "Agent Ensemble",
-            "category": "tools",
-            "year": 2026,
-            "description": "A local multi-agent band that plays on an authoritative MIDI timeline.",
-            "github": "https://github.com/dodio12138/agent-ensemble"
-        },
-        {
-            "name": "QYPOS",
-            "category": "tools",
-            "year": 2026,
-            "description": "An open-source, lightweight POS system for small restaurants, for dine-in and takeaway.",
-            "github": "https://github.com/dodio12138/QYPOS"
-        },
-        {
             "name": "MergeCanvas",
             "category": "tools",
+            "tags": ["Design", "Utility"],
             "year": 2026,
             "description": "Lossless image stitching and annotation in the browser.",
             "url": "https://dodio12138.github.io/MergeCanvas/",
@@ -181,6 +295,7 @@
         {
             "name": "TinyToolkit",
             "category": "tools",
+            "tags": ["Utility"],
             "year": 2025,
             "description": "A collection of small, useful tools I made.",
             "url": "https://dodio12138.github.io/TinyToolkit/",
@@ -188,26 +303,9 @@
             "github": "https://github.com/dodio12138/TinyToolkit"
         },
         {
-            "name": "Descent Chart Generator",
-            "category": "tools",
-            "year": 2024,
-            "description": "Draw family lineage charts (世系图谱) in the browser.",
-            "url": "https://dodio12138.github.io/Descent-Chart-Generator/",
-            "cover": "res/img/projects/descent-chart-generator.jpg",
-            "github": "https://github.com/dodio12138/Descent-Chart-Generator"
-        },
-        {
-            "name": "BadgeGenerator",
-            "category": "tools",
-            "year": 2023,
-            "description": "Easy and fast badge generation based on shields.io, with support for custom icons.",
-            "url": "https://dodio12138.github.io/badge-generator/src/index.html",
-            "cover": "res/img/projects/badge-generator.jpg",
-            "github": "https://github.com/dodio12138/badge-generator"
-        },
-        {
             "name": "DongtaiXianzhi",
             "category": "websites",
+            "tags": ["History"],
             "year": 2026,
             "description": "A digital edition of the Qing Jiaqing-era Dongtai County Gazetteer (東臺縣志): the original woodblock layout, with punctuation, translation and scans of the book.",
             "url": "https://dodio12138.github.io/dongtai-xianzhi/",
@@ -235,6 +333,7 @@
         {
             "name": "BmpEncryptor",
             "category": "archive",
+            "tags": ["Utility"],
             "year": 2023,
             "description": "Turn any file into a BMP image and back.",
             "itch": "https://dodio12138.itch.io/bmpencryptor",
@@ -243,6 +342,7 @@
         {
             "name": "AutoTasker",
             "category": "archive",
+            "tags": ["Utility"],
             "year": 2023,
             "description": "A multi-step auto clicker.",
             "github": "https://github.com/dodio12138/auto-tasker"
@@ -250,6 +350,7 @@
         {
             "name": "ScaffoldGenerator",
             "category": "archive",
+            "tags": ["Generator", "Utility"],
             "year": 2023,
             "description": "A project template generator that creates a .bat command for a project's folders and files.",
             "github": "https://github.com/dodio12138/pro-tem-craft"
@@ -257,6 +358,7 @@
         {
             "name": "FxxkingShortVideo",
             "category": "archive",
+            "tags": ["Browser"],
             "year": 2023,
             "description": "A Chrome extension that removes Bilibili videos shorter than 30 seconds.",
             "github": "https://github.com/dodio12138/against-short-videos"
@@ -269,6 +371,7 @@
         {
             "name": "PlayEverythingLikeMusic",
             "category": "archive",
+            "tags": ["Game jam"],
             "itch": "https://dodio12138.itch.io/playeverythinglikemusic"
         }
     ]

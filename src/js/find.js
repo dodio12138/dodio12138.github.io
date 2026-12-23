@@ -42,6 +42,7 @@ function findIndex() {
                 type: projectKind(project).type,
                 icon: projectKind(project).icon,
                 text: project.description,
+                tags: project.tags.concat(project.tags.map(t)).join(' '),
                 url: project.url
             };
         });
@@ -131,7 +132,7 @@ function createFind(initialText) {
     content.append(menubar, form, pane, status);
 
     function matches(item, words) {
-        const haystack = (item.name + ' ' + item.text + ' ' + item.folder).toLowerCase();
+        const haystack = (item.name + ' ' + item.text + ' ' + (item.tags || '') + ' ' + item.folder).toLowerCase();
         return words.every(function (word) { return haystack.indexOf(word) !== -1; });
     }
 

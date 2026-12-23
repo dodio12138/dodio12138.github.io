@@ -529,6 +529,35 @@
     box-shadow: var(--bevel-sunken);
 }
 
+.folder-side-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.folder-side-tag {
+    padding: 2px 6px;
+    border: none;
+    background: var(--ButtonFace);
+    box-shadow: var(--bevel-shallow);
+    color: var(--ButtonText);
+    font: inherit;
+    cursor: var(--cursor-pointer);
+}
+
+.folder-side-tag:hover {
+    background: var(--Highlight);
+    color: var(--HighlightText);
+}
+
+.folder-side-tag:disabled {
+    background: var(--ButtonFace);
+    color: var(--GrayText);
+    cursor: var(--cursor-default);
+}
+
 .folder-side-links {
     margin-top: 4px;
 }

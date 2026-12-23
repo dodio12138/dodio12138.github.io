@@ -1,5 +1,6 @@
 // My Projects 窗口：Win98 文件夹“Web 视图”——左侧标题与选中项的说明，右侧大图标 / 详细信息视图。
-// 顶层是分类文件夹（Games / Tools / Websites / Archive），双击进入；Backspace 或工具栏 Up 返回上一级。
+// 顶层是分类文件夹，双击进入；Backspace 或工具栏 Up 返回上一级。
+// 点左侧的标签（或 Go → Tags）列出所有分类里带这个标签的作品。
 // 数据来自 loadCatalog()（projects.json + itch.io），作品双击用 openUrl 打开
 // （网页进浏览器，应用和仓库交给对应应用）。
 
@@ -22,6 +23,7 @@ function createProjects(startFolder, startName) {
 
     let catalog = null;
     let folder = null;      // 当前分类；null 为顶层
+    let tag = null;         // 正在按标签浏览时的标签名（此时 folder 为 null）
     let view = 'icons';
     let selected = null;    // 选中的项：{ folder: category } 或 { project: project }
 
@@ -82,11 +84,14 @@ function createProjects(startFolder, startName) {
             const folders = catalog ? catalog.categories.map(function (category) {
                 return { label: t(category.name), icon: icon16(category.icon), checked: folder === category, radio: true, action: function () { openFolder(category.id); } };
             }) : [];
+            const tags = catalog ? catalog.tags.map(function (name) {
+                return { label: t(name), checked: tag === name, radio: true, action: function () { openTag(name); } };
+            }) : [];
             return [
-                { label: '&Up One Level', shortcut: 'Backspace', disabled: !folder, action: goUp },
-                { label: '&My Projects', icon: icon16('folder'), checked: !folder, radio: true, action: function () { openFolder(null); } },
+                { label: '&Up One Level', shortcut: 'Backspace', disabled: !folder && !tag, action: goUp },
+                { label: '&My Projects', icon: icon16('folder'), checked: !folder && !tag, radio: true, action: function () { openFolder(null); } },
                 '-'
-            ].concat(folders);
+            ].concat(folders, ['-', { label: 'Ta&gs', disabled: !tags.length, items: tags }]);
         } },
         { label: '&Help', items: function () {
             return [{ label: '&About My Projects', action: function () {
@@ -106,6 +111,7 @@ function createProjects(startFolder, startName) {
     }
 
     function itemsHere() {
+        if (tag) return projectsTagged(catalog, tag).map(function (project) { return { project: project }; });
         if (!folder) return catalog.categories.map(function (category) { return { folder: category }; });
         return projectsIn(catalog, folder.id).map(function (project) { return { project: project }; });
     }
@@ -141,19 +147,29 @@ function createProjects(startFolder, startName) {
             return;
         }
         folder = id ? categoryById(id) : null;
+        tag = null;
+        showPlace(folder ? t(folder.name) : 'My Projects', folder ? folder.icon : 'folder');
+        if (name) reveal(name);
+    }
+
+    function openTag(name) {
+        folder = null;
+        tag = name;
+        showPlace(t(name), 'find');
+    }
+
+    // 换到一个位置（顶层、分类或标签）后刷新标题、地址栏、左侧面板和列表
+    function showPlace(title, icon) {
         selected = null;
-        const title = folder ? t(folder.name) : 'My Projects';
-        const icon = folder ? folder.icon : 'folder';
         setWindowTitle(win, title, icon16(icon));
         addressIcon.src = icon16(icon);
-        addressText.textContent = folder ? t('My Projects') + '\\' + t(folder.name) : 'My Projects';
+        addressText.textContent = folder || tag ? t('My Projects') + '\\' + title : 'My Projects';
         sideIcon.src = icon32(icon);
         sideTitle.textContent = title;
-        upButton.disabled = !folder;
+        upButton.disabled = !folder && !tag;
         render();
         renderSide();
         statusMain.textContent = countText(itemsHere().length);
-        if (name) reveal(name);
     }
 
     // 选中某个作品并滚动到它（GitHub / itch.io 窗口的 "Show in My Projects"）
@@ -168,7 +184,7 @@ function createProjects(startFolder, startName) {
     win.openFolder = openFolder;
 
     function goUp() {
-        if (folder) openFolder(null);
+        if (folder || tag) openFolder(null);
     }
 
     function openItem(item) {
@@ -188,12 +204,21 @@ function createProjects(startFolder, startName) {
         return a;
     }
 
+    function tagButton(name) {
+        const button = createEl('button', 'folder-side-tag', name);
+        button.type = 'button';
+        button.disabled = name === tag;
+        button.addEventListener('click', function () { openTag(name); });
+        return button;
+    }
+
     function renderSide() {
         if (!selected) {
-            const hint = folder ? t(folder.description || '') : 'Everything I made, sorted into folders.';
+            const hint = tag ? 'Works from every folder with this tag.'
+                : folder ? t(folder.description || '') : 'Everything I made, sorted into folders.';
             sideBody.replaceChildren(
                 createEl('p', '', hint || ''),
-                createEl('p', 'folder-side-hint', folder
+                createEl('p', 'folder-side-hint', folder || tag
                     ? 'Select an item to view its description. Double-click to open it.'
                     : 'Double-click a folder to open it.')
             );
@@ -213,6 +238,12 @@ function createProjects(startFolder, startName) {
             createEl('strong', 'folder-side-name', project.name),
             createEl('p', 'folder-side-type', t(projectKind(project).type) + (project.year ? ' · ' + project.year : ''))
         ];
+        if (project.tags.length) {
+            const row = createEl('div', 'folder-side-tags');
+            row.appendChild(createEl('span', 'folder-side-hint', 'Tags:'));
+            project.tags.forEach(function (name) { row.appendChild(tagButton(name)); });
+            parts.push(row);
+        }
         // Win98 Web 视图里选中图片时显示的预览
         if (project.cover) {
             const preview = createEl('img', 'folder-side-preview');
@@ -297,7 +328,7 @@ function createProjects(startFolder, startName) {
     }
 
     function renderDetails() {
-        const columns = folder
+        const columns = folder || tag
             ? [['name', 'Name'], ['description', 'Description'], ['year', 'Year'], ['type', 'Type']]
             : [['name', 'Name'], ['description', 'Description'], ['type', 'Type']];
         const table = createEl('table', 'listview');
@@ -325,7 +356,7 @@ function createProjects(startFolder, startName) {
             if (item.project && isNewProject(item.project)) name.appendChild(newBadge());
             nameCell.appendChild(name);
             tr.append(nameCell, createEl('td', 'muted', item.folder ? countText(projectsIn(catalog, item.folder.id).length) : itemDescription(item)));
-            if (folder) tr.appendChild(createEl('td', '', item.project.year ? String(item.project.year) : ''));
+            if (folder || tag) tr.appendChild(createEl('td', '', item.project.year ? String(item.project.year) : ''));
             tr.appendChild(createEl('td', '', itemType(item)));
             tr.title = itemDescription(item);
             bind(tr, item);
@@ -354,7 +385,7 @@ function createProjects(startFolder, startName) {
     // Backspace 返回上一级，Enter 打开选中项（与 Windows 资源管理器一致）
     win.addEventListener('keydown', function (event) {
         if (event.target.closest('input, textarea')) return;
-        if (event.key === 'Backspace' && folder) {
+        if (event.key === 'Backspace' && (folder || tag)) {
             event.preventDefault();
             goUp();
         } else if (event.key === 'Enter' && selected) {
