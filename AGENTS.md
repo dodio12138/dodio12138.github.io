@@ -103,6 +103,10 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 - Secrets: `INSTAGRAM_TOKEN` (Instagram long-lived token, refreshed every run) and optional `GH_PAT` (fine-grained token with this repo's "Secrets: Read and write", used to save the refreshed token). Never print or commit tokens; all Instagram requests go through `instagramGet`, which strips the token from error messages.
 - GitHub disables scheduled workflows after 60 days without repository activity; re-enable it from the Actions tab if that happens.
 
+### My status
+
+`my-status.json` holds the levels shown on the itch.io profile and in Levy's PC → Status. `.github/workflows/my-status.yml` ("Set my status", a form in the Actions tab; Studio Hub triggers the same one) runs `scripts/my-status.mjs`, which changes the numbers and draws `res/img/status/<id>.svg`. The itch.io profile links to those files and to `res/img/itch-icons.png`, `res/img/desk-bunny.png`, `res/fonts/w95fa.woff2` and several `res/icon/16/` icons: don't rename them.
+
 ## Testing Guidelines
 
 No automated test framework is configured. For each change, run the local server and manually verify the affected pages in a desktop browser. Check the console for errors, confirm links and double-click window actions still work, and test responsive behavior when editing layout. If you change `sw.js`, `manifest.json`, or cached assets, test in a fresh/incognito session or clear site data to avoid stale cache results.

@@ -1,0 +1,22 @@
+{
+    "updated": "2026-12-25",
+    "groups": [
+        {
+            "name": "Status",
+            "items": [
+                { "id": "health", "name": "Health", "value": 8 },
+                { "id": "attack", "name": "Attack", "value": 5 },
+                { "id": "defence", "name": "Defence", "value": 6 }
+            ]
+        },
+        {
+            "name": "Skills",
+            "items": [
+                { "id": "code", "name": "Code", "value": 7 },
+                { "id": "camera", "name": "Camera", "value": 8 },
+                { "id": "art", "name": "Art", "value": 5 },
+                { "id": "ideas", "name": "Ideas", "value": 8 }
+            ]
+        }
+    ]
+}

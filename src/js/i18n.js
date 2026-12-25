@@ -49,7 +49,7 @@ const ZH = {
     'Visit &Website': '访问网站(&W)', '&Search': '搜索(&S)', '&Play': '播放(&P)',
     '&Newest First': '最新优先(&N)', '&Most Played': '播放最多(&M)', 'Empty Recycle &Bin': '清空回收站(&B)',
     'View devices by &type': '按类型查看设备(&T)', 'View devices by &connection': '按连接查看设备(&C)',
-    '&General': '常规(&G)', '&Device Manager': '设备管理(&D)', '&Performance': '性能(&P)',
+    '&General': '常规(&G)', '&Status': '状态(&S)', 'Status': '状态', 'Skills': '技能', 'Health': '体力', 'Attack': '攻击', 'Defence': '防御', 'Code': '代码', 'Camera': '摄影', 'Art': '美术', 'Ideas': '点子', 'The status could not be read.': '读不到状态。', '&Device Manager': '设备管理(&D)', '&Performance': '性能(&P)',
     '&Date/Time': '日期/时间(&D)', '&Time Zone': '时区(&T)', '&Regional Settings': '区域设置(&R)',
     '&Pet': '摸摸(&P)', '&Feed Grass': '喂草(&F)',
     'Open on &GitHub': '在 GitHub 上打开(&G)', 'Open Profile on &GitHub': '在 GitHub 上打开主页(&G)',

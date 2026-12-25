@@ -1,0 +1,91 @@
+# 改 Levy 的状态（itch.io 主页和 Levy's PC 上的进度条）：
+# 仓库的 Actions → "Set my status" → "Run workflow"，选数值，"-" 表示不改。工作台（Studio Hub）的「我的状态」也是触发这一个。
+# 加一项：先加进 my-status.json，再在下面 inputs 和 env 里各加一行。
+
+name: Set my status
+
+on:
+    workflow_dispatch:
+        inputs:
+            health:
+                description: Health
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+            attack:
+                description: Attack
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+            defence:
+                description: Defence
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+            code:
+                description: Code
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+            camera:
+                description: Camera
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+            art:
+                description: Art
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+            ideas:
+                description: Ideas
+                type: choice
+                default: '-'
+                options: ['-', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+
+permissions:
+    contents: write
+    pages: write
+
+concurrency:
+    group: my-status
+    cancel-in-progress: false
+
+jobs:
+    set:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+
+            - name: Change and redraw
+              run: node scripts/my-status.mjs
+              env:
+                  SET_HEALTH: ${{ inputs.health }}
+                  SET_ATTACK: ${{ inputs.attack }}
+                  SET_DEFENCE: ${{ inputs.defence }}
+                  SET_CODE: ${{ inputs.code }}
+                  SET_CAMERA: ${{ inputs.camera }}
+                  SET_ART: ${{ inputs.art }}
+                  SET_IDEAS: ${{ inputs.ideas }}
+
+            - name: Commit
+              id: commit
+              run: |
+                  git add my-status.json res/img/status
+                  if git diff --cached --quiet; then
+                      echo "No changes."
+                      exit 0
+                  fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -m "更新状态"
+                  git pull --rebase
+                  git push
+                  echo "changed=true" >> "$GITHUB_OUTPUT"
+
+            # 机器人推送的提交不一定会触发 Pages 重新部署，这里主动请求一次
+            - name: Rebuild GitHub Pages
+              if: steps.commit.outputs.changed == 'true'
+              run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Could not request a Pages build; the site will update on the next deploy."
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

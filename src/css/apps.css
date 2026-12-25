@@ -928,6 +928,23 @@
     margin: 4px 4px 12px;
 }
 
+/* 10 格的进度条，和 scripts/my-status.mjs 画给 itch.io 的一样 */
+.mypc-perf-table:has(.mypc-level) dt {
+    min-width: 56px;
+}
+
+.mypc-level {
+    display: inline-block;
+    width: 120px;
+    height: 14px;
+    margin-right: 10px;
+    padding: 2px;
+    vertical-align: middle;
+    background: repeating-linear-gradient(90deg, var(--Highlight) 0 10px, var(--ButtonHilight) 0 12px) 2px 2px / calc(var(--level) * 12px) 14px no-repeat var(--ButtonHilight);
+    box-shadow: var(--bevel-shallow);
+    box-sizing: content-box;
+}
+
 .mypc-perf-note {
     margin: 0 4px 4px;
 }

@@ -167,7 +167,34 @@ function createMyPC() {
     advanced.appendChild(advancedButtons);
     perf.append(status, advanced);
 
+    // ---------- Status：my-status.json 里的数值，itch.io 主页显示的也是这一份 ----------
+    const levels = createEl('div', 'mypc-performance');
+    levels.appendChild(createEl('p', 'mypc-perf-note', 'Loading...'));
+    fetch('my-status.json', { cache: 'no-cache' }).then(function (response) {
+        if (!response.ok) throw new Error('my-status.json: HTTP ' + response.status);
+        return response.json();
+    }).then(function (data) {
+        levels.replaceChildren();
+        data.groups.forEach(function (group) {
+            const box = createEl('fieldset', 'groupbox');
+            box.appendChild(createEl('legend', '', group.name));
+            const list = createEl('dl', 'mypc-perf-table');
+            group.items.forEach(function (item) {
+                const bar = createEl('span', 'mypc-level');
+                bar.style.setProperty('--level', item.value);
+                const value = createEl('dd');
+                value.append(bar, item.value + '/10');
+                list.append(createEl('dt', '', item.name), value);
+            });
+            box.appendChild(list);
+            levels.appendChild(box);
+        });
+    }).catch(function () {
+        levels.replaceChildren(createEl('p', 'mypc-perf-note', 'The status could not be read.'));
+    });
+
     addTab('general', '&General', general);
+    addTab('status', '&Status', levels);
     addTab('devices', '&Device Manager', devices);
     addTab('performance', '&Performance', perf);
     showTab('general');
