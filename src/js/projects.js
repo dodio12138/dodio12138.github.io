@@ -309,7 +309,7 @@ function createProjects(startFolder, startName) {
             const el = createEl('div', 'iconview-item');
             // 有封面（itch.io 封面或网页截图）的作品用像素缩略图，其余用图标
             let img;
-            if (item.project && item.project.cover) {
+            if (item.project && item.project.cover && !item.project.icon) {
                 img = pixelThumb(item.project.cover, 32, itemIcon(item, 32));
             } else {
                 img = createEl('img');

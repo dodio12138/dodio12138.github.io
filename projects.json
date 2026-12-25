@@ -12,12 +12,14 @@
     "projects": [
         {
             "name": "Up and to the Right",
+            "icon": "up-and-to-the-right",
             "category": "games",
             "tags": ["Puzzle"],
             "itch": "https://dodio12138.itch.io/up-and-to-the-right"
         },
         {
             "name": "Slotwich",
+            "icon": "slotwich",
             "category": "games",
             "tags": ["Strategy", "Pixel art", "Game jam"],
             "itch": "https://dodio12138.itch.io/slotwich"
@@ -35,6 +37,7 @@
         },
         {
             "name": "SHIFT PONG",
+            "icon": "shift-pong",
             "category": "games",
             "tags": ["Pixel art", "Game jam"],
             "year": 2026,
@@ -52,18 +55,21 @@
         },
         {
             "name": "Edit Duel",
+            "icon": "edit-duel",
             "category": "games",
             "tags": ["Strategy", "Pixel art", "Game jam"],
             "itch": "https://dodio12138.itch.io/edit-duel"
         },
         {
             "name": "Let the Boss Win",
+            "icon": "let-the-boss-win",
             "category": "games",
             "tags": ["Puzzle", "Pixel art"],
             "itch": "https://dodio12138.itch.io/let-the-boss-win"
         },
         {
             "name": "Final_Final_v7",
+            "icon": "final-final-v7",
             "category": "games",
             "tags": ["Puzzle", "Design"],
             "year": 2026,
@@ -81,6 +87,7 @@
         },
         {
             "name": "终端三国",
+            "icon": "sanguo",
             "category": "games",
             "tags": ["Strategy", "History"],
             "year": 2026,
@@ -208,6 +215,7 @@
         },
         {
             "name": "Vintage Iron Gate Generator",
+            "icon": "iron-gate",
             "category": "generators",
             "tags": ["Generator"],
             "year": 2026,
@@ -217,6 +225,7 @@
         },
         {
             "name": "Cloud Generator",
+            "icon": "cloud-generator",
             "category": "generators",
             "tags": ["Generator", "Pixel art"],
             "year": 2026,
@@ -255,6 +264,7 @@
         },
         {
             "name": "Unit Symbol Editor",
+            "icon": "unit-symbol",
             "category": "tools",
             "tags": ["Strategy", "Design"],
             "year": 2026,
@@ -332,6 +342,7 @@
         },
         {
             "name": "BmpEncryptor",
+            "icon": "bmp-encryptor",
             "category": "archive",
             "tags": ["Utility"],
             "year": 2023,
@@ -365,11 +376,13 @@
         },
         {
             "name": "ReBirth",
+            "icon": "rebirth",
             "category": "archive",
             "itch": "https://dodio12138.itch.io/rebirth"
         },
         {
             "name": "PlayEverythingLikeMusic",
+            "icon": "play-music",
             "category": "archive",
             "tags": ["Game jam"],
             "itch": "https://dodio12138.itch.io/playeverythinglikemusic"

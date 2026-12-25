@@ -358,8 +358,8 @@ const PROJECT_WEB_TYPES = { games: 'Web Game', ai: 'Web App', apps: 'Web App', g
 function projectKind(project) {
     const app = appForUrl(project.url);
     if (app && app !== 'github') return { type: 'Application', icon: app === 'meterminal' ? 'console' : app };
-    if (/github\.com\//i.test(project.url)) return { type: 'GitHub Repository', icon: 'github' };
-    if (/\.itch\.io\//i.test(project.url)) return { type: 'itch.io Page', icon: 'itch' };
+    if (/github\.com\//i.test(project.url)) return { type: 'GitHub Repository', icon: project.icon || 'github' };
+    if (/\.itch\.io\//i.test(project.url)) return { type: 'itch.io Page', icon: project.icon || 'itch' };
     return { type: PROJECT_WEB_TYPES[project.category] || 'Web Page', icon: project.icon || 'web-file' };
 }
 
