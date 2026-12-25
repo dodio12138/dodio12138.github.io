@@ -4,7 +4,7 @@
         {
             "name": "Status",
             "items": [
-                { "id": "health", "name": "Health", "value": 7 },
+                { "id": "health", "name": "Health", "value": 8 },
                 { "id": "attack", "name": "Attack", "value": 5 },
                 { "id": "defence", "name": "Defence", "value": 6 }
             ]
