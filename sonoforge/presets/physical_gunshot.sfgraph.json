@@ -1,0 +1,141 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-gunshot",
+  "name": "physical_gunshot",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "blast",
+      "type": "sf.physics.blast",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "kind": "gunshot",
+        "energy_kg": 0.002,
+        "distance_m": 25,
+        "height_m": 1.5,
+        "ground_reflect": 0.6,
+        "crack_db": -80,
+        "rumble_db": -14,
+        "rumble_s": 0.9
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.5,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 6.2
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "blast",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "distance": {
+      "value": 0.5,
+      "label": "Distance",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "caliber": {
+      "value": 0.5,
+      "label": "Calibre",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.distance",
+      "target": {
+        "node": "blast",
+        "parameter": "distance_m"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 8,
+        "maximum": 400
+      }
+    },
+    {
+      "source": "macros.caliber",
+      "target": {
+        "node": "blast",
+        "parameter": "energy_kg"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.0005,
+        "maximum": 0.01
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 2400,
+      "target": {
+        "node": "blast",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 96000
+  },
+  "metadata": {
+    "description": "A gunshot outdoors: a Friedlander blast wave, its reflection from the ground and the echoes. Duller with distance.",
+    "tags": [
+      "blast",
+      "physics",
+      "gunshot"
+    ]
+  },
+  "ui": {}
+}

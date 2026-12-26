@@ -1,0 +1,354 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-stone-in-well",
+  "name": "stone_in_well",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "wall",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "bounces": 1,
+        "restitution": 0.4,
+        "gap_scale": 1.2,
+        "velocity": 2,
+        "contact_ms": 0.12,
+        "hammer_mass": 0.2,
+        "object_mass": 3,
+        "source": "bar",
+        "fundamental_hz": 1100,
+        "mode_count": 10,
+        "inharmonicity": 0.5,
+        "base_t60": 0.03,
+        "damping_slope": 2,
+        "click_db": -14,
+        "gain_db": -45.62
+      }
+    },
+    {
+      "id": "plunge",
+      "type": "sf.physics.liquid",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "splash",
+        "splash_count": 320,
+        "splash_ms": 420,
+        "radius_min_mm": 0.7,
+        "radius_max_mm": 11,
+        "size_slope": 1.7,
+        "impact_db": 4,
+        "bubble_probability": 1,
+        "gain_db": -9.7
+      }
+    },
+    {
+      "id": "spray",
+      "type": "sf.source.texture",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mod_rate_hz": 25,
+        "mod_depth_db": 4,
+        "coherence": 0.6,
+        "grain_density": 700,
+        "grain_ms": 4,
+        "grain_db": 12,
+        "band500_db": -14,
+        "band1k_db": -7,
+        "band2k_db": -6,
+        "band4k_db": -10,
+        "band8k_db": -18,
+        "gain_db": -10.2
+      }
+    },
+    {
+      "id": "spray_env",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "fallback",
+      "type": "sf.physics.liquid",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "splash",
+        "splash_count": 38,
+        "splash_ms": 1100,
+        "radius_min_mm": 1.2,
+        "radius_max_mm": 5,
+        "size_slope": 1.2,
+        "impact_db": -4,
+        "gain_db": -6.58
+      }
+    },
+    {
+      "id": "column",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity": 2,
+        "contact_ms": 6,
+        "contact_alpha": 2,
+        "hammer_mass": 0.2,
+        "object_mass": 3,
+        "source": "harmonic",
+        "fundamental_hz": 74,
+        "mode_count": 6,
+        "base_t60": 0.9,
+        "damping_slope": 6,
+        "click_db": -80,
+        "gain_db": -40.38
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 5,
+        "source_height_m": 0.05,
+        "mic_height_m": 3,
+        "floor_reflect": 0.5,
+        "room_size_m": 8,
+        "wall_reflect": 0.92,
+        "t60_low": 1.9,
+        "t60_mid": 1.8,
+        "t60_high": 1.2,
+        "reverb_db": -13,
+        "early_db": 0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.5,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 3.43
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "wall",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "plunge",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "spray",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "spray_env",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "spray_env",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "fallback",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "column",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [
+    {
+      "target": {
+        "node": "spray_env",
+        "parameter": "gain_db"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": -90.0
+        },
+        {
+          "frame": 38304,
+          "value": -90.0
+        },
+        {
+          "frame": 38640,
+          "value": 0.0
+        },
+        {
+          "frame": 45600,
+          "value": -8.0
+        },
+        {
+          "frame": 60000,
+          "value": -22.0
+        },
+        {
+          "frame": 79200,
+          "value": -45.0
+        },
+        {
+          "frame": 84000,
+          "value": -90.0
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "wall",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 38400,
+      "target": {
+        "node": "plunge",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 38400,
+      "target": {
+        "node": "column",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 52800,
+      "target": {
+        "node": "fallback",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 223200
+  },
+  "metadata": {
+    "description": "A stone dropped into a deep well: it knocks the wall on the way down, a moment later the splash comes up, and the shaft hums",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

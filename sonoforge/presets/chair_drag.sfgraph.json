@@ -1,0 +1,1058 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-chair-drag",
+  "name": "chair_drag",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 21,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "table",
+        "mode_count": 24,
+        "contact_ms": 0.01849,
+        "contact_alpha": 1.5,
+        "dissipation": 0.5,
+        "object_mass": 4.62531,
+        "noise_db": -28.595,
+        "noise63_db": -55.1125,
+        "noise63_ms": 7.118058,
+        "noise125_db": -77.015703,
+        "noise125_ms": 5.364341,
+        "noise250_db": -5.625625,
+        "noise250_ms": 58.272837,
+        "noise500_db": -19.072657,
+        "noise500_ms": 44.527643,
+        "noise1k_db": -17.667968,
+        "noise1k_ms": 58.242982,
+        "noise2k_db": -37.69836,
+        "noise2k_ms": 81.723368,
+        "noise4k_db": -80.0,
+        "noise4k_ms": 31.138154,
+        "noise8k_db": -72.365,
+        "noise8k_ms": 17.255213,
+        "noise16k_db": -80.0,
+        "noise16k_ms": 7.118058,
+        "motion": "slide",
+        "speed": 0.3,
+        "pressure": 5.0,
+        "oversample": 4,
+        "texture_depth": 0.0003,
+        "grain_mm": 2.25173,
+        "tip_mm": 0.04004,
+        "probe_mass": 0.03315,
+        "noise_decay_scale": 1.7046,
+        "tilt_db_oct": 3.4632,
+        "decay_scale": 0.99557,
+        "damping_slope": 7.119,
+        "support_db": -0.278,
+        "support_hz": 195.38744,
+        "support_t60": 0.08765,
+        "gain_db": -7.296,
+        "speed_scale": 6.23704,
+        "pressure_scale": 1.89945,
+        "roughness": 0.5879,
+        "mu_static": 1.01124,
+        "mu_dynamic": 0.8937,
+        "stribeck_speed": 0.5,
+        "friction_noise": 0.0,
+        "friction_coupling": 1.1529,
+        "mode1_hz": 78.990099,
+        "mode1_t60": 0.98799,
+        "mode1_db": -13.996719,
+        "mode2_hz": 110.079208,
+        "mode2_t60": 0.681711,
+        "mode2_db": -11.121562,
+        "mode3_hz": 283.4,
+        "mode3_t60": 1.0426,
+        "mode3_db": -6.341562,
+        "mode4_hz": 662.52,
+        "mode4_t60": 0.5924,
+        "mode4_db": -52.375078,
+        "mode5_hz": 773.89,
+        "mode5_t60": 0.2537,
+        "mode5_db": -35.386562,
+        "mode6_hz": 1495.57,
+        "mode6_t60": 3.6293,
+        "mode6_db": -80.0,
+        "mode7_hz": 2293.56,
+        "mode7_t60": 4.57665,
+        "mode7_db": -80.0,
+        "mode8_hz": 2590.65,
+        "mode8_t60": 4.41792,
+        "mode8_db": -54.431719,
+        "mode9_hz": 2818.1,
+        "mode9_t60": 4.3335,
+        "mode9_db": -50.833594,
+        "mode10_hz": 3322.15,
+        "mode10_t60": 3.5549,
+        "mode10_db": -56.99,
+        "mode11_hz": 5674.62,
+        "mode11_t60": 2.6935,
+        "mode11_db": -53.428281,
+        "mode12_hz": 5817.34,
+        "mode12_t60": 2.5103,
+        "mode12_db": -57.808204,
+        "mode13_hz": 6048.28,
+        "mode13_t60": 1.6776,
+        "mode13_db": -80.0,
+        "mode14_hz": 6137.59,
+        "mode14_t60": 1.9401,
+        "mode14_db": -48.493203,
+        "mode15_hz": 7814.95,
+        "mode15_t60": 5.6318,
+        "mode15_db": -48.152187,
+        "mode16_hz": 7977.68,
+        "mode16_t60": 1.846923,
+        "mode16_db": -53.400937,
+        "mode17_hz": 8376.46,
+        "mode17_t60": 4.3968,
+        "mode17_db": -51.297032,
+        "mode18_hz": 8570.44,
+        "mode18_t60": 2.2765,
+        "mode18_db": -66.493125,
+        "mode19_hz": 8894.44,
+        "mode19_t60": 5.8327,
+        "mode19_db": -52.986094,
+        "mode20_hz": 9196.52,
+        "mode20_t60": 2.5915,
+        "mode20_db": -59.76625,
+        "mode21_hz": 9302.75,
+        "mode21_t60": 3.4861,
+        "mode21_db": -50.640937,
+        "mode22_hz": 9387.14,
+        "mode22_t60": 3.3398,
+        "mode22_db": -53.074688,
+        "mode23_hz": 10777.37,
+        "mode23_t60": 2.1407,
+        "mode23_db": -64.408673,
+        "mode24_hz": 10840.65,
+        "mode24_t60": 2.6288,
+        "mode24_db": -50.604062,
+        "pitch_scale": 1.0
+      }
+    },
+    {
+      "id": "touch",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "table",
+        "mode_count": 6,
+        "velocity": 1.0,
+        "velocity_jitter": 0.3,
+        "contact_ms": 0.05252,
+        "contact_alpha": 1.5,
+        "dissipation": 0.45,
+        "hammer_mass": 0.05,
+        "object_mass": 0.244949,
+        "click_db": -35.6088,
+        "noise_db": 13.795,
+        "position_jitter": 0.3,
+        "contact_jitter": 0.2,
+        "mode_jitter_cents": 6.0,
+        "mode1_hz": 287.89,
+        "mode1_t60": 1.2422,
+        "mode1_db": -12.34,
+        "mode2_hz": 1209.69,
+        "mode2_t60": 0.1254,
+        "mode2_db": -20.19,
+        "mode3_hz": 4513.97,
+        "mode3_t60": 0.1343,
+        "mode3_db": -41.85,
+        "mode4_hz": 7895.08,
+        "mode4_t60": 0.134883,
+        "mode4_db": -38.16,
+        "mode5_hz": 9058.73,
+        "mode5_t60": 0.1759,
+        "mode5_db": -33.85,
+        "mode6_hz": 13682.74,
+        "mode6_t60": 0.332052,
+        "mode6_db": -17.6,
+        "noise63_db": -80.0,
+        "noise63_ms": 40.0,
+        "noise125_db": -80.0,
+        "noise125_ms": 40.0,
+        "noise250_db": -80.0,
+        "noise250_ms": 40.0,
+        "noise500_db": -15.94,
+        "noise500_ms": 230.354331,
+        "noise1k_db": -17.98,
+        "noise1k_ms": 215.485728,
+        "noise2k_db": -26.29,
+        "noise2k_ms": 179.751,
+        "noise4k_db": -36.27,
+        "noise4k_ms": 128.99,
+        "noise8k_db": -50.25,
+        "noise8k_ms": 76.682895,
+        "noise16k_db": -56.03,
+        "noise16k_ms": 69.647792,
+        "gain_db": -31.432,
+        "decay_scale": 0.79181
+      }
+    },
+    {
+      "id": "leg2",
+      "type": "sf.physics.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "table",
+        "mode_count": 24,
+        "contact_ms": 0.02262,
+        "contact_alpha": 1.5,
+        "dissipation": 0.5,
+        "object_mass": 0.873733,
+        "noise_db": -18.03777,
+        "noise63_db": -55.1125,
+        "noise63_ms": 7.118058,
+        "noise125_db": -77.015703,
+        "noise125_ms": 5.364341,
+        "noise250_db": -10.518204,
+        "noise250_ms": 35.88707,
+        "noise500_db": -16.295313,
+        "noise500_ms": 63.838,
+        "noise1k_db": -20.626952,
+        "noise1k_ms": 58.183322,
+        "noise2k_db": -42.66711,
+        "noise2k_ms": 37.503943,
+        "noise4k_db": -80.0,
+        "noise4k_ms": 31.138154,
+        "noise8k_db": -72.365,
+        "noise8k_ms": 17.255213,
+        "noise16k_db": -80.0,
+        "noise16k_ms": 7.118058,
+        "motion": "slide",
+        "speed": 0.3,
+        "pressure": 5.0,
+        "oversample": 4,
+        "texture_depth": 1e-05,
+        "grain_mm": 3.66951,
+        "tip_mm": 0.2319,
+        "probe_mass": 0.10731,
+        "noise_decay_scale": 0.76436,
+        "tilt_db_oct": 6.144909,
+        "decay_scale": 1.49592,
+        "damping_slope": 5.32668,
+        "support_db": 9.726562,
+        "support_hz": 223.315878,
+        "support_t60": 0.0721,
+        "gain_db": -24.96785,
+        "speed_scale": 2.866328,
+        "pressure_scale": 0.195899,
+        "roughness": 0.37754,
+        "mu_static": 1.19298,
+        "mu_dynamic": 0.45829,
+        "stribeck_speed": 0.4669,
+        "friction_noise": 0.07487,
+        "friction_coupling": 1.28168,
+        "mode1_hz": 80.5778,
+        "mode1_t60": 2.03281,
+        "mode1_db": -41.031875,
+        "mode2_hz": 111.18,
+        "mode2_t60": 0.5979,
+        "mode2_db": 1.786641,
+        "mode3_hz": 283.4,
+        "mode3_t60": 0.802,
+        "mode3_db": -2.093515,
+        "mode4_hz": 655.960396,
+        "mode4_t60": 0.632559,
+        "mode4_db": -18.824297,
+        "mode5_hz": 773.89,
+        "mode5_t60": 0.376041,
+        "mode5_db": -35.872892,
+        "mode6_hz": 1495.57,
+        "mode6_t60": 3.6293,
+        "mode6_db": -38.705,
+        "mode7_hz": 2293.56,
+        "mode7_t60": 3.5205,
+        "mode7_db": -32.995781,
+        "mode8_hz": 2590.65,
+        "mode8_t60": 2.614154,
+        "mode8_db": -58.17,
+        "mode9_hz": 2818.1,
+        "mode9_t60": 4.3335,
+        "mode9_db": -57.9,
+        "mode10_hz": 3322.15,
+        "mode10_t60": 3.5549,
+        "mode10_db": -61.49,
+        "mode11_hz": 5674.62,
+        "mode11_t60": 2.6935,
+        "mode11_db": -48.19,
+        "mode12_hz": 5817.34,
+        "mode12_t60": 2.5103,
+        "mode12_db": -52.5875,
+        "mode13_hz": 6048.28,
+        "mode13_t60": 1.6776,
+        "mode13_db": -52.12,
+        "mode14_hz": 6137.59,
+        "mode14_t60": 1.9401,
+        "mode14_db": -57.71,
+        "mode15_hz": 7814.95,
+        "mode15_t60": 4.939415,
+        "mode15_db": -44.66,
+        "mode16_hz": 7977.68,
+        "mode16_t60": 2.401,
+        "mode16_db": -51.1275,
+        "mode17_hz": 8376.46,
+        "mode17_t60": 4.3968,
+        "mode17_db": -56.09,
+        "mode18_hz": 8570.44,
+        "mode18_t60": 2.2765,
+        "mode18_db": -45.3525,
+        "mode19_hz": 8894.44,
+        "mode19_t60": 5.8327,
+        "mode19_db": -51.380625,
+        "mode20_hz": 9196.52,
+        "mode20_t60": 2.5915,
+        "mode20_db": -42.32875,
+        "mode21_hz": 9302.75,
+        "mode21_t60": 3.4861,
+        "mode21_db": -52.68,
+        "mode22_hz": 9387.14,
+        "mode22_t60": 3.3398,
+        "mode22_db": -48.17625,
+        "mode23_hz": 10777.37,
+        "mode23_t60": 2.440774,
+        "mode23_db": -41.059063,
+        "mode24_hz": 10840.65,
+        "mode24_t60": 2.6288,
+        "mode24_db": -51.506406
+      }
+    },
+    {
+      "id": "legs",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 1.0,
+        "decay_s": 0.10307,
+        "damping": 1.0,
+        "early": 0.0875,
+        "predelay_ms": 2.0,
+        "mix": 0.01456
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.541602,
+        "high_boost": 0.95,
+        "balance": 0.108817,
+        "side_low_db": -8.914063,
+        "side_lowmid_db": -24.0,
+        "side_highmid_db": 2.851562,
+        "side_high_db": -0.8125
+      }
+    },
+    {
+      "id": "colour",
+      "type": "sf.filter.graphic_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "eq31_db": 0.0,
+        "eq63_db": 11.778,
+        "eq125_db": 4.236,
+        "eq250_db": -9.528,
+        "eq500_db": 1.331,
+        "eq1k_db": 11.778,
+        "eq2k_db": -4.049,
+        "eq4k_db": -8.576,
+        "eq8k_db": 0.011,
+        "eq16k_db": 7.505,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "colour3",
+      "type": "sf.filter.third_octave_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "band1_db": -11.825,
+        "band2_db": 4.082,
+        "band3_db": -2.474,
+        "band4_db": 1.756,
+        "band5_db": 1.814,
+        "band6_db": -11.975,
+        "band7_db": 6.426,
+        "band8_db": 1.686,
+        "band9_db": 4.191,
+        "band10_db": -1.576,
+        "band11_db": -8.772,
+        "band12_db": 8.51,
+        "band13_db": -0.149,
+        "band14_db": -9.15,
+        "band15_db": 0.011,
+        "band16_db": -0.029,
+        "band17_db": -0.089,
+        "band18_db": -1.646,
+        "band19_db": -2.784,
+        "band20_db": 2.155,
+        "band21_db": -1.097,
+        "band22_db": -3.143,
+        "band23_db": -2.614,
+        "band24_db": 0.349,
+        "band25_db": 1.417,
+        "band26_db": -15.475,
+        "band27_db": 0.0,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -3.67
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "legs",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour3",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "leg2",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "legs",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "legs",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "touch",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "legs",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "object_size": {
+      "value": 0.5,
+      "label": "Size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "damping": {
+      "value": 0.5,
+      "label": "Damping",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.0243,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "speed": {
+      "value": 0.5,
+      "label": "Speed",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pressure": {
+      "value": 0.5,
+      "label": "Pressure",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.object_size",
+      "target": {
+        "node": "object",
+        "parameter": "pitch_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1.6,
+        "maximum": 0.625
+      }
+    },
+    {
+      "source": "macros.damping",
+      "target": {
+        "node": "object",
+        "parameter": "decay_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 2.488925,
+        "maximum": 0.398228
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    },
+    {
+      "source": "macros.speed",
+      "target": {
+        "node": "object",
+        "parameter": "speed_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 2.079013,
+        "maximum": 18.71112
+      }
+    },
+    {
+      "source": "macros.pressure",
+      "target": {
+        "node": "object",
+        "parameter": "pressure_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.63315,
+        "maximum": 5.69835
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "object",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 2400,
+          "value": 0.25066
+        },
+        {
+          "frame": 4800,
+          "value": 0.25066
+        },
+        {
+          "frame": 7200,
+          "value": 0.25066
+        },
+        {
+          "frame": 9600,
+          "value": 0.25325
+        },
+        {
+          "frame": 12000,
+          "value": 0.25472
+        },
+        {
+          "frame": 14400,
+          "value": 0.27359
+        },
+        {
+          "frame": 16800,
+          "value": 0.2887
+        },
+        {
+          "frame": 19200,
+          "value": 0.2951
+        },
+        {
+          "frame": 21600,
+          "value": 0.29531
+        },
+        {
+          "frame": 24000,
+          "value": 0.2895
+        },
+        {
+          "frame": 26400,
+          "value": 0.3
+        },
+        {
+          "frame": 28800,
+          "value": 0.390817
+        },
+        {
+          "frame": 31200,
+          "value": 0.27367
+        },
+        {
+          "frame": 33600,
+          "value": 0.22036
+        },
+        {
+          "frame": 36000,
+          "value": 0.132376
+        },
+        {
+          "frame": 38400,
+          "value": 0.109583
+        },
+        {
+          "frame": 40800,
+          "value": 0.067771
+        },
+        {
+          "frame": 43200,
+          "value": 0.032168
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "object",
+        "parameter": "pressure"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 2400,
+          "value": 5.0
+        },
+        {
+          "frame": 4800,
+          "value": 5.0
+        },
+        {
+          "frame": 7200,
+          "value": 5.0
+        },
+        {
+          "frame": 9600,
+          "value": 5.0
+        },
+        {
+          "frame": 12000,
+          "value": 5.0
+        },
+        {
+          "frame": 14400,
+          "value": 5.0
+        },
+        {
+          "frame": 16800,
+          "value": 5.0
+        },
+        {
+          "frame": 19200,
+          "value": 5.0
+        },
+        {
+          "frame": 21600,
+          "value": 5.0
+        },
+        {
+          "frame": 24000,
+          "value": 5.0
+        },
+        {
+          "frame": 26400,
+          "value": 5.0
+        },
+        {
+          "frame": 28800,
+          "value": 5.0
+        },
+        {
+          "frame": 31200,
+          "value": 5.0
+        },
+        {
+          "frame": 33600,
+          "value": 3.94192
+        },
+        {
+          "frame": 36000,
+          "value": 3.3093
+        },
+        {
+          "frame": 38400,
+          "value": 2.3175
+        },
+        {
+          "frame": 40800,
+          "value": 1.5154
+        },
+        {
+          "frame": 43200,
+          "value": 0.64344
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "leg2",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.15
+        },
+        {
+          "frame": 2880,
+          "value": 0.25066
+        },
+        {
+          "frame": 5280,
+          "value": 0.25066
+        },
+        {
+          "frame": 7680,
+          "value": 0.25066
+        },
+        {
+          "frame": 10080,
+          "value": 0.25325
+        },
+        {
+          "frame": 12480,
+          "value": 0.25472
+        },
+        {
+          "frame": 14880,
+          "value": 0.27359
+        },
+        {
+          "frame": 17280,
+          "value": 0.165262
+        },
+        {
+          "frame": 19680,
+          "value": 0.2951
+        },
+        {
+          "frame": 22080,
+          "value": 0.29531
+        },
+        {
+          "frame": 24480,
+          "value": 0.2895
+        },
+        {
+          "frame": 26880,
+          "value": 0.3
+        },
+        {
+          "frame": 29280,
+          "value": 0.29569
+        },
+        {
+          "frame": 31680,
+          "value": 0.27367
+        },
+        {
+          "frame": 34080,
+          "value": 0.27545
+        },
+        {
+          "frame": 36480,
+          "value": 0.185001
+        },
+        {
+          "frame": 38880,
+          "value": 0.11587
+        },
+        {
+          "frame": 41280,
+          "value": 0.084713
+        },
+        {
+          "frame": 43680,
+          "value": 0.050263
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "leg2",
+        "parameter": "pressure"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 2880,
+          "value": 5.0
+        },
+        {
+          "frame": 5280,
+          "value": 5.0
+        },
+        {
+          "frame": 7680,
+          "value": 5.0
+        },
+        {
+          "frame": 10080,
+          "value": 5.0
+        },
+        {
+          "frame": 12480,
+          "value": 5.0
+        },
+        {
+          "frame": 14880,
+          "value": 5.0
+        },
+        {
+          "frame": 17280,
+          "value": 5.0
+        },
+        {
+          "frame": 19680,
+          "value": 5.0
+        },
+        {
+          "frame": 22080,
+          "value": 5.0
+        },
+        {
+          "frame": 24480,
+          "value": 5.0
+        },
+        {
+          "frame": 26880,
+          "value": 5.0
+        },
+        {
+          "frame": 29280,
+          "value": 5.0
+        },
+        {
+          "frame": 31680,
+          "value": 5.0
+        },
+        {
+          "frame": 34080,
+          "value": 4.4072
+        },
+        {
+          "frame": 36480,
+          "value": 3.3093
+        },
+        {
+          "frame": 38880,
+          "value": 2.3175
+        },
+        {
+          "frame": 41280,
+          "value": 1.5154
+        },
+        {
+          "frame": 43680,
+          "value": 0.8043
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 3500,
+      "target": {
+        "node": "touch",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 46020
+  },
+  "metadata": {
+    "description": "A chair pulled back, its feet dragging briefly on the floor. Fitted to a recording.",
+    "tags": [
+      "calibrated",
+      "drag",
+      "friction",
+      "physics",
+      "realistic"
+    ],
+    "calibration": {
+      "reference": "小森平的免費下載音效 / pulling_back_a_chair.mp3",
+      "source": "https://taira-komori.net/freesoundtw.html",
+      "segment": "all",
+      "score": 67.1,
+      "score_sd": 1.19,
+      "score_seeds": 16,
+      "seeds": {
+        "tuned_on": 4,
+        "reported_on": "held-out"
+      },
+      "model": "physics",
+      "started_from": "warm, new gesture",
+      "metric": "fit_reference v0.7 (spectrum, bands, decay, centroid, attack, stereo; background-aware; colour + stereo matched)",
+      "eq": {
+        "max_db": 12.0,
+        "rms_db": 5.5,
+        "range_db": 23.8,
+        "bands_near_limit": 4,
+        "limit_db": 12.0
+      },
+      "scores": {
+        "previous_preset": 62.9,
+        "physics_fit": 66.1,
+        "physics_finished": 66.4
+      },
+      "models_tried": [
+        {
+          "model": "table",
+          "parameters": 33,
+          "fitted": 53.3,
+          "matched": 53.6
+        },
+        {
+          "model": "warm",
+          "parameters": 28,
+          "fitted": 63.2,
+          "matched": 62.9
+        },
+        {
+          "model": "warm, new gesture",
+          "parameters": 38,
+          "fitted": 66.1,
+          "matched": 66.1
+        }
+      ],
+      "fair": {
+        "fair": 87.8,
+        "misfit": 0.324,
+        "energy_score": 0.6821,
+        "plain": 67.1,
+        "model_spread": 0.3149,
+        "real_spread": 0.3581,
+        "uncertainty": 1.0,
+        "misfit_parts": {
+          "spectrum": -0.014,
+          "bands": 0.121,
+          "decay": 0.031,
+          "centroid": 0.065,
+          "attack": 0.124,
+          "stereo": -0.002
+        },
+        "renders": 16,
+        "floor": "typical"
+      }
+    },
+    "analysis": {
+      "modes": 2,
+      "gesture_points": 19
+    }
+  },
+  "ui": {}
+}

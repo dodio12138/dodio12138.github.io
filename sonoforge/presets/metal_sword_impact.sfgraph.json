@@ -1,0 +1,132 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-metal-sword-impact",
+  "name": "metal_sword_impact",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 12345,
+  "nodes": [
+    {
+      "id": "impact",
+      "type": "sf.excitation.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"contact_ms": 2.0, "energy": 0.7, "brightness": 0.85, "noise_mix": 0.35},
+      "ui": {"x": 40, "y": 80}
+    },
+    {
+      "id": "resonator",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 420.0,
+        "decay_s": 1.6,
+        "mode_count": 12,
+        "mode_model": "bar",
+        "inharmonicity": 0.15,
+        "high_damping": 0.35,
+        "mode_rolloff": 0.4,
+        "detune_cents": 6.0,
+        "wet": 1.0
+      },
+      "ui": {"x": 260, "y": 80}
+    },
+    {
+      "id": "contact_noise",
+      "type": "sf.source.noise",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"color": "white", "gain": 0.6},
+      "ui": {"x": 40, "y": 260}
+    },
+    {
+      "id": "contact_env",
+      "type": "sf.envelope.ad",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"attack_ms": 0.2, "decay_ms": 45.0, "curve": "exponential", "level": 0.7},
+      "ui": {"x": 260, "y": 260}
+    },
+    {
+      "id": "contact_filter",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"mode": "highpass", "cutoff_hz": 3500.0, "resonance": 0.9},
+      "ui": {"x": 480, "y": 260}
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"gain_db": -3.0},
+      "ui": {"x": 700, "y": 160}
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"pan": 0.0},
+      "ui": {"x": 900, "y": 160}
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {"gain_db": 7.5},
+      "ui": {"x": 1100, "y": 160}
+    }
+  ],
+  "connections": [
+    {"from": {"node": "impact", "port": "audio_out"}, "to": {"node": "resonator", "port": "excitation_in"}},
+    {"from": {"node": "contact_noise", "port": "audio_out"}, "to": {"node": "contact_env", "port": "audio_in"}},
+    {"from": {"node": "contact_env", "port": "audio_out"}, "to": {"node": "contact_filter", "port": "audio_in"}},
+    {"from": {"node": "resonator", "port": "audio_out"}, "to": {"node": "mix", "port": "audio_in"}},
+    {"from": {"node": "contact_filter", "port": "audio_out"}, "to": {"node": "mix", "port": "audio_in"}},
+    {"from": {"node": "mix", "port": "audio_out"}, "to": {"node": "stereo", "port": "audio_in"}},
+    {"from": {"node": "stereo", "port": "audio_out"}, "to": {"node": "out", "port": "audio_in"}}
+  ],
+  "macros": {
+    "impact_energy": {"value": 0.7, "label": "Impact strength", "type": "float", "minimum": 0.0, "maximum": 1.0},
+    "object_size": {"value": 0.45, "label": "Size", "type": "float", "minimum": 0.0, "maximum": 1.0},
+    "contact_hardness": {"value": 0.85, "label": "Contact hardness", "type": "float", "minimum": 0.0, "maximum": 1.0},
+    "damping": {"value": 0.3, "label": "Damping", "type": "float", "minimum": 0.0, "maximum": 1.0}
+  },
+  "bindings": [
+    {"source": "macros.impact_energy", "target": {"node": "impact", "parameter": "energy"},
+     "transform": {"kind": "linear", "scale": 1.0, "offset": 0.0}},
+    {"source": "macros.impact_energy", "target": {"node": "contact_env", "parameter": "level"},
+     "transform": {"kind": "clamped_linear", "scale": 1.0, "offset": 0.0, "minimum": 0.0, "maximum": 1.0}},
+    {"source": "macros.object_size", "target": {"node": "resonator", "parameter": "fundamental_hz"},
+     "transform": {"kind": "exponential", "minimum": 1400.0, "maximum": 160.0}},
+    {"source": "macros.contact_hardness", "target": {"node": "impact", "parameter": "contact_ms"},
+     "transform": {"kind": "exponential", "minimum": 12.0, "maximum": 0.8}},
+    {"source": "macros.contact_hardness", "target": {"node": "impact", "parameter": "brightness"},
+     "transform": {"kind": "clamped_linear", "scale": 1.0, "offset": 0.0, "minimum": 0.0, "maximum": 1.0}},
+    {"source": "macros.damping", "target": {"node": "resonator", "parameter": "decay_s"},
+     "transform": {"kind": "exponential", "minimum": 3.5, "maximum": 0.15}},
+    {"source": "macros.damping", "target": {"node": "resonator", "parameter": "high_damping"},
+     "transform": {"kind": "clamped_linear", "scale": 0.6, "offset": 0.2, "minimum": 0.0, "maximum": 1.0}}
+  ],
+  "automation": [],
+  "events": [
+    {"frame": 0, "target": {"node": "impact", "port": "trigger"}, "type": "trigger", "event_id": 1},
+    {"frame": 0, "target": {"node": "contact_env", "port": "trigger"}, "type": "trigger", "event_id": 2}
+  ],
+  "assets": [],
+  "render": {"mode": "tail", "tail_threshold_db": -80.0, "tail_hold_frames": 4800},
+  "metadata": {
+    "description": "An iron sword struck: the modes of a bar with a sharp contact noise. An example, not calibrated to real steel.",
+    "tags": ["metal", "impact", "sword"]
+  },
+  "ui": {"zoom": 1.0}
+}

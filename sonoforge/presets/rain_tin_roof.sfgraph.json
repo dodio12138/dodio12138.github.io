@@ -1,0 +1,863 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-rain-tin-roof",
+  "name": "rain_tin_roof",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "sheet1",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 70,
+        "grain_ms": 1000,
+        "velocity": 5,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.3,
+        "contact_jitter": 0.6,
+        "contact_alpha": 2,
+        "hammer_mass": 0.001,
+        "object_mass": 0.15,
+        "source": "membrane",
+        "fundamental_hz": 120,
+        "mode_count": 64,
+        "inharmonicity": 0.5,
+        "base_t60": 0.1,
+        "damping_slope": 9,
+        "position_jitter": 1,
+        "mode_jitter_cents": 100,
+        "click_db": -40,
+        "polarity_seed": 3,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise500_db": -34,
+        "noise1k_db": -20,
+        "noise2k_db": -11,
+        "noise4k_db": -13,
+        "noise8k_db": -22,
+        "gain_db": -13.85
+      }
+    },
+    {
+      "id": "sheet2",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 90,
+        "grain_ms": 1000,
+        "velocity": 5,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.3,
+        "contact_jitter": 0.6,
+        "contact_alpha": 2,
+        "hammer_mass": 0.001,
+        "object_mass": 0.15,
+        "source": "membrane",
+        "fundamental_hz": 155,
+        "mode_count": 64,
+        "inharmonicity": 0.5,
+        "base_t60": 0.1,
+        "damping_slope": 9,
+        "position_jitter": 1,
+        "mode_jitter_cents": 100,
+        "click_db": -40,
+        "polarity_seed": 4,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise500_db": -34,
+        "noise1k_db": -20,
+        "noise2k_db": -11,
+        "noise4k_db": -13,
+        "noise8k_db": -22,
+        "gain_db": -14.03
+      }
+    },
+    {
+      "id": "sheet3",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 110,
+        "grain_ms": 1000,
+        "velocity": 4.5,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.3,
+        "contact_jitter": 0.6,
+        "contact_alpha": 2,
+        "hammer_mass": 0.001,
+        "object_mass": 0.15,
+        "source": "membrane",
+        "fundamental_hz": 200,
+        "mode_count": 64,
+        "inharmonicity": 0.5,
+        "base_t60": 0.1,
+        "damping_slope": 9,
+        "position_jitter": 1,
+        "mode_jitter_cents": 100,
+        "click_db": -40,
+        "polarity_seed": 5,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise500_db": -34,
+        "noise1k_db": -20,
+        "noise2k_db": -11,
+        "noise4k_db": -13,
+        "noise8k_db": -22,
+        "gain_db": -15.66
+      }
+    },
+    {
+      "id": "near",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 16,
+        "grain_ms": 1000,
+        "velocity": 8,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.4,
+        "contact_jitter": 0.6,
+        "contact_alpha": 2,
+        "hammer_mass": 0.002,
+        "object_mass": 0.15,
+        "source": "membrane",
+        "fundamental_hz": 140,
+        "mode_count": 64,
+        "inharmonicity": 0.5,
+        "base_t60": 0.14,
+        "damping_slope": 7,
+        "position_jitter": 1,
+        "mode_jitter_cents": 100,
+        "click_db": -40,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise500_db": -30,
+        "noise1k_db": -18,
+        "noise2k_db": -12,
+        "noise4k_db": -15,
+        "noise8k_db": -25,
+        "gain_db": -16.86
+      }
+    },
+    {
+      "id": "far",
+      "type": "sf.source.texture",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mod_rate_hz": 9,
+        "mod_depth_db": 1.5,
+        "coherence": 0.3,
+        "grain_density": 2500,
+        "grain_ms": 2,
+        "grain_db": 6,
+        "band250_db": -20,
+        "band500_db": -14,
+        "band1k_db": -9,
+        "band2k_db": -7,
+        "band4k_db": -9,
+        "band8k_db": -16,
+        "gain_db": -21.5
+      }
+    },
+    {
+      "id": "eave",
+      "type": "sf.physics.liquid",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "drip",
+        "rate": 0,
+        "radius_min_mm": 3,
+        "radius_max_mm": 6,
+        "impact_db": -4,
+        "gain_db": -13.52
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 2,
+        "source_height_m": 2.6,
+        "mic_height_m": 1.6,
+        "floor_reflect": 0.4,
+        "room_size_m": 6,
+        "wall_reflect": 0.35,
+        "t60_low": 0.4,
+        "t60_mid": 0.4,
+        "t60_high": 0.3,
+        "reverb_db": -20
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.9,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -1.55
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "sheet1",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "sheet2",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "sheet3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "near",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "far",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "eave",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 0,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 6240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 12480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    },
+    {
+      "frame": 24000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 5
+    },
+    {
+      "frame": 30240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 6
+    },
+    {
+      "frame": 36480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 7
+    },
+    {
+      "frame": 38400,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 8
+    },
+    {
+      "frame": 43200,
+      "target": {
+        "node": "eave",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 9
+    },
+    {
+      "frame": 48000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 10
+    },
+    {
+      "frame": 54240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 11
+    },
+    {
+      "frame": 60480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 12
+    },
+    {
+      "frame": 72000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 13
+    },
+    {
+      "frame": 76800,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 14
+    },
+    {
+      "frame": 78240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 15
+    },
+    {
+      "frame": 84480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 16
+    },
+    {
+      "frame": 96000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 17
+    },
+    {
+      "frame": 102240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 18
+    },
+    {
+      "frame": 108480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 19
+    },
+    {
+      "frame": 110400,
+      "target": {
+        "node": "eave",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 20
+    },
+    {
+      "frame": 115200,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 21
+    },
+    {
+      "frame": 120000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 22
+    },
+    {
+      "frame": 126240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 23
+    },
+    {
+      "frame": 132480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 24
+    },
+    {
+      "frame": 144000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 25
+    },
+    {
+      "frame": 148800,
+      "target": {
+        "node": "eave",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 26
+    },
+    {
+      "frame": 150240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 27
+    },
+    {
+      "frame": 153600,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 28
+    },
+    {
+      "frame": 156480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 29
+    },
+    {
+      "frame": 168000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 30
+    },
+    {
+      "frame": 174240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 31
+    },
+    {
+      "frame": 180480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 32
+    },
+    {
+      "frame": 192000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 33
+    },
+    {
+      "frame": 192000,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 34
+    },
+    {
+      "frame": 198240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 35
+    },
+    {
+      "frame": 204480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 36
+    },
+    {
+      "frame": 216000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 37
+    },
+    {
+      "frame": 220800,
+      "target": {
+        "node": "eave",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 38
+    },
+    {
+      "frame": 222240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 39
+    },
+    {
+      "frame": 228480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 40
+    },
+    {
+      "frame": 230400,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 41
+    },
+    {
+      "frame": 240000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 42
+    },
+    {
+      "frame": 246240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 43
+    },
+    {
+      "frame": 249600,
+      "target": {
+        "node": "eave",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 44
+    },
+    {
+      "frame": 252480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 45
+    },
+    {
+      "frame": 264000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 46
+    },
+    {
+      "frame": 268800,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 47
+    },
+    {
+      "frame": 270240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 48
+    },
+    {
+      "frame": 276480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 49
+    },
+    {
+      "frame": 288000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 50
+    },
+    {
+      "frame": 294240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 51
+    },
+    {
+      "frame": 300480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 52
+    },
+    {
+      "frame": 302400,
+      "target": {
+        "node": "eave",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 53
+    },
+    {
+      "frame": 307200,
+      "target": {
+        "node": "near",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 54
+    },
+    {
+      "frame": 312000,
+      "target": {
+        "node": "sheet1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 55
+    },
+    {
+      "frame": 318240,
+      "target": {
+        "node": "sheet2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 56
+    },
+    {
+      "frame": 324480,
+      "target": {
+        "node": "sheet3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 57
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 336000
+  },
+  "metadata": {
+    "description": "Standing under a tin roof in the rain: drops patter thickly overhead, and now and then a big one falls from the eaves",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

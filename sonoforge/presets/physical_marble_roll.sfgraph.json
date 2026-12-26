@@ -1,0 +1,247 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-marble-roll",
+  "name": "physical_marble_roll",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "motion": "roll",
+        "speed": 0.4,
+        "pressure": 0.2,
+        "texture_depth": 3e-06,
+        "grain_mm": 0.3,
+        "roughness": 0.6,
+        "tip_mm": 8,
+        "probe_mass": 0.02,
+        "contact_ms": 0.05,
+        "source": "bar",
+        "fundamental_hz": 180,
+        "mode_count": 24,
+        "base_t60": 0.35,
+        "damping_slope": 4,
+        "object_mass": 3.0,
+        "noise_db": 0,
+        "noise1k_db": -30,
+        "noise2k_db": -32,
+        "noise4k_db": -36,
+        "support_db": -6,
+        "support_hz": 95,
+        "support_t60": 0.12,
+        "support_mass": 20,
+        "oversample": 4,
+        "gain_db": 40.0
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.35,
+        "decay_s": 0.6,
+        "damping": 0.5,
+        "early": 0.6,
+        "predelay_ms": 3.0,
+        "mix": 0.18
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.35,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 9.8
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "ball_size": {
+      "value": 0.5,
+      "label": "Ball size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "roughness": {
+      "value": 0.6,
+      "label": "Table roughness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.25,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.ball_size",
+      "target": {
+        "node": "object",
+        "parameter": "tip_mm"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 2.0,
+        "maximum": 30.0
+      }
+    },
+    {
+      "source": "macros.roughness",
+      "target": {
+        "node": "object",
+        "parameter": "roughness"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "object",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 4800,
+          "value": 0.55
+        },
+        {
+          "frame": 96000,
+          "value": 0.35
+        },
+        {
+          "frame": 134400,
+          "value": 0.05
+        },
+        {
+          "frame": 144000,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "object",
+        "parameter": "pressure"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 960,
+          "value": 0.2
+        },
+        {
+          "frame": 143000,
+          "value": 0.2
+        },
+        {
+          "frame": 144000,
+          "value": 0.0
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 153600
+  },
+  "metadata": {
+    "description": "A marble rolls over a wooden table. It touches only the tops of the grain, so the pitch of the texture follows its speed (sf.physics.friction, roll).",
+    "tags": [
+      "friction",
+      "roll",
+      "wood",
+      "physics"
+    ]
+  },
+  "ui": {}
+}

@@ -1,0 +1,227 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-wood-drag",
+  "name": "wood_drag",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 502,
+  "nodes": [
+    {
+      "id": "friction",
+      "type": "sf.excitation.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "speed": 0.0,
+        "pressure": 0.8,
+        "roughness": 0.85,
+        "grain": 0.35,
+        "brightness": 0.45
+      }
+    },
+    {
+      "id": "body",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 170.0,
+        "decay_s": 0.18,
+        "mode_count": 10,
+        "mode_model": "bar",
+        "high_damping": 0.85,
+        "mode_rolloff": 0.9,
+        "wet": 0.6
+      }
+    },
+    {
+      "id": "scrape",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mode": "bandpass",
+        "cutoff_hz": 900.0,
+        "resonance": 1.2
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "friction",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "body",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "friction",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "scrape",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "body",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "scrape",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "weight": {
+      "value": 0.8,
+      "label": "Weight",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "roughness": {
+      "value": 0.85,
+      "label": "Ground roughness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.weight",
+      "target": {
+        "node": "friction",
+        "parameter": "pressure"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.roughness",
+      "target": {
+        "node": "friction",
+        "parameter": "roughness"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "friction",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 14400,
+          "value": 0.55
+        },
+        {
+          "frame": 57600,
+          "value": 0.45
+        },
+        {
+          "frame": 76800,
+          "value": 0.6
+        },
+        {
+          "frame": 105600,
+          "value": 0.0
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 124800
+  },
+  "metadata": {
+    "description": "A wooden crate dragged over the ground: rough, broken friction and a deep wooden resonance.",
+    "tags": [
+      "friction",
+      "wood",
+      "drag"
+    ]
+  },
+  "ui": {}
+}

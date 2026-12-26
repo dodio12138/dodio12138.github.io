@@ -1,0 +1,141 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-explosion",
+  "name": "physical_explosion",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "blast",
+      "type": "sf.physics.blast",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "kind": "explosion",
+        "energy_kg": 20,
+        "distance_m": 250,
+        "height_m": 2,
+        "ground_reflect": 0.7,
+        "rumble_db": -6,
+        "rumble_s": 3.5,
+        "debris": 80
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.7,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 13.7
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "blast",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "size": {
+      "value": 0.5,
+      "label": "Charge",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "distance": {
+      "value": 0.5,
+      "label": "Distance",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.size",
+      "target": {
+        "node": "blast",
+        "parameter": "energy_kg"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1,
+        "maximum": 500
+      }
+    },
+    {
+      "source": "macros.distance",
+      "target": {
+        "node": "blast",
+        "parameter": "distance_m"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 80,
+        "maximum": 2000
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 2400,
+      "target": {
+        "node": "blast",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 336000
+  },
+  "metadata": {
+    "description": "A distant explosion: a long pressure wave, a longer rumble, and debris coming down.",
+    "tags": [
+      "blast",
+      "physics",
+      "explosion"
+    ]
+  },
+  "ui": {}
+}

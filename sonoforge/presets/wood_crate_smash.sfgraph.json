@@ -1,0 +1,672 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-wood-crate-smash",
+  "name": "wood_crate_smash",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "body",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity": 5,
+        "contact_ms": 1.2,
+        "contact_alpha": 2,
+        "hammer_mass": 2.5,
+        "object_mass": 6,
+        "source": "membrane",
+        "fundamental_hz": 115,
+        "mode_count": 24,
+        "inharmonicity": 0.3,
+        "base_t60": 0.16,
+        "damping_slope": 14,
+        "click_db": -80,
+        "gain_db": -57.13
+      }
+    },
+    {
+      "id": "crack",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "bar",
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 80,
+        "contact_jitter": 0.5,
+        "noise_db": 0,
+        "noise_jitter_db": 4,
+        "pattern": "bounce",
+        "velocity": 4,
+        "contact_ms": 0.09,
+        "hammer_mass": 0.08,
+        "object_mass": 0.4,
+        "fundamental_hz": 620,
+        "mode_count": 26,
+        "base_t60": 0.045,
+        "damping_slope": 9,
+        "click_db": -16,
+        "noise_early_db": 8,
+        "noise_early_ms": 7,
+        "noise500_db": -26,
+        "noise1k_db": -16,
+        "noise2k_db": -11,
+        "noise4k_db": -13,
+        "noise8k_db": -20,
+        "gain_db": -31.63
+      }
+    },
+    {
+      "id": "splinter",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "bar",
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 80,
+        "contact_jitter": 0.5,
+        "noise_db": 0,
+        "noise_jitter_db": 4,
+        "pattern": "crumple",
+        "grains": 120,
+        "grain_ms": 520,
+        "velocity": 3,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.12,
+        "hammer_mass": 0.012,
+        "object_mass": 0.06,
+        "fundamental_hz": 1100,
+        "mode_count": 20,
+        "base_t60": 0.022,
+        "damping_slope": 8,
+        "click_db": -24,
+        "noise1k_db": -24,
+        "noise2k_db": -16,
+        "noise4k_db": -16,
+        "noise8k_db": -22,
+        "gain_db": -11.84
+      }
+    },
+    {
+      "id": "plank1",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "bar",
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 80,
+        "contact_jitter": 0.5,
+        "noise_db": 0,
+        "noise_jitter_db": 4,
+        "pattern": "bounce",
+        "bounces": 4,
+        "restitution": 0.5,
+        "irregularity": 0.5,
+        "gap_scale": 0.45,
+        "velocity": 2.4,
+        "contact_ms": 0.22,
+        "hammer_mass": 0.3,
+        "object_mass": 1.5,
+        "fundamental_hz": 240,
+        "mode_count": 22,
+        "base_t60": 0.09,
+        "damping_slope": 6,
+        "click_db": -28,
+        "support_db": -12,
+        "support_hz": 120,
+        "support_t60": 0.05,
+        "cluster": 2,
+        "cluster_ms": 22,
+        "cluster_shape": -0.4,
+        "noise1k_db": -24,
+        "noise2k_db": -24,
+        "noise4k_db": -30,
+        "gain_db": -35.4
+      }
+    },
+    {
+      "id": "plank2",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "bar",
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 80,
+        "contact_jitter": 0.5,
+        "noise_db": 0,
+        "noise_jitter_db": 4,
+        "pattern": "bounce",
+        "bounces": 4,
+        "restitution": 0.5,
+        "irregularity": 0.5,
+        "gap_scale": 0.45,
+        "velocity": 2.0,
+        "contact_ms": 0.22,
+        "hammer_mass": 0.3,
+        "object_mass": 1.5,
+        "fundamental_hz": 330,
+        "mode_count": 22,
+        "base_t60": 0.09,
+        "damping_slope": 6,
+        "click_db": -28,
+        "support_db": -12,
+        "support_hz": 120,
+        "support_t60": 0.05,
+        "cluster": 2,
+        "cluster_ms": 22,
+        "cluster_shape": -0.4,
+        "noise1k_db": -24,
+        "noise2k_db": -24,
+        "noise4k_db": -30,
+        "gain_db": -37.31
+      }
+    },
+    {
+      "id": "plank3",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "bar",
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 80,
+        "contact_jitter": 0.5,
+        "noise_db": 0,
+        "noise_jitter_db": 4,
+        "pattern": "bounce",
+        "bounces": 5,
+        "restitution": 0.5,
+        "irregularity": 0.5,
+        "gap_scale": 0.45,
+        "velocity": 1.7,
+        "contact_ms": 0.22,
+        "hammer_mass": 0.3,
+        "object_mass": 1.5,
+        "fundamental_hz": 450,
+        "mode_count": 22,
+        "base_t60": 0.09,
+        "damping_slope": 6,
+        "click_db": -28,
+        "support_db": -12,
+        "support_hz": 120,
+        "support_t60": 0.05,
+        "cluster": 2,
+        "cluster_ms": 22,
+        "cluster_shape": -0.4,
+        "noise1k_db": -24,
+        "noise2k_db": -24,
+        "noise4k_db": -30,
+        "gain_db": -33.91
+      }
+    },
+    {
+      "id": "plank4",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "bar",
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 80,
+        "contact_jitter": 0.5,
+        "noise_db": 0,
+        "noise_jitter_db": 4,
+        "pattern": "bounce",
+        "bounces": 3,
+        "restitution": 0.5,
+        "irregularity": 0.5,
+        "gap_scale": 0.45,
+        "velocity": 1.3,
+        "contact_ms": 0.22,
+        "hammer_mass": 0.3,
+        "object_mass": 1.5,
+        "fundamental_hz": 390,
+        "mode_count": 22,
+        "base_t60": 0.09,
+        "damping_slope": 6,
+        "click_db": -28,
+        "support_db": -12,
+        "support_hz": 120,
+        "support_t60": 0.05,
+        "cluster": 2,
+        "cluster_ms": 22,
+        "cluster_shape": -0.4,
+        "noise1k_db": -24,
+        "noise2k_db": -24,
+        "noise4k_db": -30,
+        "gain_db": -36.5
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 2,
+        "source_height_m": 0.3,
+        "mic_height_m": 1.6,
+        "floor_reflect": 0.6,
+        "room_size_m": 9,
+        "wall_reflect": 0.6,
+        "t60_low": 0.7,
+        "t60_mid": 0.6,
+        "t60_high": 0.45,
+        "reverb_db": -18
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.6,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -4.12
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "body",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "crack",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "splinter",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "plank1",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "plank2",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "plank3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "plank4",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [
+    {
+      "target": {
+        "node": "crack",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 0,
+          "value": 6.0
+        },
+        {
+          "frame": 288,
+          "value": 3.0
+        },
+        {
+          "frame": 912,
+          "value": 5.0
+        },
+        {
+          "frame": 1296,
+          "value": 2.5
+        },
+        {
+          "frame": 2208,
+          "value": 3.5
+        },
+        {
+          "frame": 3648,
+          "value": 6.0
+        },
+        {
+          "frame": 3984,
+          "value": 4.0
+        },
+        {
+          "frame": 4560,
+          "value": 2.5
+        },
+        {
+          "frame": 6624,
+          "value": 5.0
+        },
+        {
+          "frame": 6960,
+          "value": 3.0
+        },
+        {
+          "frame": 8832,
+          "value": 2.5
+        },
+        {
+          "frame": 12384,
+          "value": 4.5
+        },
+        {
+          "frame": 12816,
+          "value": 2.5
+        },
+        {
+          "frame": 16704,
+          "value": 2.0
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "body",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 0,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 240,
+      "target": {
+        "node": "splinter",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 384,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    },
+    {
+      "frame": 1008,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 5
+    },
+    {
+      "frame": 1392,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 6
+    },
+    {
+      "frame": 2304,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 7
+    },
+    {
+      "frame": 3744,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 8
+    },
+    {
+      "frame": 4080,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 9
+    },
+    {
+      "frame": 4656,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 10
+    },
+    {
+      "frame": 6720,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 11
+    },
+    {
+      "frame": 7056,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 12
+    },
+    {
+      "frame": 8928,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 13
+    },
+    {
+      "frame": 12480,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 14
+    },
+    {
+      "frame": 12912,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 15
+    },
+    {
+      "frame": 14880,
+      "target": {
+        "node": "plank1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 16
+    },
+    {
+      "frame": 16800,
+      "target": {
+        "node": "crack",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 17
+    },
+    {
+      "frame": 22560,
+      "target": {
+        "node": "plank2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 18
+    },
+    {
+      "frame": 31200,
+      "target": {
+        "node": "plank3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 19
+    },
+    {
+      "frame": 43200,
+      "target": {
+        "node": "plank4",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 20
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 132000
+  },
+  "metadata": {
+    "description": "One hammer blow smashes a wooden crate: a heavy thud, boards cracking apart, pieces clattering to the floor",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

@@ -1,0 +1,265 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-gear-machine",
+  "name": "gear_machine",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 506,
+  "nodes": [
+    {
+      "id": "teeth",
+      "type": "sf.excitation.periodic",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "rate_hz": 3.0,
+        "jitter": 0.15,
+        "accent_every": 6,
+        "accent_gain": 0.45,
+        "swing": 0.0,
+        "energy": 0.7,
+        "contact_ms": 0.6,
+        "noise_mix": 0.4
+      }
+    },
+    {
+      "id": "gear",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 340.0,
+        "decay_s": 0.25,
+        "mode_count": 12,
+        "mode_model": "harmonic",
+        "inharmonicity": 0.5,
+        "high_damping": 0.5,
+        "mode_rolloff": 0.6,
+        "wet": 1.0
+      }
+    },
+    {
+      "id": "grind",
+      "type": "sf.excitation.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "speed": 0.0,
+        "pressure": 0.35,
+        "roughness": 0.6,
+        "grain": 0.2,
+        "brightness": 0.55
+      }
+    },
+    {
+      "id": "grind_tone",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mode": "bandpass",
+        "cutoff_hz": 1800.0,
+        "resonance": 1.5
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 6.3
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "teeth",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "gear",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "grind",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "grind_tone",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "gear",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "grind_tone",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "machine_size": {
+      "value": 0.5,
+      "label": "Machine size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "wear": {
+      "value": 0.35,
+      "label": "Wear",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.machine_size",
+      "target": {
+        "node": "gear",
+        "parameter": "fundamental_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 700.0,
+        "maximum": 150.0
+      }
+    },
+    {
+      "source": "macros.wear",
+      "target": {
+        "node": "grind",
+        "parameter": "pressure"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.wear",
+      "target": {
+        "node": "teeth",
+        "parameter": "jitter"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.4,
+        "offset": 0.05,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "teeth",
+        "parameter": "rate_hz"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 3.0
+        },
+        {
+          "frame": 76800,
+          "value": 22.0
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "grind",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.1
+        },
+        {
+          "frame": 76800,
+          "value": 0.55
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 192000
+  },
+  "metadata": {
+    "description": "A geared machine running up from rest: metal teeth meshing and grinding.",
+    "tags": [
+      "motion",
+      "machine",
+      "metal"
+    ]
+  },
+  "ui": {}
+}

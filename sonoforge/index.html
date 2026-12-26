@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SonoForge</title>
+  <meta name="description" content="Describe a sound and SonoForge computes it from what happened. No recordings.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="home web">
+  <header class="topbar">
+    <div class="brand"><span class="brand-name">SonoForge <span class="brand-cn" lang="zh">声铸</span></span></div>
+    <div class="topbar-right">
+      <button id="lang" class="link"></button>
+      <a href="studio.html">Open the Studio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>A stone falls into a deep well.</h1>
+      <figure id="well" class="score"></figure>
+      <div class="hero-foot">
+        <p>Nothing here was recorded. SonoForge works out what touched what, how hard, and where you are standing, and computes the sound from that.</p>
+        <a class="btn primary" href="studio.html">Open the Studio</a>
+      </div>
+    </section>
+
+    <section class="knob">
+      <h2>Every part of a sound is a number you can turn</h2>
+      <p>The same metal bar, struck with the same force. Only the time the two touch changes.</p>
+      <div class="knob-body">
+        <canvas id="contact-spectrum" height="150" aria-hidden="true"></canvas>
+        <output id="contact-value" for="contact"></output>
+        <input id="contact" type="range" min="0" max="7" step="1" value="2" aria-label="Contact time">
+        <div class="knob-ends"><span>steel on steel</span><span>a padded mallet</span></div>
+      </div>
+    </section>
+
+    <section class="revision">
+      <h2>Say what is wrong, in your own words</h2>
+      <p>“Pour water from a jug into a glass and stop when it is nearly full.”</p>
+      <div id="water" class="takes"></div>
+      <p class="muted small">Both verdicts are one listener's.</p>
+      <p class="muted small web-only">An AI made the second one from those words. The web version does not have this yet: there you turn the numbers yourself.</p>
+    </section>
+
+    <section class="index">
+      <h2>Each began as a sentence</h2>
+      <ul id="sounds"></ul>
+      <p class="muted">It has no voices, no animals and no musical instruments yet.</p>
+    </section>
+
+    <section class="end">
+      <a class="btn primary" href="studio.html">Open the Studio</a>
+    </section>
+  </main>
+
+  <script src="zh.js"></script>
+  <script src="i18n.js"></script>
+  <script src="home/data.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-small-temple-bell",
+  "name": "small_temple_bell",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 21,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "table",
+        "mode_count": 36,
+        "velocity": 1.0,
+        "velocity_jitter": 0.06,
+        "contact_ms": 0.13352,
+        "contact_alpha": 1.66476,
+        "dissipation": 0.6486,
+        "hammer_mass": 0.05,
+        "object_mass": 3.35953,
+        "click_db": -57.9078,
+        "noise_db": -0.3,
+        "position_jitter": 0.26625,
+        "mode1_hz": 626.35,
+        "mode1_t60": 13.9353,
+        "mode1_db": -35.97,
+        "mode2_hz": 1694.4,
+        "mode2_t60": 16.6764,
+        "mode2_db": -33.85,
+        "mode3_hz": 2699.86,
+        "mode3_t60": 2.628513,
+        "mode3_db": -78.58,
+        "mode4_hz": 3122.36,
+        "mode4_t60": 8.3096,
+        "mode4_db": -25.7,
+        "mode5_hz": 4897.02,
+        "mode5_t60": 3.5453,
+        "mode5_db": -10.29,
+        "mode6_hz": 6250.19,
+        "mode6_t60": 2.956574,
+        "mode6_db": -68.31,
+        "mode7_hz": 6966.99,
+        "mode7_t60": 1.5172,
+        "mode7_db": -8.73,
+        "mode8_hz": 8021.95,
+        "mode8_t60": 0.793227,
+        "mode8_db": -14.25,
+        "mode9_hz": 8436.4,
+        "mode9_t60": 0.7852,
+        "mode9_db": -33.48,
+        "mode10_hz": 8671.3,
+        "mode10_t60": 0.8298,
+        "mode10_db": -60.76,
+        "mode11_hz": 9348.85,
+        "mode11_t60": 0.4905,
+        "mode11_db": 0.62,
+        "mode12_hz": 9794.36,
+        "mode12_t60": 1.0988,
+        "mode12_db": -36.37,
+        "mode13_hz": 10091.82,
+        "mode13_t60": 0.7619,
+        "mode13_db": -9.79,
+        "mode14_hz": 11873.46,
+        "mode14_t60": 0.5835,
+        "mode14_db": -8.4,
+        "mode15_hz": 12009.66,
+        "mode15_t60": 0.045615,
+        "mode15_db": 3.48,
+        "mode16_hz": 12364.42,
+        "mode16_t60": 0.002776,
+        "mode16_db": 5.98,
+        "mode17_hz": 12633.45,
+        "mode17_t60": 0.006941,
+        "mode17_db": 5.41,
+        "mode18_hz": 13478.22,
+        "mode18_t60": 0.0366,
+        "mode18_db": -20.68,
+        "mode19_hz": 13511.03,
+        "mode19_t60": 0.046519,
+        "mode19_db": -6.7,
+        "mode20_hz": 13569.44,
+        "mode20_t60": 0.042072,
+        "mode20_db": -20.99,
+        "mode21_hz": 13953.47,
+        "mode21_t60": 0.478487,
+        "mode21_db": -19.44,
+        "mode22_hz": 14194.87,
+        "mode22_t60": 0.248902,
+        "mode22_db": -9.97,
+        "mode23_hz": 14248.07,
+        "mode23_t60": 0.2173,
+        "mode23_db": -17.25,
+        "mode24_hz": 14288.47,
+        "mode24_t60": 0.3252,
+        "mode24_db": -25.44,
+        "mode25_hz": 14929.46,
+        "mode25_t60": 0.008893,
+        "mode25_db": 10.07,
+        "mode26_hz": 14988.62,
+        "mode26_t60": 0.315532,
+        "mode26_db": 9.51,
+        "mode27_hz": 15116.87,
+        "mode27_t60": 0.215398,
+        "mode27_db": 9.88,
+        "mode28_hz": 15351.1,
+        "mode28_t60": 0.002233,
+        "mode28_db": -1.63,
+        "mode29_hz": 15569.57,
+        "mode29_t60": 0.0573,
+        "mode29_db": -11.7,
+        "mode30_hz": 15895.94,
+        "mode30_t60": 0.0051,
+        "mode30_db": -16.36,
+        "mode31_hz": 15919.02,
+        "mode31_t60": 0.18174,
+        "mode31_db": -17.65,
+        "mode32_hz": 15986.78,
+        "mode32_t60": 0.163796,
+        "mode32_db": -2.49,
+        "mode33_hz": 16909.64,
+        "mode33_t60": 0.002776,
+        "mode33_db": 2.01,
+        "mode34_hz": 17805.22,
+        "mode34_t60": 0.003854,
+        "mode34_db": 9.09,
+        "mode35_hz": 17860.35,
+        "mode35_t60": 0.002,
+        "mode35_db": 10.85,
+        "mode36_hz": 18096.93,
+        "mode36_t60": 0.002,
+        "mode36_db": -1.58,
+        "noise63_db": -80.0,
+        "noise63_ms": 5000.0,
+        "noise125_db": -80.0,
+        "noise125_ms": 5000.0,
+        "noise250_db": -79.24,
+        "noise250_ms": 5000.0,
+        "noise500_db": -45.178125,
+        "noise500_ms": 392.558473,
+        "noise1k_db": -63.578125,
+        "noise1k_ms": 5000.0,
+        "noise2k_db": -34.443281,
+        "noise2k_ms": 225.106806,
+        "noise4k_db": -46.795938,
+        "noise4k_ms": 2602.25647,
+        "noise8k_db": -77.5025,
+        "noise8k_ms": 42.580933,
+        "noise16k_db": -70.3025,
+        "noise16k_ms": 19.731754,
+        "noise_decay_scale": 1.14795,
+        "noise_early_db": -56.192,
+        "noise_early_ms": 8.86285,
+        "tilt_db_oct": -1.9008,
+        "decay_scale": 1.21605,
+        "damping_slope": 0.0,
+        "glide_cents": 27.42,
+        "support_db": -64.9622,
+        "support_hz": 45.477961,
+        "support_t60": 0.078653,
+        "gain_db": 12.342,
+        "beat_hz": 0.0,
+        "beat_depth": 0.792,
+        "cluster": 1,
+        "cluster_ms": 26.99018,
+        "cluster_shape": 0.1264,
+        "noise63_early_db": -36.15,
+        "noise125_early_db": -40.0,
+        "noise250_early_db": -32.59,
+        "noise500_early_db": -9.38,
+        "noise1k_early_db": 2.95,
+        "noise2k_early_db": -1.8,
+        "noise4k_early_db": -3.74,
+        "noise8k_early_db": -2.28,
+        "noise16k_early_db": -8.89,
+        "pitch_scale": 1.0,
+        "contact_jitter": 0.154,
+        "mode_jitter_cents": 0.0,
+        "press_n": 2.478,
+        "noise_jitter_db": 0.36
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.0833,
+        "decay_s": 0.46712,
+        "damping": 0.5334,
+        "early": 0.081,
+        "predelay_ms": 2.0,
+        "mix": 0.02652
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.851875,
+        "high_boost": 0.81475,
+        "balance": -0.021508,
+        "side_low_db": 0.0,
+        "side_lowmid_db": 2.5,
+        "side_highmid_db": -0.5,
+        "side_high_db": -9.5
+      }
+    },
+    {
+      "id": "colour",
+      "type": "sf.filter.graphic_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "eq31_db": 0.0,
+        "eq63_db": -6.55,
+        "eq125_db": 0.0,
+        "eq250_db": -8.82,
+        "eq500_db": -2.89,
+        "eq1k_db": -3.12,
+        "eq2k_db": -1.51,
+        "eq4k_db": -1.72,
+        "eq8k_db": 4.01,
+        "eq16k_db": -5.05,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -17.62
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "object_size": {
+      "value": 0.5,
+      "label": "Size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "damping": {
+      "value": 0.5,
+      "label": "Damping",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "hardness": {
+      "value": 0.5,
+      "label": "Hardness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.0442,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "impact_energy": {
+      "value": 0.5,
+      "label": "Force",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "object",
+        "parameter": "velocity"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.25,
+        "maximum": 4.0
+      }
+    },
+    {
+      "source": "macros.object_size",
+      "target": {
+        "node": "object",
+        "parameter": "pitch_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1.6,
+        "maximum": 0.625
+      }
+    },
+    {
+      "source": "macros.damping",
+      "target": {
+        "node": "object",
+        "parameter": "decay_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 3.040125,
+        "maximum": 0.48642
+      }
+    },
+    {
+      "source": "macros.hardness",
+      "target": {
+        "node": "object",
+        "parameter": "contact_ms"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.53408,
+        "maximum": 0.03338
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A small temple bell with a long afterglow. Resynthesised from a recording.",
+    "tags": [
+      "bell",
+      "calibrated",
+      "impact",
+      "physics",
+      "realistic",
+      "resynthesis"
+    ],
+    "calibration": {
+      "reference": "小森平的免費下載音效 / Budda_small_bell.mp3",
+      "source": "https://taira-komori.net/freesoundtw.html",
+      "segment": "all",
+      "score": 83.7,
+      "score_sd": 2.41,
+      "score_seeds": 16,
+      "seeds": {
+        "tuned_on": 4,
+        "reported_on": "held-out"
+      },
+      "model": "physics",
+      "started_from": "warm",
+      "metric": "fit_reference v0.7 (spectrum, bands, decay, centroid, attack, stereo; background-aware; colour + stereo matched)",
+      "eq": {
+        "max_db": 9.7,
+        "rms_db": 4.3,
+        "range_db": 13.1,
+        "bands_near_limit": 0,
+        "limit_db": 12.0
+      },
+      "scores": {
+        "previous_preset": 89.1,
+        "physics_fit": 77.7,
+        "physics_finished": 80.9
+      },
+      "models_tried": [
+        {
+          "model": "table",
+          "parameters": 28,
+          "fitted": 58.1,
+          "matched": 73.2
+        },
+        {
+          "model": "warm",
+          "parameters": 28,
+          "fitted": 76.0,
+          "matched": 77.7
+        }
+      ],
+      "per_hit": {
+        "target": {
+          "level_sd_db": 1.8,
+          "shape_sd_db": 2.5,
+          "xcorr": 0.76,
+          "typical": true
+        },
+        "after": {
+          "level_sd_db": 1.81,
+          "shape_sd_db": 2.7,
+          "xcorr": 0.512,
+          "level_range_db": 10.2,
+          "hits": 32
+        },
+        "values": {
+          "velocity_jitter": 0.06,
+          "position_jitter": 0.26625,
+          "contact_jitter": 0.154,
+          "mode_jitter_cents": 0.0,
+          "noise_jitter_db": 0.36
+        }
+      },
+      "fair": {
+        "fair": 100.0,
+        "misfit": -0.1376,
+        "energy_score": 0.2205,
+        "plain": 83.7,
+        "model_spread": 0.2255,
+        "real_spread": 0.3581,
+        "uncertainty": 3.1,
+        "misfit_parts": {
+          "spectrum": -0.006,
+          "bands": -0.029,
+          "decay": -0.021,
+          "centroid": -0.067,
+          "attack": -0.03,
+          "stereo": 0.014
+        },
+        "renders": 16,
+        "floor": "typical"
+      }
+    },
+    "analysis": {
+      "modes": 36
+    }
+  },
+  "ui": {}
+}

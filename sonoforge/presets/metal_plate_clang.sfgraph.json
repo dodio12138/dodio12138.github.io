@@ -1,0 +1,183 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-metal-plate-clang",
+  "name": "metal_plate_clang",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 777,
+  "nodes": [
+    {
+      "id": "impact",
+      "type": "sf.excitation.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "contact_ms": 1.5,
+        "energy": 0.75,
+        "brightness": 0.9,
+        "noise_mix": 0.5
+      }
+    },
+    {
+      "id": "resonator",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 180.0,
+        "decay_s": 2.2,
+        "mode_count": 32,
+        "mode_model": "membrane",
+        "inharmonicity": 0.6,
+        "high_damping": 0.25,
+        "mode_rolloff": 0.25,
+        "detune_cents": 12.0,
+        "wet": 1.0
+      }
+    },
+    {
+      "id": "tone",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mode": "lowpass",
+        "cutoff_hz": 9000.0,
+        "resonance": 0.707
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.15
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 11.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "impact",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "resonator",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "resonator",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "tone",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "tone",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "impact_energy": {
+      "value": 0.75,
+      "label": "Impact strength",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "impact",
+        "parameter": "energy"
+      },
+      "transform": {
+        "kind": "linear",
+        "scale": 1.0,
+        "offset": 0.0
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "tone",
+        "parameter": "cutoff_hz"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 12000.0
+        },
+        {
+          "frame": 48000,
+          "value": 2500.0
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "impact",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "assets": [],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A metal plate struck: dense inharmonic modes that darken as they fade.",
+    "tags": [
+      "metal",
+      "impact",
+      "plate"
+    ]
+  },
+  "ui": {}
+}

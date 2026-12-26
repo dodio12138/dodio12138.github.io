@@ -1,0 +1,153 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-wind-gusts",
+  "name": "wind_gusts",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 503,
+  "nodes": [
+    {
+      "id": "wind",
+      "type": "sf.source.wind",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "intensity": 0.7,
+        "gustiness": 0.7,
+        "gust_rate_hz": 0.35,
+        "pitch_hz": 700.0,
+        "whistle": 0.25,
+        "brightness": 0.45
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 5.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "wind",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "storm": {
+      "value": 0.6,
+      "label": "Storminess",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "whistle": {
+      "value": 0.25,
+      "label": "Whistle",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.storm",
+      "target": {
+        "node": "wind",
+        "parameter": "gustiness"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.8,
+        "offset": 0.2,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    {
+      "source": "macros.storm",
+      "target": {
+        "node": "wind",
+        "parameter": "brightness"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.7,
+        "offset": 0.15,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    {
+      "source": "macros.storm",
+      "target": {
+        "node": "wind",
+        "parameter": "gust_rate_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.12,
+        "maximum": 1.2
+      }
+    },
+    {
+      "source": "macros.whistle",
+      "target": {
+        "node": "wind",
+        "parameter": "whistle"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    }
+  ],
+  "automation": [],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 288000
+  },
+  "metadata": {
+    "description": "Gusts of wind that rise and fall, with a slight whistle.",
+    "tags": [
+      "flow",
+      "wind",
+      "ambience"
+    ]
+  },
+  "ui": {}
+}

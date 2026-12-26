@@ -1,0 +1,263 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-realistic-impact",
+  "name": "realistic_impact",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "impact",
+      "type": "sf.excitation.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "contact_ms": 1.5,
+        "energy": 0.8,
+        "brightness": 0.7,
+        "noise_mix": 0.4,
+        "bounces": 0,
+        "bounce_gap_ms": 60.0,
+        "restitution": 0.45
+      }
+    },
+    {
+      "id": "object",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 800.0,
+        "decay_s": 0.6,
+        "mode_count": 16,
+        "mode_model": "bar",
+        "inharmonicity": 0.1,
+        "high_damping": 0.4,
+        "mode_rolloff": 0.5,
+        "wet": 1.0
+      }
+    },
+    {
+      "id": "body",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 140.0,
+        "decay_s": 0.12,
+        "mode_count": 8,
+        "mode_model": "membrane",
+        "high_damping": 0.8,
+        "mode_rolloff": 1.0,
+        "wet": 1.0
+      }
+    },
+    {
+      "id": "body_gain",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -6.0
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.4,
+        "decay_s": 0.5,
+        "damping": 0.5,
+        "early": 0.6,
+        "predelay_ms": 3.0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.3,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 6.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "impact",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "object",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "impact",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "body",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "body",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "body_gain",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "body_gain",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "impact_energy": {
+      "value": 0.8,
+      "label": "Impact strength",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.25,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "impact",
+        "parameter": "energy"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "impact",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A realistic impact to start from: object, the low end of what supports it, bounces, a small room. Used for fitting to recordings.",
+    "tags": [
+      "impact",
+      "realistic",
+      "template"
+    ]
+  },
+  "ui": {}
+}

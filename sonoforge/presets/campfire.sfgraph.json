@@ -1,0 +1,192 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-campfire",
+  "name": "campfire",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 504,
+  "nodes": [
+    {
+      "id": "crackle",
+      "type": "sf.source.crackle",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "density_hz": 12.0,
+        "intensity": 0.8,
+        "size_ms": 3.0,
+        "brightness": 0.6
+      }
+    },
+    {
+      "id": "roar",
+      "type": "sf.source.wind",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "intensity": 0.35,
+        "gustiness": 0.4,
+        "gust_rate_hz": 0.8,
+        "pitch_hz": 220.0,
+        "whistle": 0.0,
+        "brightness": 0.08
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 5.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "crackle",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "roar",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "fire_size": {
+      "value": 0.5,
+      "label": "Fire size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "dryness": {
+      "value": 0.6,
+      "label": "Dryness of the wood",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.fire_size",
+      "target": {
+        "node": "crackle",
+        "parameter": "density_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 3.0,
+        "maximum": 45.0
+      }
+    },
+    {
+      "source": "macros.fire_size",
+      "target": {
+        "node": "roar",
+        "parameter": "intensity"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.5,
+        "offset": 0.15,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    {
+      "source": "macros.dryness",
+      "target": {
+        "node": "crackle",
+        "parameter": "brightness"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.dryness",
+      "target": {
+        "node": "crackle",
+        "parameter": "size_ms"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 6.0,
+        "maximum": 1.5
+      }
+    }
+  ],
+  "automation": [],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 288000
+  },
+  "metadata": {
+    "description": "A campfire: wood snapping over the low breath of the flames.",
+    "tags": [
+      "flow",
+      "fire",
+      "ambience"
+    ]
+  },
+  "ui": {}
+}

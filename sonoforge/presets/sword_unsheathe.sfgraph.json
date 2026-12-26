@@ -1,0 +1,396 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-sword-unsheathe",
+  "name": "sword_unsheathe",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "release",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity": 0.5,
+        "contact_ms": 0.1,
+        "hammer_mass": 0.05,
+        "object_mass": 0.5,
+        "source": "bar",
+        "fundamental_hz": 1700,
+        "mode_count": 8,
+        "inharmonicity": 0.3,
+        "base_t60": 0.05,
+        "click_db": -20,
+        "gain_db": -21.82
+      }
+    },
+    {
+      "id": "slide",
+      "type": "sf.physics.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "motion": "slide",
+        "speed": 0,
+        "pressure": 4,
+        "texture_depth": 6e-06,
+        "grain_mm": 0.15,
+        "roughness": 0.6,
+        "tip_mm": 0.1,
+        "probe_mass": 0.03,
+        "contact_ms": 0.03,
+        "mu_static": 0.35,
+        "mu_dynamic": 0.3,
+        "friction_noise": 1.0,
+        "source": "bar",
+        "fundamental_hz": 1300,
+        "inharmonicity": 0.5,
+        "mode_count": 40,
+        "base_t60": 0.4,
+        "damping_slope": 0.5,
+        "object_mass": 0.8,
+        "noise_db": 0,
+        "noise2k_db": -34,
+        "noise4k_db": -24,
+        "noise8k_db": -18,
+        "noise16k_db": -22,
+        "gain_db": -13.27
+      }
+    },
+    {
+      "id": "edge",
+      "type": "sf.source.texture",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mod_rate_hz": 40,
+        "mod_depth_db": 3,
+        "coherence": 0.7,
+        "grain_density": 4000,
+        "grain_ms": 1,
+        "grain_db": 6,
+        "band2k_db": -20,
+        "band4k_db": -9,
+        "band8k_db": -3,
+        "band16k_db": -6,
+        "gain_db": -19.38
+      }
+    },
+    {
+      "id": "edge_env",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "ring",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity": 1,
+        "contact_ms": 0.025,
+        "hammer_mass": 0.02,
+        "object_mass": 0.6,
+        "source": "bar",
+        "fundamental_hz": 1900,
+        "mode_count": 32,
+        "inharmonicity": 0.7,
+        "base_t60": 1.1,
+        "damping_slope": 0.12,
+        "tilt_db_oct": 3,
+        "mode_jitter_cents": 20,
+        "click_db": -24,
+        "gain_db": -17.68
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 1,
+        "source_height_m": 1.1,
+        "mic_height_m": 1.5,
+        "floor_reflect": 0.4,
+        "room_size_m": 10,
+        "wall_reflect": 0.6,
+        "t60_low": 0.6,
+        "t60_mid": 0.7,
+        "t60_high": 0.6,
+        "reverb_db": -19
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.4,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -7.53
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "release",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "slide",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "edge",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "edge_env",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "edge_env",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "ring",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [
+    {
+      "target": {
+        "node": "slide",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 1920,
+          "value": 0.0
+        },
+        {
+          "frame": 4800,
+          "value": 0.4
+        },
+        {
+          "frame": 12960,
+          "value": 1.1
+        },
+        {
+          "frame": 19680,
+          "value": 2.6
+        },
+        {
+          "frame": 20640,
+          "value": 2.6
+        },
+        {
+          "frame": 21600,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "slide",
+        "parameter": "pressure"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 1920,
+          "value": 0.0
+        },
+        {
+          "frame": 3360,
+          "value": 4.0
+        },
+        {
+          "frame": 13920,
+          "value": 5.0
+        },
+        {
+          "frame": 20160,
+          "value": 9.0
+        },
+        {
+          "frame": 21120,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "edge_env",
+        "parameter": "gain_db"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": -90.0
+        },
+        {
+          "frame": 2400,
+          "value": -90.0
+        },
+        {
+          "frame": 4320,
+          "value": -16.0
+        },
+        {
+          "frame": 14400,
+          "value": -7.0
+        },
+        {
+          "frame": 20400,
+          "value": 0.0
+        },
+        {
+          "frame": 21600,
+          "value": -10.0
+        },
+        {
+          "frame": 27360,
+          "value": -34.0
+        },
+        {
+          "frame": 36000,
+          "value": -90.0
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "release",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 20400,
+      "target": {
+        "node": "ring",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 93600
+  },
+  "metadata": {
+    "description": "A long sword drawn from its scabbard: a click as it comes loose, a quickening rasp, and a keen shiver as the tip leaves",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

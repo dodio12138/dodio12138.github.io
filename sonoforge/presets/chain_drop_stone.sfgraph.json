@@ -1,0 +1,606 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-chain-drop-stone",
+  "name": "chain_drop_stone",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "links1",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 16,
+        "grain_ms": 190,
+        "velocity": 2,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.06,
+        "contact_jitter": 0.6,
+        "hammer_mass": 0.09,
+        "object_mass": 0.25,
+        "source": "bell",
+        "fundamental_hz": 1050,
+        "mode_count": 32,
+        "inharmonicity": 0.9,
+        "polarity_seed": 2,
+        "base_t60": 0.2,
+        "damping_slope": 1.0,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -22,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise2k_db": -26,
+        "noise4k_db": -24,
+        "noise8k_db": -28,
+        "support_db": -13,
+        "support_hz": 190,
+        "support_t60": 0.03,
+        "support_mass": 60,
+        "gain_db": -37.83
+      }
+    },
+    {
+      "id": "links2",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 26,
+        "grain_ms": 190,
+        "velocity": 2,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.06,
+        "contact_jitter": 0.6,
+        "hammer_mass": 0.09,
+        "object_mass": 0.25,
+        "source": "bell",
+        "fundamental_hz": 1650,
+        "mode_count": 32,
+        "inharmonicity": 0.9,
+        "polarity_seed": 3,
+        "base_t60": 0.2,
+        "damping_slope": 1.0,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -22,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise2k_db": -26,
+        "noise4k_db": -24,
+        "noise8k_db": -28,
+        "support_db": -13,
+        "support_hz": 190,
+        "support_t60": 0.03,
+        "support_mass": 60,
+        "gain_db": -25.39
+      }
+    },
+    {
+      "id": "links3",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 22,
+        "grain_ms": 190,
+        "velocity": 2,
+        "velocity_jitter": 0.6,
+        "contact_ms": 0.06,
+        "contact_jitter": 0.6,
+        "hammer_mass": 0.09,
+        "object_mass": 0.25,
+        "source": "bell",
+        "fundamental_hz": 2500,
+        "mode_count": 32,
+        "inharmonicity": 0.9,
+        "polarity_seed": 4,
+        "base_t60": 0.2,
+        "damping_slope": 1.0,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -22,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise2k_db": -26,
+        "noise4k_db": -24,
+        "noise8k_db": -28,
+        "support_db": -13,
+        "support_hz": 190,
+        "support_t60": 0.03,
+        "support_mass": 60,
+        "gain_db": -30.77
+      }
+    },
+    {
+      "id": "thud",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 5,
+        "grain_ms": 850,
+        "velocity": 1.5,
+        "velocity_jitter": 0.6,
+        "contact_ms": 2,
+        "contact_alpha": 2,
+        "hammer_mass": 1,
+        "object_mass": 12,
+        "source": "membrane",
+        "fundamental_hz": 120,
+        "mode_count": 16,
+        "inharmonicity": 0.4,
+        "base_t60": 0.05,
+        "damping_slope": 20,
+        "click_db": -80,
+        "gain_db": -55.14
+      }
+    },
+    {
+      "id": "tail",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "grains": 10,
+        "grain_ms": 520,
+        "velocity": 1.6,
+        "contact_ms": 0.06,
+        "hammer_mass": 0.09,
+        "object_mass": 0.25,
+        "source": "bell",
+        "fundamental_hz": 1300,
+        "mode_count": 32,
+        "inharmonicity": 0.9,
+        "base_t60": 0.22,
+        "damping_slope": 1,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -22,
+        "support_db": -13,
+        "support_hz": 190,
+        "support_t60": 0.03,
+        "gain_db": -29.16
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 1.5,
+        "source_height_m": 0.03,
+        "mic_height_m": 1.6,
+        "floor_reflect": 0.8,
+        "room_size_m": 9,
+        "wall_reflect": 0.7,
+        "t60_low": 0.8,
+        "t60_mid": 0.9,
+        "t60_high": 0.6,
+        "reverb_db": -18
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.5,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -5.29
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "links1",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "links2",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "links3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "thud",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "tail",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [
+    {
+      "target": {
+        "node": "links1",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 0,
+          "value": 1.4
+        },
+        {
+          "frame": 6720,
+          "value": 2.0
+        },
+        {
+          "frame": 13920,
+          "value": 2.4
+        },
+        {
+          "frame": 21120,
+          "value": 2.8
+        },
+        {
+          "frame": 28320,
+          "value": 3.1
+        },
+        {
+          "frame": 35520,
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "links2",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 1440,
+          "value": 1.4
+        },
+        {
+          "frame": 8640,
+          "value": 2.0
+        },
+        {
+          "frame": 15840,
+          "value": 2.4
+        },
+        {
+          "frame": 23040,
+          "value": 2.8
+        },
+        {
+          "frame": 30240,
+          "value": 3.1
+        },
+        {
+          "frame": 37440,
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "links3",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 3360,
+          "value": 1.4
+        },
+        {
+          "frame": 10560,
+          "value": 2.0
+        },
+        {
+          "frame": 17760,
+          "value": 2.4
+        },
+        {
+          "frame": 24960,
+          "value": 2.8
+        },
+        {
+          "frame": 32160,
+          "value": 3.1
+        },
+        {
+          "frame": 39360,
+          "value": 1.5
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "links1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 1440,
+      "target": {
+        "node": "thud",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 1920,
+      "target": {
+        "node": "links2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 3840,
+      "target": {
+        "node": "links3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    },
+    {
+      "frame": 7200,
+      "target": {
+        "node": "links1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 5
+    },
+    {
+      "frame": 9120,
+      "target": {
+        "node": "links2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 6
+    },
+    {
+      "frame": 11040,
+      "target": {
+        "node": "links3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 7
+    },
+    {
+      "frame": 14400,
+      "target": {
+        "node": "links1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 8
+    },
+    {
+      "frame": 16320,
+      "target": {
+        "node": "links2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 9
+    },
+    {
+      "frame": 18240,
+      "target": {
+        "node": "links3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 10
+    },
+    {
+      "frame": 21600,
+      "target": {
+        "node": "links1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 11
+    },
+    {
+      "frame": 23520,
+      "target": {
+        "node": "links2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 12
+    },
+    {
+      "frame": 25440,
+      "target": {
+        "node": "links3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 13
+    },
+    {
+      "frame": 28800,
+      "target": {
+        "node": "links1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 14
+    },
+    {
+      "frame": 30720,
+      "target": {
+        "node": "links2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 15
+    },
+    {
+      "frame": 32640,
+      "target": {
+        "node": "links3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 16
+    },
+    {
+      "frame": 36000,
+      "target": {
+        "node": "links1",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 17
+    },
+    {
+      "frame": 37920,
+      "target": {
+        "node": "links2",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 18
+    },
+    {
+      "frame": 39840,
+      "target": {
+        "node": "links3",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 19
+    },
+    {
+      "frame": 45600,
+      "target": {
+        "node": "tail",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 20
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 132000
+  },
+  "metadata": {
+    "description": "A heavy iron chain is let go and rattles into a heap on stone, the last links dropping after it",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

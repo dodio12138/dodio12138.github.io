@@ -1,0 +1,525 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-metal-bottle-set-down",
+  "name": "metal_bottle_set_down",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 21,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "table",
+        "mode_count": 2,
+        "velocity": 1.0,
+        "velocity_jitter": 0.76625,
+        "contact_ms": 0.10409,
+        "contact_alpha": 2.10274,
+        "dissipation": 1.9993,
+        "hammer_mass": 0.05,
+        "object_mass": 5.0,
+        "click_db": -60.3636,
+        "noise_db": -18.67,
+        "position_jitter": 1.0,
+        "mode1_hz": 183.62,
+        "mode1_t60": 0.199022,
+        "mode1_db": -11.632188,
+        "mode2_hz": 7350.12,
+        "mode2_t60": 0.158013,
+        "mode2_db": -48.71,
+        "noise63_db": -20.977891,
+        "noise63_ms": 794.177238,
+        "noise125_db": -80.0,
+        "noise125_ms": 36.78,
+        "noise250_db": -34.816719,
+        "noise250_ms": 482.073482,
+        "noise500_db": -23.141172,
+        "noise500_ms": 70.35572,
+        "noise1k_db": -18.452813,
+        "noise1k_ms": 111.338595,
+        "noise2k_db": -24.6325,
+        "noise2k_ms": 117.663578,
+        "noise4k_db": -35.630938,
+        "noise4k_ms": 568.346533,
+        "noise8k_db": -80.0,
+        "noise8k_ms": 650.584098,
+        "noise16k_db": -79.855,
+        "noise16k_ms": 278.703326,
+        "noise_decay_scale": 1.07776,
+        "noise_early_db": -18.768,
+        "noise_early_ms": 29.593084,
+        "tilt_db_oct": -2.6264,
+        "decay_scale": 0.75409,
+        "damping_slope": 0.279,
+        "glide_cents": 289.56,
+        "support_db": 7.5,
+        "support_hz": 600.0,
+        "support_t60": 0.01,
+        "gain_db": 0.552,
+        "noise63_early_db": 0.64,
+        "noise125_early_db": 6.36,
+        "noise250_early_db": -9.607812,
+        "noise500_early_db": 4.58039,
+        "noise1k_early_db": 18.313672,
+        "noise2k_early_db": 17.9,
+        "noise4k_early_db": -29.889531,
+        "noise8k_early_db": 0.47,
+        "noise16k_early_db": 6.37,
+        "pitch_scale": 1.0,
+        "contact_jitter": 0.0,
+        "mode_jitter_cents": 1.1,
+        "press_n": 9.83,
+        "noise_jitter_db": 4.22
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.0342,
+        "decay_s": 0.272014,
+        "damping": 0.5055,
+        "early": 0.2088,
+        "predelay_ms": 2.0,
+        "mix": 0.4089
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.388,
+        "high_boost": 1.0,
+        "balance": -0.041,
+        "side_low_db": -9.5,
+        "side_lowmid_db": -6.0,
+        "side_highmid_db": 5.0,
+        "side_high_db": 0.0
+      }
+    },
+    {
+      "id": "colour",
+      "type": "sf.filter.graphic_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "eq31_db": 0.0,
+        "eq63_db": -9.619,
+        "eq125_db": -3.242,
+        "eq250_db": -0.131,
+        "eq500_db": 0.893,
+        "eq1k_db": -9.491,
+        "eq2k_db": 9.619,
+        "eq4k_db": 2.793,
+        "eq8k_db": -6.955,
+        "eq16k_db": -9.619,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "colour3",
+      "type": "sf.filter.third_octave_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "band1_db": 0.139,
+        "band2_db": -1.659,
+        "band3_db": -3.915,
+        "band4_db": -0.403,
+        "band5_db": 1.565,
+        "band6_db": -5.246,
+        "band7_db": -2.333,
+        "band8_db": 7.014,
+        "band9_db": 10.275,
+        "band10_db": 0.259,
+        "band11_db": -10.027,
+        "band12_db": -5.929,
+        "band13_db": -6.121,
+        "band14_db": 10.98,
+        "band15_db": 10.214,
+        "band16_db": -7.171,
+        "band17_db": -6.283,
+        "band18_db": 1.545,
+        "band19_db": 1.158,
+        "band20_db": -3.458,
+        "band21_db": 0.941,
+        "band22_db": -3.298,
+        "band23_db": -4.095,
+        "band24_db": -5.977,
+        "band25_db": 6.289,
+        "band26_db": -6.753,
+        "band27_db": 0.0,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -4.98
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour3",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "object_size": {
+      "value": 0.5,
+      "label": "Size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "damping": {
+      "value": 0.5,
+      "label": "Damping",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "hardness": {
+      "value": 0.5,
+      "label": "Hardness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.6815,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.object_size",
+      "target": {
+        "node": "object",
+        "parameter": "pitch_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1.6,
+        "maximum": 0.625
+      }
+    },
+    {
+      "source": "macros.damping",
+      "target": {
+        "node": "object",
+        "parameter": "decay_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1.885225,
+        "maximum": 0.301636
+      }
+    },
+    {
+      "source": "macros.hardness",
+      "target": {
+        "node": "object",
+        "parameter": "contact_ms"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.41636,
+        "maximum": 0.026023
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "object",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.9291
+        },
+        {
+          "frame": 6304,
+          "value": 1.0
+        },
+        {
+          "frame": 8256,
+          "value": 0.669032
+        },
+        {
+          "frame": 9536,
+          "value": 0.556812
+        },
+        {
+          "frame": 15040,
+          "value": 0.078156
+        },
+        {
+          "frame": 18208,
+          "value": 0.08804
+        },
+        {
+          "frame": 19040,
+          "value": 0.121509
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 6362,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 8304,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 9583,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    },
+    {
+      "frame": 15085,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 5
+    },
+    {
+      "frame": 18265,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 6
+    },
+    {
+      "frame": 19078,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 7
+    }
+  ],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A steel water bottle set down: short metal knocks and bounces. Resynthesised from a recording.",
+    "tags": [
+      "calibrated",
+      "impact",
+      "metal",
+      "physics",
+      "realistic",
+      "resynthesis"
+    ],
+    "calibration": {
+      "reference": "小森平的免費下載音效 / putting_metal_bottle.mp3",
+      "source": "https://taira-komori.net/freesoundtw.html",
+      "segment": "all",
+      "score": 69.4,
+      "score_sd": 1.62,
+      "score_seeds": 16,
+      "seeds": {
+        "tuned_on": 4,
+        "reported_on": "held-out"
+      },
+      "model": "physics",
+      "started_from": "warm, new gesture",
+      "metric": "fit_reference v0.7 (spectrum, bands, decay, centroid, attack, stereo; background-aware; colour + stereo matched)",
+      "eq": {
+        "max_db": 11.9,
+        "rms_db": 7.1,
+        "range_db": 22.5,
+        "bands_near_limit": 7,
+        "limit_db": 12.0
+      },
+      "scores": {
+        "previous_preset": 64.1,
+        "physics_fit": 66.2,
+        "physics_finished": 69.0
+      },
+      "models_tried": [
+        {
+          "model": "table",
+          "parameters": 23,
+          "fitted": 59.0,
+          "matched": 59.0
+        },
+        {
+          "model": "warm",
+          "parameters": 23,
+          "fitted": 64.1,
+          "matched": 64.1
+        },
+        {
+          "model": "warm, new gesture",
+          "parameters": 23,
+          "fitted": 66.2,
+          "matched": 65.6
+        }
+      ],
+      "per_hit": {
+        "target": {
+          "level_sd_db": 1.8,
+          "shape_sd_db": 2.5,
+          "xcorr": 0.76,
+          "typical": true
+        },
+        "after": {
+          "level_sd_db": 1.9,
+          "shape_sd_db": 2.5,
+          "xcorr": 0.807,
+          "level_range_db": 6.5,
+          "hits": 32
+        },
+        "values": {
+          "velocity_jitter": 0.76625,
+          "position_jitter": 1.0,
+          "contact_jitter": 0.0,
+          "mode_jitter_cents": 1.1,
+          "noise_jitter_db": 4.22
+        }
+      },
+      "fair": {
+        "fair": 90.0,
+        "misfit": 0.2625,
+        "energy_score": 0.6207,
+        "plain": 69.9,
+        "model_spread": 0.2763,
+        "real_spread": 0.3581,
+        "uncertainty": 2.2,
+        "misfit_parts": {
+          "spectrum": 0.034,
+          "bands": 0.109,
+          "decay": -0.0,
+          "centroid": 0.068,
+          "attack": 0.048,
+          "stereo": 0.004
+        },
+        "renders": 16,
+        "floor": "typical"
+      }
+    },
+    "analysis": {
+      "events": 4,
+      "modes": 2
+    }
+  },
+  "ui": {}
+}

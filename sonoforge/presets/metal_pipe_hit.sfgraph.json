@@ -1,0 +1,40 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-metal-pipe-hit",
+  "name": "metal_pipe_hit",
+  "audio": {"sample_rate": 48000, "output_channels": 2, "max_block_frames": 256},
+  "seed": 2024,
+  "nodes": [
+    {"id": "impact", "type": "sf.excitation.impact", "node_version": 1, "enabled": true,
+     "parameters": {"contact_ms": 4.0, "energy": 0.8, "brightness": 0.6, "noise_mix": 0.2}},
+    {"id": "resonator", "type": "sf.resonator.modal", "node_version": 1, "enabled": true,
+     "parameters": {"fundamental_hz": 233.0, "decay_s": 3.2, "mode_count": 16, "mode_model": "harmonic",
+                    "inharmonicity": 0.35, "high_damping": 0.45, "mode_rolloff": 0.7, "detune_cents": 4.0,
+                    "wet": 1.0}},
+    {"id": "stereo", "type": "sf.utility.mono_to_stereo", "node_version": 1, "enabled": true,
+     "parameters": {"pan": -0.1}},
+    {"id": "out", "type": "sf.io.output", "node_version": 1, "enabled": true, "parameters": {"gain_db": 18.0}}
+  ],
+  "connections": [
+    {"from": {"node": "impact", "port": "audio_out"}, "to": {"node": "resonator", "port": "excitation_in"}},
+    {"from": {"node": "resonator", "port": "audio_out"}, "to": {"node": "stereo", "port": "audio_in"}},
+    {"from": {"node": "stereo", "port": "audio_out"}, "to": {"node": "out", "port": "audio_in"}}
+  ],
+  "macros": {
+    "impact_energy": {"value": 0.8, "label": "Impact strength", "type": "float", "minimum": 0.0, "maximum": 1.0}
+  },
+  "bindings": [
+    {"source": "macros.impact_energy", "target": {"node": "impact", "parameter": "energy"},
+     "transform": {"kind": "linear", "scale": 1.0, "offset": 0.0}}
+  ],
+  "automation": [],
+  "events": [
+    {"frame": 0, "target": {"node": "impact", "port": "trigger"}, "type": "trigger", "event_id": 1}
+  ],
+  "assets": [],
+  "render": {"mode": "tail", "tail_threshold_db": -80.0, "tail_hold_frames": 4800},
+  "metadata": {"description": "A hollow metal pipe struck: nearly harmonic, with a long tail.", "tags": ["metal", "impact", "pipe"]},
+  "ui": {}
+}

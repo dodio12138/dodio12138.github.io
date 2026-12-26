@@ -1,0 +1,257 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-glass-shatter",
+  "name": "physical_glass_shatter",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -15.56,
+        "mode_count": 6,
+        "mode1_hz": 2518.15,
+        "mode1_t60": 0.1892,
+        "mode1_db": -9.3,
+        "mode2_hz": 5148.09,
+        "mode2_t60": 0.1976,
+        "mode2_db": -28.01,
+        "mode3_hz": 6449.41,
+        "mode3_t60": 0.1552,
+        "mode3_db": -40.21,
+        "mode4_hz": 7791.83,
+        "mode4_t60": 0.2091,
+        "mode4_db": -49.49,
+        "mode5_hz": 8257.62,
+        "mode5_t60": 0.1761,
+        "mode5_db": -45.73,
+        "mode6_hz": 10820.6,
+        "mode6_t60": 0.1474,
+        "mode6_db": -41.62,
+        "noise63_db": -54.36,
+        "noise63_ms": 121.68,
+        "noise125_db": -52.54,
+        "noise125_ms": 373.89,
+        "noise250_db": -43.68,
+        "noise250_ms": 399.42,
+        "noise500_db": -32.46,
+        "noise500_ms": 255.71,
+        "noise1k_db": -26.5,
+        "noise1k_ms": 232.77,
+        "noise2k_db": -19.65,
+        "noise2k_ms": 305.67,
+        "noise4k_db": -28,
+        "noise4k_ms": 235.8,
+        "noise8k_db": -28,
+        "noise8k_ms": 238.42,
+        "noise16k_db": -28,
+        "noise16k_ms": 333.43,
+        "pattern": "break",
+        "velocity": 3.0,
+        "velocity_jitter": 0.05,
+        "contact_ms": 0.08,
+        "contact_alpha": 1.5,
+        "dissipation": 0.3,
+        "hammer_mass": 0.3,
+        "object_mass": 0.25,
+        "click_db": -18,
+        "fragments": 12,
+        "fragment_spread": 0.7,
+        "grain_ms": 1100,
+        "restitution": 0.35,
+        "irregularity": 0.5,
+        "position_jitter": 0.5,
+        "noise_db": 6,
+        "noise_early_db": 0,
+        "noise_early_ms": 12,
+        "support_db": -18,
+        "support_hz": 90,
+        "support_t60": 0.06,
+        "support_mass": 40
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.35,
+        "decay_s": 0.6,
+        "damping": 0.5,
+        "early": 0.6,
+        "predelay_ms": 3.0,
+        "mix": 0.18
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.35,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -15.6
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "impact_energy": {
+      "value": 0.5,
+      "label": "Force",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "fragments": {
+      "value": 12,
+      "label": "Fragments",
+      "type": "int",
+      "minimum": 0,
+      "maximum": 12
+    },
+    "spread": {
+      "value": 0.5,
+      "label": "Scatter of fragments",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.35,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "object",
+        "parameter": "velocity"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1.2,
+        "maximum": 6.0
+      }
+    },
+    {
+      "source": "macros.fragments",
+      "target": {
+        "node": "object",
+        "parameter": "fragments"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.spread",
+      "target": {
+        "node": "object",
+        "parameter": "grain_ms"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 400,
+        "maximum": 2500
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A glass shatters: one hard crack, the whole stops ringing, and each shard bounces with modes scaled to its size (sf.physics.impact, break).",
+    "tags": [
+      "impact",
+      "glass",
+      "physics",
+      "break"
+    ]
+  },
+  "ui": {}
+}

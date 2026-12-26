@@ -1,0 +1,137 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-car-passby",
+  "name": "physical_car_passby",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "engine",
+      "type": "sf.physics.engine",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "kind": "combustion",
+        "rpm": 3600,
+        "load": 0.7,
+        "cylinders": 4,
+        "irregularity": 0.3,
+        "pipe_length_m": 1.6,
+        "muffler_hz": 1500,
+        "intake_db": -16,
+        "mech_db": -24
+      }
+    },
+    {
+      "id": "motion",
+      "type": "sf.effect.motion",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "speed_mps": 25,
+        "closest_m": 6,
+        "pass_time_s": 3.0,
+        "direction": "left_to_right",
+        "doppler": 1,
+        "air": 1
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -2.6
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "engine",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "motion",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "motion",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "speed": {
+      "value": 0.5,
+      "label": "Car speed",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "distance": {
+      "value": 0.5,
+      "label": "Distance from the road",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.speed",
+      "target": {
+        "node": "motion",
+        "parameter": "speed_mps"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 8,
+        "maximum": 45
+      }
+    },
+    {
+      "source": "macros.distance",
+      "target": {
+        "node": "motion",
+        "parameter": "closest_m"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 2,
+        "maximum": 30
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 288000
+  },
+  "metadata": {
+    "description": "A car passes from left to right, with Doppler shift, distance and the air's absorption (sf.effect.motion).",
+    "tags": [
+      "machine",
+      "physics",
+      "engine",
+      "motion",
+      "doppler"
+    ]
+  },
+  "ui": {}
+}

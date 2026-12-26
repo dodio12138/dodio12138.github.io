@@ -1,0 +1,682 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-wood-block-knock",
+  "name": "wood_block_knock",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 101,
+  "nodes": [
+    {
+      "id": "impact",
+      "type": "sf.excitation.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "contact_ms": 1.0,
+        "energy": 0.7,
+        "brightness": 0.8,
+        "noise_mix": 0.35
+      }
+    },
+    {
+      "id": "resonator",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 527.0,
+        "decay_s": 1.6,
+        "mode_count": 12,
+        "mode_model": "bar",
+        "inharmonicity": 0.15,
+        "high_damping": 0.35,
+        "mode_rolloff": 0.4,
+        "detune_cents": 6.0,
+        "wet": 1.0
+      }
+    },
+    {
+      "id": "contact_noise",
+      "type": "sf.source.noise",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "color": "white",
+        "gain": 0.6
+      }
+    },
+    {
+      "id": "contact_env",
+      "type": "sf.envelope.ad",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "attack_ms": 0.2,
+        "decay_ms": 45.0,
+        "curve": "exponential",
+        "level": 0.7
+      }
+    },
+    {
+      "id": "contact_filter",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mode": "bandpass",
+        "cutoff_hz": 3500.0,
+        "resonance": 0.9
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -3.0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 7.5
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "impact",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "resonator",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "contact_noise",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "contact_env",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "contact_env",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "contact_filter",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "resonator",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "contact_filter",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "material": {
+      "value": 3.0,
+      "label": "Material",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 4.0,
+      "stops": [
+        {
+          "value": 0,
+          "label": "Metal"
+        },
+        {
+          "value": 1,
+          "label": "Glass"
+        },
+        {
+          "value": 2,
+          "label": "Ceramic"
+        },
+        {
+          "value": 3,
+          "label": "Wood"
+        },
+        {
+          "value": 4,
+          "label": "Stone"
+        }
+      ]
+    },
+    "object_size": {
+      "value": 0.35,
+      "label": "Size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "impact_energy": {
+      "value": 0.7,
+      "label": "Impact strength",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "contact_hardness": {
+      "value": 0.8,
+      "label": "Contact hardness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "resonator",
+        "parameter": "decay_s"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "log",
+        "points": [
+          [
+            0,
+            1.6
+          ],
+          [
+            1,
+            1.1
+          ],
+          [
+            2,
+            0.45
+          ],
+          [
+            3,
+            0.18
+          ],
+          [
+            4,
+            0.07
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "resonator",
+        "parameter": "high_damping"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            0.35
+          ],
+          [
+            1,
+            0.2
+          ],
+          [
+            2,
+            0.5
+          ],
+          [
+            3,
+            0.85
+          ],
+          [
+            4,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "resonator",
+        "parameter": "inharmonicity"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            0.15
+          ],
+          [
+            1,
+            0.05
+          ],
+          [
+            2,
+            0.3
+          ],
+          [
+            3,
+            0.1
+          ],
+          [
+            4,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "resonator",
+        "parameter": "mode_rolloff"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            0.4
+          ],
+          [
+            1,
+            0.5
+          ],
+          [
+            2,
+            0.7
+          ],
+          [
+            3,
+            1.0
+          ],
+          [
+            4,
+            0.6
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "resonator",
+        "parameter": "detune_cents"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            6.0
+          ],
+          [
+            1,
+            2.0
+          ],
+          [
+            2,
+            10.0
+          ],
+          [
+            3,
+            15.0
+          ],
+          [
+            4,
+            30.0
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "impact",
+        "parameter": "contact_ms"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "log",
+        "points": [
+          [
+            0,
+            1.0
+          ],
+          [
+            1,
+            0.5
+          ],
+          [
+            2,
+            1.2
+          ],
+          [
+            3,
+            3.0
+          ],
+          [
+            4,
+            2.0
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "impact",
+        "parameter": "noise_mix"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            0.35
+          ],
+          [
+            1,
+            0.15
+          ],
+          [
+            2,
+            0.3
+          ],
+          [
+            3,
+            0.45
+          ],
+          [
+            4,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "contact_env",
+        "parameter": "decay_ms"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "log",
+        "points": [
+          [
+            0,
+            45.0
+          ],
+          [
+            1,
+            25.0
+          ],
+          [
+            2,
+            30.0
+          ],
+          [
+            3,
+            40.0
+          ],
+          [
+            4,
+            60.0
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "contact_filter",
+        "parameter": "cutoff_hz"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "log",
+        "points": [
+          [
+            0,
+            3500.0
+          ],
+          [
+            1,
+            5000.0
+          ],
+          [
+            2,
+            3000.0
+          ],
+          [
+            3,
+            1500.0
+          ],
+          [
+            4,
+            1200.0
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "contact_noise",
+        "parameter": "gain"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            0.6
+          ],
+          [
+            1,
+            0.4
+          ],
+          [
+            2,
+            0.5
+          ],
+          [
+            3,
+            0.3
+          ],
+          [
+            4,
+            0.7
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.material",
+      "target": {
+        "node": "mix",
+        "parameter": "gain_db"
+      },
+      "transform": {
+        "kind": "piecewise",
+        "interpolation": "linear",
+        "points": [
+          [
+            0,
+            -3.0
+          ],
+          [
+            1,
+            -3.0
+          ],
+          [
+            2,
+            -2.5
+          ],
+          [
+            3,
+            3.5
+          ],
+          [
+            4,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "source": "macros.object_size",
+      "target": {
+        "node": "resonator",
+        "parameter": "fundamental_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1400.0,
+        "maximum": 160.0
+      }
+    },
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "impact",
+        "parameter": "energy"
+      },
+      "transform": {
+        "kind": "linear",
+        "scale": 1.0,
+        "offset": 0.0
+      }
+    },
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "contact_env",
+        "parameter": "level"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 1.0,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    {
+      "source": "macros.contact_hardness",
+      "target": {
+        "node": "impact",
+        "parameter": "brightness"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 1.0,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    }
+  ],
+  "automation": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "impact",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 0,
+      "target": {
+        "node": "contact_env",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    }
+  ],
+  "assets": [],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A knock on a wood block: short and warm. Made from material_impact, so Material can still be moved.",
+    "tags": [
+      "wood",
+      "impact",
+      "knock"
+    ],
+    "derived_from": "presets/material_impact.sfgraph.json"
+  },
+  "ui": {}
+}

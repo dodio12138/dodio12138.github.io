@@ -1,0 +1,418 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-wooden-door-knock",
+  "name": "wooden_door_knock",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 21,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "source": "table",
+        "mode_count": 3,
+        "velocity": 1.0,
+        "velocity_jitter": 0.5525,
+        "contact_ms": 1.46169,
+        "contact_alpha": 2.77014,
+        "dissipation": 2.758,
+        "hammer_mass": 0.05,
+        "object_mass": 0.142113,
+        "click_db": 3.8352,
+        "noise_db": -30.0,
+        "position_jitter": 0.605,
+        "mode1_hz": 67.47,
+        "mode1_t60": 0.540565,
+        "mode1_db": -22.945937,
+        "mode2_hz": 1424.59,
+        "mode2_t60": 4.006095,
+        "mode2_db": -70.4525,
+        "mode3_hz": 2248.63,
+        "mode3_t60": 27.114187,
+        "mode3_db": -51.94,
+        "noise63_db": -80.0,
+        "noise63_ms": 40.0,
+        "noise125_db": -80.0,
+        "noise125_ms": 40.0,
+        "noise250_db": -18.114453,
+        "noise250_ms": 538.393418,
+        "noise500_db": -26.496562,
+        "noise500_ms": 932.331003,
+        "noise1k_db": -38.632344,
+        "noise1k_ms": 216.255821,
+        "noise2k_db": -50.283515,
+        "noise2k_ms": 239.04678,
+        "noise4k_db": -63.36,
+        "noise4k_ms": 356.08,
+        "noise8k_db": -76.15,
+        "noise8k_ms": 1660.27,
+        "noise16k_db": -79.43,
+        "noise16k_ms": 3971.76,
+        "noise_decay_scale": 1.837434,
+        "noise_early_db": -6.484,
+        "noise_early_ms": 3.613914,
+        "tilt_db_oct": -4.0524,
+        "decay_scale": 1.277055,
+        "damping_slope": 7.77,
+        "glide_cents": 22.29,
+        "support_db": -44.7316,
+        "support_hz": 228.18478,
+        "support_t60": 1.834645,
+        "gain_db": 20.172,
+        "pitch_scale": 1.0,
+        "contact_jitter": 0.388,
+        "mode_jitter_cents": 15.65,
+        "press_n": 0.12,
+        "cluster": 1,
+        "cluster_ms": 30.0,
+        "cluster_shape": 0.4074,
+        "noise_jitter_db": 0.1575
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.0227,
+        "decay_s": 0.317953,
+        "damping": 1.0,
+        "early": 0.8843,
+        "predelay_ms": 2.0,
+        "mix": 0.40124
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.236683,
+        "high_boost": 1.0,
+        "balance": -0.087136,
+        "side_low_db": -5.0,
+        "side_lowmid_db": -9.5,
+        "side_highmid_db": 5.0,
+        "side_high_db": 9.5
+      }
+    },
+    {
+      "id": "colour3",
+      "type": "sf.filter.third_octave_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "band1_db": 6.589844,
+        "band2_db": -3.604375,
+        "band3_db": 4.929062,
+        "band4_db": 10.903437,
+        "band5_db": 0.050781,
+        "band6_db": -0.189375,
+        "band7_db": -3.112187,
+        "band8_db": 5.000312,
+        "band9_db": -3.890156,
+        "band10_db": 1.109375,
+        "band11_db": 10.140156,
+        "band12_db": -5.668906,
+        "band13_db": 0.903906,
+        "band14_db": -2.131562,
+        "band15_db": -7.257031,
+        "band16_db": 4.563125,
+        "band17_db": -6.673438,
+        "band18_db": 0.500781,
+        "band19_db": -10.555156,
+        "band20_db": 1.025313,
+        "band21_db": -8.109219,
+        "band22_db": -2.785157,
+        "band23_db": -0.954063,
+        "band24_db": 2.645156,
+        "band25_db": 4.325312,
+        "band26_db": 1.945312,
+        "band27_db": 0.0,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -30.29
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour3",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "object_size": {
+      "value": 0.5,
+      "label": "Size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "damping": {
+      "value": 0.5,
+      "label": "Damping",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "hardness": {
+      "value": 0.5,
+      "label": "Hardness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.6687,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "impact_energy": {
+      "value": 0.5,
+      "label": "Force",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.impact_energy",
+      "target": {
+        "node": "object",
+        "parameter": "velocity"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.25,
+        "maximum": 4.0
+      }
+    },
+    {
+      "source": "macros.object_size",
+      "target": {
+        "node": "object",
+        "parameter": "pitch_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1.6,
+        "maximum": 0.625
+      }
+    },
+    {
+      "source": "macros.damping",
+      "target": {
+        "node": "object",
+        "parameter": "decay_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 3.192638,
+        "maximum": 0.510822
+      }
+    },
+    {
+      "source": "macros.hardness",
+      "target": {
+        "node": "object",
+        "parameter": "contact_ms"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 5.84676,
+        "maximum": 0.365422
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "tail",
+    "tail_threshold_db": -80.0,
+    "tail_hold_frames": 4800
+  },
+  "metadata": {
+    "description": "A knock on a wooden door: the low resonance of the panel, heard inside the room. Fitted to a recording.",
+    "tags": [
+      "calibrated",
+      "impact",
+      "physics",
+      "realistic",
+      "wood"
+    ],
+    "calibration": {
+      "reference": "小森平的免費下載音效 / knocking_a_wooden_door1.mp3",
+      "source": "https://taira-komori.net/freesoundtw.html",
+      "segment": "first",
+      "score": 71.8,
+      "score_sd": 2.87,
+      "score_seeds": 16,
+      "seeds": {
+        "tuned_on": 4,
+        "reported_on": "held-out"
+      },
+      "model": "physics",
+      "started_from": "warm",
+      "metric": "fit_reference v0.7 (spectrum, bands, decay, centroid, attack, stereo; background-aware; colour + stereo matched)",
+      "eq": {
+        "max_db": 11.8,
+        "rms_db": 4.2,
+        "range_db": 23.0,
+        "bands_near_limit": 1,
+        "limit_db": 12.0
+      },
+      "scores": {
+        "previous_preset": 71.8,
+        "physics_fit": 64.3,
+        "physics_finished": 70.8
+      },
+      "models_tried": [
+        {
+          "model": "table",
+          "parameters": 26,
+          "fitted": 60.8,
+          "matched": 60.8
+        },
+        {
+          "model": "panel",
+          "parameters": 27,
+          "fitted": 61.6,
+          "matched": 64.0
+        },
+        {
+          "model": "warm",
+          "parameters": 26,
+          "fitted": 64.3,
+          "matched": 64.2
+        }
+      ],
+      "per_hit": {
+        "target": {
+          "level_sd_db": 1.88,
+          "shape_sd_db": 2.88,
+          "xcorr": 0.825,
+          "typical": false
+        },
+        "after": {
+          "level_sd_db": 1.95,
+          "shape_sd_db": 2.86,
+          "xcorr": 0.906,
+          "level_range_db": 7.1,
+          "hits": 32
+        },
+        "values": {
+          "velocity_jitter": 0.5525,
+          "position_jitter": 0.605,
+          "contact_jitter": 0.388,
+          "mode_jitter_cents": 15.65,
+          "noise_jitter_db": 0.1575
+        }
+      },
+      "fair": {
+        "fair": 91.9,
+        "misfit": 0.2124,
+        "energy_score": 0.5612,
+        "plain": 71.8,
+        "model_spread": 0.267,
+        "real_spread": 0.3488,
+        "uncertainty": 4.5,
+        "misfit_parts": {
+          "spectrum": 0.017,
+          "bands": 0.064,
+          "decay": 0.031,
+          "centroid": 0.019,
+          "attack": 0.069,
+          "stereo": 0.012
+        },
+        "renders": 16,
+        "floor": "own"
+      }
+    },
+    "analysis": {
+      "modes": 3
+    }
+  },
+  "ui": {}
+}

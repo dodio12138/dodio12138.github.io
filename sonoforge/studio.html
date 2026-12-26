@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SonoForge Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="web">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-name">SonoForge <span class="brand-cn" lang="zh">声铸</span></span>
+      <span class="brand-sub">Studio</span>
+    </a>
+    <div class="topbar-right">
+      <button id="connect" class="link" aria-haspopup="dialog">Connect an AI</button>
+      <a class="local" href="compare.html" title="Recordings and synthesis, side by side">Compare</a>
+      <a class="local" href="listen.html" title="A blind test: which one is synthetic?">Listening test</a>
+      <button id="lang" class="link"></button>
+      <span id="status" class="status idle">Ready</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Presets -->
+    <aside class="sidebar" aria-label="Sounds">
+      <div id="preset-list" class="preset-list"></div>
+    </aside>
+
+    <!-- Main: transport + visuals -->
+    <div class="center">
+    <main class="main">
+      <section class="project-head">
+        <div>
+          <h1 id="project-name">—</h1>
+          <p id="project-desc" class="muted"></p>
+          <div id="versions" class="versions" role="group" aria-label="Versions" hidden></div>
+        </div>
+      </section>
+
+      <section class="card graph-card" id="graph-card" hidden>
+        <div class="graph-toolbar">
+          <span class="graph-title" title="Drag from an output to an input to connect. Delete removes the selection. Drag the background to pan, scroll to zoom.">Graph</span>
+          <button id="btn-fit" class="btn small" title="Bring every node into view">Fit</button>
+          <button id="btn-undo" class="btn small" title="Undo (⌘Z)">Undo</button>
+          <button id="btn-redo" class="btn small" title="Redo (⇧⌘Z)">Redo</button>
+          <span class="spacer"></span>
+        </div>
+        <svg id="graph" class="graph" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="toast" class="toast" hidden></div>
+      </section>
+
+      <section class="transport card">
+        <button id="btn-play" class="btn primary" title="Play (space)">Play</button>
+        <button id="btn-stop" class="btn" title="Stop">Stop</button>
+        <label class="toggle"><input type="checkbox" id="autoplay" checked> Autoplay</label>
+        <label class="volume">Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></label>
+      </section>
+
+      <section id="ai-note" class="ai-note" role="status" hidden>
+        <span id="ai-why"></span>
+        <button id="ai-undo" class="btn small">Undo</button>
+      </section>
+
+      <section id="review" class="card review" aria-label="Your verdict" hidden>
+        <div class="review-row">
+          <span class="review-ask">Does it sound right?</span>
+          <div id="review-verdicts" class="choices" role="group" aria-label="Does it sound right">
+            <button class="btn" data-verdict="yes" aria-pressed="false">Yes</button>
+            <button class="btn" data-verdict="near" aria-pressed="false">Almost</button>
+            <button class="btn" data-verdict="no" aria-pressed="false">No</button>
+          </div>
+          <span class="spacer"></span>
+          <span id="review-cost" class="muted small"></span>
+        </div>
+        <div id="review-tags" class="choices" role="group" aria-label="What is wrong?" hidden></div>
+        <div id="review-message" class="small" role="status"></div>
+      </section>
+
+      <section class="card viz">
+        <div class="viz-head"><span>Waveform</span><span id="wave-info" class="muted small"></span></div>
+        <canvas id="wave" height="200" title="Click to play from here"></canvas>
+      </section>
+
+      <section class="card viz">
+        <div class="viz-head"><span>Spectrum (first 0.35 s)</span><span id="spec-info" class="muted small"></span></div>
+        <canvas id="spectrum" height="200"></canvas>
+      </section>
+
+      <section id="why" class="card" aria-label="What the AI says" hidden>
+        <h2>What the AI says</h2>
+        <div id="review-why"></div>
+      </section>
+    </main>
+
+    <section class="dock" aria-label="Ask the AI">
+      <div class="composer">
+        <textarea id="ask" rows="1" maxlength="500"></textarea>
+        <div class="composer-row">
+          <div id="ask-target" class="target" role="group" aria-label="What to do" hidden>
+            <button data-target="revise" aria-pressed="true">Revise this version</button>
+            <button data-target="new" aria-pressed="false">New sound</button>
+          </div>
+          <span id="ask-note" class="muted small" role="status"></span>
+          <span class="spacer"></span>
+          <button id="ask-cancel" class="btn small" hidden>Cancel</button>
+          <button id="ask-send" class="btn primary ai small">Create</button>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- Right panel -->
+    <aside class="panel">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="simple" role="tab">Simple</button>
+        <button class="mode-tab" data-mode="advanced" role="tab">Advanced</button>
+        <button class="mode-tab" data-mode="graph" role="tab">Graph</button>
+      </div>
+
+      <section class="card" id="graph-panel" hidden>
+        <div class="card-head">
+          <h2>Add a node</h2>
+        </div>
+        <div class="row">
+          <select id="add-node-type" aria-label="Node type"></select>
+          <button id="btn-add-node" class="btn">Add</button>
+        </div>
+        <div id="inspector"></div>
+      </section>
+
+      <section class="card" id="advanced-card" hidden>
+        <div class="card-head">
+          <h2>Node parameters</h2>
+          <button id="btn-clear-overrides" class="btn small ghost" title="Set every parameter back to its value in the project">Reset</button>
+        </div>
+        <div id="advanced"></div>
+      </section>
+
+      <section class="card" id="macros-card">
+        <div class="card-head">
+          <h2>Controls</h2>
+          <button id="btn-reset" class="btn small ghost" title="Back to the project's defaults">Reset controls</button>
+        </div>
+        <div id="macros"></div>
+      </section>
+
+      <section class="card">
+        <h2 title="The same seed gives exactly the same sound; another seed gives a variant that differs in detail">Seed</h2>
+        <div class="seed-row">
+          <button id="seed-prev" class="btn small" title="Previous">‹</button>
+          <input id="seed" type="number" min="0" step="1">
+          <button id="seed-next" class="btn small" title="Next">›</button>
+          <button id="seed-random" class="btn small" title="Random (R)">Random</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>A / B</h2>
+        <div class="ab-grid">
+          <div class="ab-slot" id="slot-a">
+            <div class="ab-title">A</div>
+            <div class="ab-summary muted small" id="slot-a-summary">Empty</div>
+            <div class="ab-actions">
+              <button class="btn small" data-store="a">Store</button>
+              <button class="btn small" data-play="a" disabled title="Play A (key A)">Play</button>
+              <button class="btn small ghost" data-load="a" disabled title="Load A">Load</button>
+            </div>
+          </div>
+          <div class="ab-slot" id="slot-b">
+            <div class="ab-title">B</div>
+            <div class="ab-summary muted small" id="slot-b-summary">Empty</div>
+            <div class="ab-actions">
+              <button class="btn small" data-store="b">Store</button>
+              <button class="btn small" data-play="b" disabled title="Play B (key B)">Play</button>
+              <button class="btn small ghost" data-load="b" disabled title="Load B">Load</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Export and save</h2>
+        <div class="row">
+          <select id="bit-depth" aria-label="Bit depth">
+            <option value="16">16-bit</option>
+            <option value="24" selected>24-bit</option>
+            <option value="32f">32-bit float</option>
+          </select>
+          <button id="btn-export" class="btn">Export WAV</button>
+        </div>
+        <div class="row">
+          <input id="save-name" type="text" aria-label="Project name" placeholder="Project name">
+          <button id="btn-save" class="btn">Save project</button>
+        </div>
+        <p id="save-result" class="muted small"></p>
+      </section>
+
+      <section class="card diagnosis">
+        <h2>Diagnostics</h2>
+        <ul id="diagnostics" class="diagnostics"><li class="muted small">None yet</li></ul>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="connect-dialog" class="dialog" aria-labelledby="connect-title">
+    <div class="dialog-head">
+      <h2 id="connect-title">Connect an AI</h2>
+      <button id="connect-close" class="btn small ghost">Close</button>
+    </div>
+    <div id="connect-tabs" class="mode-tabs" role="group" aria-label="Which AI"></div>
+    <pre id="connect-code" tabindex="0"></pre>
+    <div class="dialog-foot">
+      <span id="connect-where" class="muted small"></span>
+      <span class="spacer"></span>
+      <button id="connect-copy" class="btn primary">Copy</button>
+    </div>
+  </dialog>
+
+  <script src="zh.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="browser.js"></script>
+  <script src="describe.js"></script>
+  <script src="live.js"></script>
+  <script src="connect.js"></script>
+  <script>init();</script>
+</body>
+</html>

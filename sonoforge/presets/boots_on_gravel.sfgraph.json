@@ -1,0 +1,417 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-boots-on-gravel",
+  "name": "boots_on_gravel",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "heel",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "velocity_jitter": 0.4,
+        "contact_ms": 0.12,
+        "contact_jitter": 0.6,
+        "hammer_mass": 0.006,
+        "object_mass": 0.02,
+        "source": "bar",
+        "fundamental_hz": 1500,
+        "mode_count": 14,
+        "inharmonicity": 0.7,
+        "base_t60": 0.022,
+        "damping_slope": 2,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -26,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise1k_db": -22,
+        "noise2k_db": -18,
+        "noise4k_db": -18,
+        "noise8k_db": -22,
+        "grains": 140,
+        "grain_ms": 240,
+        "velocity": 1.6,
+        "gain_db": 2.83
+      }
+    },
+    {
+      "id": "toe",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "velocity_jitter": 0.4,
+        "contact_ms": 0.12,
+        "contact_jitter": 0.6,
+        "hammer_mass": 0.006,
+        "object_mass": 0.02,
+        "source": "bar",
+        "fundamental_hz": 1900,
+        "mode_count": 14,
+        "inharmonicity": 0.7,
+        "base_t60": 0.022,
+        "damping_slope": 2,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -26,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise1k_db": -22,
+        "noise2k_db": -18,
+        "noise4k_db": -18,
+        "noise8k_db": -22,
+        "grains": 150,
+        "grain_ms": 240,
+        "velocity": 1.1,
+        "gain_db": -1.18
+      }
+    },
+    {
+      "id": "loose",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "crumple",
+        "velocity_jitter": 0.4,
+        "contact_ms": 0.12,
+        "contact_jitter": 0.6,
+        "hammer_mass": 0.006,
+        "object_mass": 0.02,
+        "source": "bar",
+        "fundamental_hz": 2300,
+        "mode_count": 14,
+        "inharmonicity": 0.7,
+        "base_t60": 0.03,
+        "damping_slope": 2,
+        "mode_jitter_cents": 100,
+        "position_jitter": 1,
+        "click_db": -26,
+        "noise_db": 0,
+        "noise_jitter_db": 5,
+        "noise1k_db": -22,
+        "noise2k_db": -18,
+        "noise4k_db": -18,
+        "noise8k_db": -22,
+        "grains": 14,
+        "grain_ms": 330,
+        "velocity": 0.8,
+        "gain_db": -2.12
+      }
+    },
+    {
+      "id": "ground",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity": 1,
+        "contact_ms": 9,
+        "contact_alpha": 2.5,
+        "hammer_mass": 1.5,
+        "object_mass": 20,
+        "source": "membrane",
+        "fundamental_hz": 70,
+        "mode_count": 8,
+        "base_t60": 0.07,
+        "damping_slope": 30,
+        "click_db": -80,
+        "gain_db": -48.9
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 1.5,
+        "source_height_m": 0.02,
+        "mic_height_m": 1.6,
+        "floor_reflect": 0.2,
+        "room_size_m": 30,
+        "wall_reflect": 0.05,
+        "t60_low": 0.4,
+        "t60_mid": 0.3,
+        "t60_high": 0.2,
+        "reverb_db": -40,
+        "early_db": -40
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.5,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -5.69
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "heel",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "toe",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "loose",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "ground",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "heel",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 0,
+      "target": {
+        "node": "ground",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 6240,
+      "target": {
+        "node": "toe",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 11520,
+      "target": {
+        "node": "loose",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    },
+    {
+      "frame": 30480,
+      "target": {
+        "node": "heel",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 5
+    },
+    {
+      "frame": 30480,
+      "target": {
+        "node": "ground",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 6
+    },
+    {
+      "frame": 36720,
+      "target": {
+        "node": "toe",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 7
+    },
+    {
+      "frame": 42000,
+      "target": {
+        "node": "loose",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 8
+    },
+    {
+      "frame": 59040,
+      "target": {
+        "node": "heel",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 9
+    },
+    {
+      "frame": 59040,
+      "target": {
+        "node": "ground",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 10
+    },
+    {
+      "frame": 65280,
+      "target": {
+        "node": "toe",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 11
+    },
+    {
+      "frame": 70560,
+      "target": {
+        "node": "loose",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 12
+    },
+    {
+      "frame": 90240,
+      "target": {
+        "node": "heel",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 13
+    },
+    {
+      "frame": 90240,
+      "target": {
+        "node": "ground",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 14
+    },
+    {
+      "frame": 96480,
+      "target": {
+        "node": "toe",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 15
+    },
+    {
+      "frame": 101760,
+      "target": {
+        "node": "loose",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 16
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 158400
+  },
+  "metadata": {
+    "description": "Four steps in heavy boots on gravel, each landing on the heel and grinding to the toe",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

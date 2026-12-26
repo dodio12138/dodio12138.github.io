@@ -1,0 +1,152 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-clock-tick",
+  "name": "clock_tick",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 505,
+  "nodes": [
+    {
+      "id": "escapement",
+      "type": "sf.excitation.periodic",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "rate_hz": 2.0,
+        "jitter": 0.02,
+        "accent_every": 2,
+        "accent_gain": 0.35,
+        "swing": 0.04,
+        "energy": 0.8,
+        "contact_ms": 0.3,
+        "noise_mix": 0.35
+      }
+    },
+    {
+      "id": "case",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 2600.0,
+        "decay_s": 0.09,
+        "mode_count": 8,
+        "mode_model": "bar",
+        "high_damping": 0.6,
+        "mode_rolloff": 0.5,
+        "wet": 0.9
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 8.1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "escapement",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "case",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "case",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "tempo": {
+      "value": 2.0,
+      "label": "Beat (per second)",
+      "type": "float",
+      "minimum": 0.5,
+      "maximum": 8.0
+    },
+    "clock_size": {
+      "value": 0.3,
+      "label": "Clock size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.tempo",
+      "target": {
+        "node": "escapement",
+        "parameter": "rate_hz"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.clock_size",
+      "target": {
+        "node": "case",
+        "parameter": "fundamental_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 4200.0,
+        "maximum": 900.0
+      }
+    }
+  ],
+  "automation": [],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 192000
+  },
+  "metadata": {
+    "description": "A mechanical clock: crisp metal, tick then tock.",
+    "tags": [
+      "motion",
+      "clock",
+      "mechanical"
+    ]
+  },
+  "ui": {}
+}

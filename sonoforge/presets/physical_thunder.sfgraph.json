@@ -1,0 +1,140 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-thunder",
+  "name": "physical_thunder",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "blast",
+      "type": "sf.physics.blast",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "kind": "thunder",
+        "distance_m": 1800,
+        "channel_km": 4,
+        "pulses": 360,
+        "rumble_db": -10,
+        "rumble_s": 6
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.9,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -15.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "blast",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "distance": {
+      "value": 0.5,
+      "label": "Distance",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "length": {
+      "value": 0.5,
+      "label": "Lightning length",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.distance",
+      "target": {
+        "node": "blast",
+        "parameter": "distance_m"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 400,
+        "maximum": 8000
+      }
+    },
+    {
+      "source": "macros.length",
+      "target": {
+        "node": "blast",
+        "parameter": "channel_km"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 1,
+        "maximum": 12
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 2400,
+      "target": {
+        "node": "blast",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 480000
+  },
+  "metadata": {
+    "description": "Thunder: hundreds of N-waves from the lightning channel arrive in turn, each dulled by its distance, and add up to a roll.",
+    "tags": [
+      "blast",
+      "physics",
+      "thunder",
+      "weather"
+    ]
+  },
+  "ui": {}
+}

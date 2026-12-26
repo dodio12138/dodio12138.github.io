@@ -1,0 +1,253 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-metal-scrape",
+  "name": "physical_metal_scrape",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 30.0,
+        "motion": "slide",
+        "speed": 0.08,
+        "pressure": 12,
+        "texture_depth": 4e-06,
+        "grain_mm": 0.2,
+        "roughness": 0.7,
+        "tip_mm": 0.3,
+        "probe_mass": 0.08,
+        "contact_ms": 0.05,
+        "mu_static": 0.9,
+        "mu_dynamic": 0.35,
+        "stribeck_speed": 0.02,
+        "friction_noise": 0.3,
+        "friction_coupling": 1.0,
+        "source": "membrane",
+        "fundamental_hz": 420,
+        "inharmonicity": 0.3,
+        "mode_count": 24,
+        "base_t60": 1.2,
+        "damping_slope": 0.6,
+        "object_mass": 0.4,
+        "noise_db": 0,
+        "noise2k_db": -34,
+        "noise4k_db": -34,
+        "noise8k_db": -38,
+        "oversample": 4
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.35,
+        "decay_s": 0.6,
+        "damping": 0.5,
+        "early": 0.6,
+        "predelay_ms": 3.0,
+        "mix": 0.18
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.35,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -23.9
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "pressure": {
+      "value": 0.5,
+      "label": "Pressure",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "stickiness": {
+      "value": 0.55,
+      "label": "Stick-slip",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "room_amount": {
+      "value": 0.3,
+      "label": "Room",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.pressure",
+      "target": {
+        "node": "object",
+        "parameter": "pressure_scale"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 0.3,
+        "maximum": 3.0
+      }
+    },
+    {
+      "source": "macros.stickiness",
+      "target": {
+        "node": "object",
+        "parameter": "mu_static"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 1.0,
+        "offset": 0.35,
+        "minimum": 0.35,
+        "maximum": 1.35
+      }
+    },
+    {
+      "source": "macros.room_amount",
+      "target": {
+        "node": "room",
+        "parameter": "mix"
+      },
+      "transform": {
+        "kind": "clamped_linear",
+        "scale": 0.6,
+        "offset": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.6
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "object",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 4800,
+          "value": 0.06
+        },
+        {
+          "frame": 48000,
+          "value": 0.12
+        },
+        {
+          "frame": 86400,
+          "value": 0.05
+        },
+        {
+          "frame": 96000,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "object",
+        "parameter": "pressure"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 2400,
+          "value": 12.0
+        },
+        {
+          "frame": 95000,
+          "value": 12.0
+        },
+        {
+          "frame": 96000,
+          "value": 0.0
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 110400
+  },
+  "metadata": {
+    "description": "Scraping a metal plate: stick and slip lock onto the plate's modes until it squeals (sf.physics.friction).",
+    "tags": [
+      "friction",
+      "metal",
+      "physics",
+      "squeal"
+    ]
+  },
+  "ui": {}
+}

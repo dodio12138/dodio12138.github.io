@@ -1,0 +1,241 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-knife-sharpen",
+  "name": "knife_sharpen",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 501,
+  "nodes": [
+    {
+      "id": "friction",
+      "type": "sf.excitation.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "speed": 0.0,
+        "pressure": 0.7,
+        "roughness": 0.4,
+        "grain": 0.75,
+        "brightness": 0.9
+      }
+    },
+    {
+      "id": "blade",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 2200.0,
+        "decay_s": 0.6,
+        "mode_count": 8,
+        "mode_model": "bar",
+        "high_damping": 0.3,
+        "mode_rolloff": 0.6,
+        "wet": 0.75
+      }
+    },
+    {
+      "id": "hiss",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mode": "highpass",
+        "cutoff_hz": 4000.0,
+        "resonance": 0.8
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.mono_to_stereo",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pan": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -1.7
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "friction",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "blade",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "friction",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "hiss",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "blade",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "hiss",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "pressure": {
+      "value": 0.7,
+      "label": "Pressure",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "blade_size": {
+      "value": 0.4,
+      "label": "Blade size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.pressure",
+      "target": {
+        "node": "friction",
+        "parameter": "pressure"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.blade_size",
+      "target": {
+        "node": "blade",
+        "parameter": "fundamental_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 3500.0,
+        "maximum": 1100.0
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "friction",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.0
+        },
+        {
+          "frame": 7200,
+          "value": 0.8
+        },
+        {
+          "frame": 31200,
+          "value": 0.75
+        },
+        {
+          "frame": 38400,
+          "value": 0.0
+        },
+        {
+          "frame": 45600,
+          "value": 0.0
+        },
+        {
+          "frame": 52800,
+          "value": 0.8
+        },
+        {
+          "frame": 76800,
+          "value": 0.75
+        },
+        {
+          "frame": 84000,
+          "value": 0.0
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 105600
+  },
+  "metadata": {
+    "description": "A knife sharpened: two passes over the stone, friction exciting the high modes of the blade.",
+    "tags": [
+      "friction",
+      "metal",
+      "scrape"
+    ]
+  },
+  "ui": {}
+}

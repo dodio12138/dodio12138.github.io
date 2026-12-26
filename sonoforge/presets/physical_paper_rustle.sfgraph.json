@@ -1,0 +1,184 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-paper-rustle",
+  "name": "physical_paper_rustle",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "tex",
+      "type": "sf.source.texture",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mod_rate_hz": 14,
+        "mod_depth_db": 2.4,
+        "coherence": 0.4,
+        "grain_density": 900,
+        "grain_ms": 1.2,
+        "grain_db": 14,
+        "drift": 0.3,
+        "band500_db": -30,
+        "band1k_db": -18,
+        "band2k_db": -9,
+        "band4k_db": -6,
+        "band8k_db": -8,
+        "band16k_db": -18
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 0.6,
+        "source_height_m": 0.3,
+        "mic_height_m": 0.5,
+        "floor_reflect": 0.5,
+        "room_size_m": 4,
+        "wall_reflect": 0.5,
+        "t60_low": 0.5,
+        "t60_mid": 0.45,
+        "t60_high": 0.3,
+        "reverb_db": -22,
+        "early_db": -6
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.4,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -24.7
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "tex",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "crispness": {
+      "value": 0.5,
+      "label": "Crispness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.crispness",
+      "target": {
+        "node": "tex",
+        "parameter": "grain_density"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 200,
+        "maximum": 4000
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "tex",
+        "parameter": "gain_db"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": -40
+        },
+        {
+          "frame": 4800,
+          "value": 0
+        },
+        {
+          "frame": 60000,
+          "value": -4
+        },
+        {
+          "frame": 72000,
+          "value": -30
+        },
+        {
+          "frame": 84000,
+          "value": 0
+        },
+        {
+          "frame": 130000,
+          "value": 0
+        },
+        {
+          "frame": 144000,
+          "value": -40
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 144000
+  },
+  "metadata": {
+    "description": "Paper rustled twice: a statistical texture of fine, dense grains.",
+    "tags": [
+      "texture",
+      "paper",
+      "foley"
+    ]
+  },
+  "ui": {}
+}

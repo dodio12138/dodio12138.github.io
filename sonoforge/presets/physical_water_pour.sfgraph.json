@@ -1,0 +1,162 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-physical-water-pour",
+  "name": "physical_water_pour",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 7,
+  "nodes": [
+    {
+      "id": "liquid",
+      "type": "sf.physics.liquid",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "pour",
+        "rate": 350,
+        "radius_min_mm": 0.8,
+        "radius_max_mm": 6,
+        "size_slope": 1.6,
+        "impact_db": -30,
+        "vessel_hz": 260,
+        "vessel_q": 5,
+        "fill_time_s": 5.5,
+        "hiss_db": -34
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 0.6,
+        "source_height_m": 0.3,
+        "mic_height_m": 0.5,
+        "floor_reflect": 0.5,
+        "room_size_m": 4,
+        "wall_reflect": 0.5,
+        "t60_low": 0.5,
+        "t60_mid": 0.45,
+        "t60_high": 0.3,
+        "reverb_db": -22,
+        "early_db": -6
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.3,
+        "high_boost": 0.4,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -18.8
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "liquid",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "flow": {
+      "value": 0.5,
+      "label": "Flow",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "vessel": {
+      "value": 0.5,
+      "label": "Vessel size",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.flow",
+      "target": {
+        "node": "liquid",
+        "parameter": "rate"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 80,
+        "maximum": 1500
+      }
+    },
+    {
+      "source": "macros.vessel",
+      "target": {
+        "node": "liquid",
+        "parameter": "vessel_hz"
+      },
+      "transform": {
+        "kind": "exponential",
+        "minimum": 500,
+        "maximum": 130
+      }
+    }
+  ],
+  "automation": [],
+  "assets": [],
+  "events": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 288000
+  },
+  "metadata": {
+    "description": "Water poured into a glass: a stream of bubbles and an air column whose note rises as it fills (sf.physics.liquid).",
+    "tags": [
+      "liquid",
+      "physics",
+      "pour"
+    ]
+  },
+  "ui": {}
+}

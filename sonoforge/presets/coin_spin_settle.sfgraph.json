@@ -1,0 +1,1153 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-coin-spin-settle",
+  "name": "coin_spin_settle",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 11,
+  "nodes": [
+    {
+      "id": "drop",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity_jitter": 0.3,
+        "contact_ms": 0.09,
+        "hammer_mass": 0.007,
+        "object_mass": 0.02,
+        "source": "bell",
+        "mode_count": 20,
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 30,
+        "click_db": -22,
+        "support_hz": 230,
+        "support_t60": 0.05,
+        "support_mass": 6,
+        "noise_db": 0,
+        "noise2k_db": -24,
+        "noise4k_db": -22,
+        "noise8k_db": -28,
+        "velocity": 1.6,
+        "fundamental_hz": 3300,
+        "base_t60": 0.45,
+        "damping_slope": 0.5,
+        "support_db": -6,
+        "gain_db": 0.72
+      }
+    },
+    {
+      "id": "coin",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity_jitter": 0.3,
+        "contact_ms": 0.09,
+        "hammer_mass": 0.007,
+        "object_mass": 0.02,
+        "source": "bell",
+        "mode_count": 20,
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 30,
+        "click_db": -22,
+        "support_hz": 230,
+        "support_t60": 0.05,
+        "support_mass": 6,
+        "noise_db": 0,
+        "noise2k_db": -24,
+        "noise4k_db": -22,
+        "noise8k_db": -28,
+        "velocity": 0.5,
+        "fundamental_hz": 3300,
+        "base_t60": 0.17,
+        "damping_slope": 1.2,
+        "support_db": -9,
+        "gain_db": 8.49
+      }
+    },
+    {
+      "id": "rim",
+      "type": "sf.source.texture",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mod_rate_hz": 30,
+        "mod_depth_db": 5,
+        "coherence": 0.7,
+        "grain_density": 600,
+        "grain_ms": 2,
+        "grain_db": 8,
+        "band1k_db": -14,
+        "band2k_db": -8,
+        "band4k_db": -7,
+        "band8k_db": -14,
+        "gain_db": -26.2
+      }
+    },
+    {
+      "id": "rim_env",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "flat",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity_jitter": 0.3,
+        "contact_ms": 0.09,
+        "hammer_mass": 0.007,
+        "object_mass": 0.02,
+        "source": "bell",
+        "mode_count": 20,
+        "inharmonicity": 0.6,
+        "position_jitter": 1,
+        "mode_jitter_cents": 30,
+        "click_db": -22,
+        "support_hz": 230,
+        "support_t60": 0.05,
+        "support_mass": 6,
+        "noise_db": 0,
+        "noise2k_db": -24,
+        "noise4k_db": -22,
+        "noise8k_db": -28,
+        "velocity": 0.4,
+        "fundamental_hz": 3300,
+        "base_t60": 0.06,
+        "damping_slope": 2,
+        "support_db": 0,
+        "gain_db": 3.6
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 0
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 0.6,
+        "source_height_m": 0.01,
+        "mic_height_m": 0.45,
+        "floor_reflect": 0.6,
+        "room_size_m": 4,
+        "wall_reflect": 0.5,
+        "t60_low": 0.4,
+        "t60_mid": 0.4,
+        "t60_high": 0.3,
+        "reverb_db": -20
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.3,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -10.52
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "drop",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "coin",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "rim",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "rim_env",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "rim_env",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "flat",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [
+    {
+      "target": {
+        "node": "drop",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 0,
+          "value": 1.6
+        },
+        {
+          "frame": 7200,
+          "value": 1.0
+        },
+        {
+          "frame": 15840,
+          "value": 0.6
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "coin",
+        "parameter": "velocity"
+      },
+      "interpolation": "step",
+      "points": [
+        {
+          "frame": 24480,
+          "value": 0.42457
+        },
+        {
+          "frame": 30147,
+          "value": 0.45414
+        },
+        {
+          "frame": 35751,
+          "value": 0.38226
+        },
+        {
+          "frame": 41449,
+          "value": 0.55199
+        },
+        {
+          "frame": 47350,
+          "value": 0.5155
+        },
+        {
+          "frame": 52676,
+          "value": 0.46504
+        },
+        {
+          "frame": 57936,
+          "value": 0.3889
+        },
+        {
+          "frame": 62961,
+          "value": 0.39333
+        },
+        {
+          "frame": 68483,
+          "value": 0.50702
+        },
+        {
+          "frame": 73790,
+          "value": 0.49589
+        },
+        {
+          "frame": 78545,
+          "value": 0.39881
+        },
+        {
+          "frame": 83492,
+          "value": 0.47239
+        },
+        {
+          "frame": 88473,
+          "value": 0.49374
+        },
+        {
+          "frame": 92832,
+          "value": 0.43897
+        },
+        {
+          "frame": 97462,
+          "value": 0.41597
+        },
+        {
+          "frame": 101669,
+          "value": 0.4056
+        },
+        {
+          "frame": 105722,
+          "value": 0.48065
+        },
+        {
+          "frame": 110133,
+          "value": 0.40842
+        },
+        {
+          "frame": 114098,
+          "value": 0.464
+        },
+        {
+          "frame": 118112,
+          "value": 0.45344
+        },
+        {
+          "frame": 122162,
+          "value": 0.3863
+        },
+        {
+          "frame": 125865,
+          "value": 0.39567
+        },
+        {
+          "frame": 129472,
+          "value": 0.32141
+        },
+        {
+          "frame": 132910,
+          "value": 0.418
+        },
+        {
+          "frame": 136121,
+          "value": 0.29556
+        },
+        {
+          "frame": 139511,
+          "value": 0.32639
+        },
+        {
+          "frame": 142749,
+          "value": 0.34961
+        },
+        {
+          "frame": 145797,
+          "value": 0.42026
+        },
+        {
+          "frame": 148683,
+          "value": 0.33092
+        },
+        {
+          "frame": 151476,
+          "value": 0.3564
+        },
+        {
+          "frame": 154203,
+          "value": 0.3129
+        },
+        {
+          "frame": 157013,
+          "value": 0.30277
+        },
+        {
+          "frame": 159643,
+          "value": 0.37365
+        },
+        {
+          "frame": 162010,
+          "value": 0.25945
+        },
+        {
+          "frame": 164330,
+          "value": 0.34294
+        },
+        {
+          "frame": 166682,
+          "value": 0.27178
+        },
+        {
+          "frame": 168843,
+          "value": 0.25956
+        },
+        {
+          "frame": 170947,
+          "value": 0.23886
+        },
+        {
+          "frame": 173022,
+          "value": 0.33015
+        },
+        {
+          "frame": 175063,
+          "value": 0.30452
+        },
+        {
+          "frame": 176995,
+          "value": 0.22094
+        },
+        {
+          "frame": 178658,
+          "value": 0.31366
+        },
+        {
+          "frame": 180342,
+          "value": 0.24996
+        },
+        {
+          "frame": 181960,
+          "value": 0.26325
+        },
+        {
+          "frame": 183448,
+          "value": 0.22545
+        },
+        {
+          "frame": 184719,
+          "value": 0.23284
+        },
+        {
+          "frame": 185897,
+          "value": 0.2209
+        },
+        {
+          "frame": 187127,
+          "value": 0.20942
+        },
+        {
+          "frame": 188114,
+          "value": 0.18065
+        },
+        {
+          "frame": 189048,
+          "value": 0.22996
+        },
+        {
+          "frame": 189926,
+          "value": 0.18626
+        },
+        {
+          "frame": 190692,
+          "value": 0.22544
+        },
+        {
+          "frame": 191417,
+          "value": 0.16667
+        },
+        {
+          "frame": 192026,
+          "value": 0.1507
+        },
+        {
+          "frame": 192572,
+          "value": 0.17737
+        },
+        {
+          "frame": 193109,
+          "value": 0.13485
+        },
+        {
+          "frame": 193673,
+          "value": 0.13151
+        },
+        {
+          "frame": 194277,
+          "value": 0.10289
+        }
+      ]
+    },
+    {
+      "target": {
+        "node": "rim_env",
+        "parameter": "gain_db"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": -90.0
+        },
+        {
+          "frame": 21600,
+          "value": -90.0
+        },
+        {
+          "frame": 31200,
+          "value": -14.0
+        },
+        {
+          "frame": 117600,
+          "value": -8.0
+        },
+        {
+          "frame": 180000,
+          "value": 0.0
+        },
+        {
+          "frame": 193440,
+          "value": 0.0
+        },
+        {
+          "frame": 194880,
+          "value": -90.0
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "drop",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    },
+    {
+      "frame": 11520,
+      "target": {
+        "node": "drop",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 2
+    },
+    {
+      "frame": 18240,
+      "target": {
+        "node": "drop",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 3
+    },
+    {
+      "frame": 24480,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 4
+    },
+    {
+      "frame": 30147,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 5
+    },
+    {
+      "frame": 35751,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 6
+    },
+    {
+      "frame": 41449,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 7
+    },
+    {
+      "frame": 47350,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 8
+    },
+    {
+      "frame": 52676,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 9
+    },
+    {
+      "frame": 57936,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 10
+    },
+    {
+      "frame": 62961,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 11
+    },
+    {
+      "frame": 68483,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 12
+    },
+    {
+      "frame": 73790,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 13
+    },
+    {
+      "frame": 78545,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 14
+    },
+    {
+      "frame": 83492,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 15
+    },
+    {
+      "frame": 88473,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 16
+    },
+    {
+      "frame": 92832,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 17
+    },
+    {
+      "frame": 97462,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 18
+    },
+    {
+      "frame": 101669,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 19
+    },
+    {
+      "frame": 105722,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 20
+    },
+    {
+      "frame": 110133,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 21
+    },
+    {
+      "frame": 114098,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 22
+    },
+    {
+      "frame": 118112,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 23
+    },
+    {
+      "frame": 122162,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 24
+    },
+    {
+      "frame": 125865,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 25
+    },
+    {
+      "frame": 129472,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 26
+    },
+    {
+      "frame": 132910,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 27
+    },
+    {
+      "frame": 136121,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 28
+    },
+    {
+      "frame": 139511,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 29
+    },
+    {
+      "frame": 142749,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 30
+    },
+    {
+      "frame": 145797,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 31
+    },
+    {
+      "frame": 148683,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 32
+    },
+    {
+      "frame": 151476,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 33
+    },
+    {
+      "frame": 154203,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 34
+    },
+    {
+      "frame": 157013,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 35
+    },
+    {
+      "frame": 159643,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 36
+    },
+    {
+      "frame": 162010,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 37
+    },
+    {
+      "frame": 164330,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 38
+    },
+    {
+      "frame": 166682,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 39
+    },
+    {
+      "frame": 168843,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 40
+    },
+    {
+      "frame": 170947,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 41
+    },
+    {
+      "frame": 173022,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 42
+    },
+    {
+      "frame": 175063,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 43
+    },
+    {
+      "frame": 176995,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 44
+    },
+    {
+      "frame": 178658,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 45
+    },
+    {
+      "frame": 180342,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 46
+    },
+    {
+      "frame": 181960,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 47
+    },
+    {
+      "frame": 183448,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 48
+    },
+    {
+      "frame": 184719,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 49
+    },
+    {
+      "frame": 185897,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 50
+    },
+    {
+      "frame": 187127,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 51
+    },
+    {
+      "frame": 188114,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 52
+    },
+    {
+      "frame": 189048,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 53
+    },
+    {
+      "frame": 189926,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 54
+    },
+    {
+      "frame": 190692,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 55
+    },
+    {
+      "frame": 191417,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 56
+    },
+    {
+      "frame": 192026,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 57
+    },
+    {
+      "frame": 192572,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 58
+    },
+    {
+      "frame": 193109,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 59
+    },
+    {
+      "frame": 193673,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 60
+    },
+    {
+      "frame": 194277,
+      "target": {
+        "node": "coin",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 61
+    },
+    {
+      "frame": 195360,
+      "target": {
+        "node": "flat",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 62
+    },
+    {
+      "frame": 196800,
+      "target": {
+        "node": "flat",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 63
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 237600
+  },
+  "metadata": {
+    "description": "A coin drops on a wooden table, bounces twice, spins on its edge, rattles faster and faster and settles flat",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}

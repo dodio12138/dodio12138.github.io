@@ -1,0 +1,562 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-wooden-wall-rub",
+  "name": "wooden_wall_rub",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 31,
+  "nodes": [
+    {
+      "id": "friction",
+      "type": "sf.excitation.friction",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "speed": 0.05199,
+        "pressure": 0.8,
+        "roughness": 0.85,
+        "grain": 0.99375,
+        "brightness": 0.0
+      }
+    },
+    {
+      "id": "body",
+      "type": "sf.resonator.modal",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "fundamental_hz": 177.531174,
+        "decay_s": 0.021481,
+        "mode_count": 10,
+        "mode_model": "bar",
+        "high_damping": 0.811719,
+        "mode_rolloff": 0.901954,
+        "wet": 0.97646
+      }
+    },
+    {
+      "id": "scrape",
+      "type": "sf.filter.svf",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "mode": "bandpass",
+        "cutoff_hz": 556.015133,
+        "resonance": 1.69414
+      }
+    },
+    {
+      "id": "mix",
+      "type": "sf.utility.mix",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 4.4
+      }
+    },
+    {
+      "id": "room",
+      "type": "sf.effect.room",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "size": 0.24128,
+        "decay_s": 0.846292,
+        "damping": 1.0,
+        "early": 1.0,
+        "mix": 0.173181
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.490874,
+        "high_boost": 0.99375,
+        "balance": 0.20446,
+        "side_low_db": -0.125,
+        "side_lowmid_db": -2.5,
+        "side_highmid_db": 5.5625,
+        "side_high_db": -11.1875
+      }
+    },
+    {
+      "id": "colour",
+      "type": "sf.filter.graphic_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "eq31_db": 0.0,
+        "eq63_db": -0.44,
+        "eq125_db": 1.09,
+        "eq250_db": -2.25,
+        "eq500_db": 2.12,
+        "eq1k_db": -3.24,
+        "eq2k_db": -3.18,
+        "eq4k_db": -0.62,
+        "eq8k_db": 4.34,
+        "eq16k_db": 18.0,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "colour3",
+      "type": "sf.filter.third_octave_eq",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "band1_db": 0.648437,
+        "band2_db": 0.555,
+        "band3_db": 0.234063,
+        "band4_db": -0.469687,
+        "band5_db": -0.4,
+        "band6_db": -0.17875,
+        "band7_db": -0.8725,
+        "band8_db": 5.961563,
+        "band9_db": -1.262188,
+        "band10_db": -3.765,
+        "band11_db": 1.909063,
+        "band12_db": -1.8325,
+        "band13_db": -2.005625,
+        "band14_db": 2.4675,
+        "band15_db": -1.369687,
+        "band16_db": 3.09625,
+        "band17_db": -4.885781,
+        "band18_db": 3.702187,
+        "band19_db": -1.783438,
+        "band20_db": -2.319843,
+        "band21_db": -0.139375,
+        "band22_db": -0.5125,
+        "band23_db": -0.144687,
+        "band24_db": 2.730938,
+        "band25_db": 1.981875,
+        "band26_db": -1.307031,
+        "band27_db": 0.0,
+        "gain_db": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": 17.4
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "friction",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "body",
+        "port": "excitation_in"
+      }
+    },
+    {
+      "from": {
+        "node": "friction",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "scrape",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "body",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "scrape",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "mix",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "mix",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "room",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "room",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "colour3",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "colour3",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {
+    "weight": {
+      "value": 0.33291,
+      "label": "Weight",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "variation": 0.08
+    },
+    "roughness": {
+      "value": 0.12059,
+      "label": "Ground roughness",
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "variation": 0.05
+    }
+  },
+  "bindings": [
+    {
+      "source": "macros.weight",
+      "target": {
+        "node": "friction",
+        "parameter": "pressure"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    },
+    {
+      "source": "macros.roughness",
+      "target": {
+        "node": "friction",
+        "parameter": "roughness"
+      },
+      "transform": {
+        "kind": "linear"
+      }
+    }
+  ],
+  "automation": [
+    {
+      "target": {
+        "node": "friction",
+        "parameter": "speed"
+      },
+      "interpolation": "linear",
+      "points": [
+        {
+          "frame": 0,
+          "value": 0.05199
+        },
+        {
+          "frame": 2400,
+          "value": 0.05199
+        },
+        {
+          "frame": 4800,
+          "value": 0.05199
+        },
+        {
+          "frame": 7200,
+          "value": 0.05199
+        },
+        {
+          "frame": 9600,
+          "value": 0.05199
+        },
+        {
+          "frame": 12000,
+          "value": 0.05199
+        },
+        {
+          "frame": 14400,
+          "value": 0.05199
+        },
+        {
+          "frame": 16800,
+          "value": 0.05199
+        },
+        {
+          "frame": 19200,
+          "value": 0.05199
+        },
+        {
+          "frame": 21600,
+          "value": 0.05199
+        },
+        {
+          "frame": 24000,
+          "value": 0.05199
+        },
+        {
+          "frame": 26400,
+          "value": 0.05199
+        },
+        {
+          "frame": 28800,
+          "value": 0.05199
+        },
+        {
+          "frame": 31200,
+          "value": 0.05199
+        },
+        {
+          "frame": 33600,
+          "value": 0.05199
+        },
+        {
+          "frame": 36000,
+          "value": 0.05199
+        },
+        {
+          "frame": 38400,
+          "value": 0.05199
+        },
+        {
+          "frame": 40800,
+          "value": 0.05199
+        },
+        {
+          "frame": 43200,
+          "value": 0.05199
+        },
+        {
+          "frame": 45600,
+          "value": 0.05199
+        },
+        {
+          "frame": 48000,
+          "value": 0.05199
+        },
+        {
+          "frame": 50400,
+          "value": 0.05199
+        },
+        {
+          "frame": 52800,
+          "value": 0.05199
+        },
+        {
+          "frame": 55200,
+          "value": 0.05199
+        },
+        {
+          "frame": 57600,
+          "value": 0.05199
+        },
+        {
+          "frame": 60000,
+          "value": 0.05199
+        },
+        {
+          "frame": 62400,
+          "value": 0.05199
+        },
+        {
+          "frame": 64800,
+          "value": 0.05199
+        },
+        {
+          "frame": 67200,
+          "value": 0.05199
+        },
+        {
+          "frame": 69600,
+          "value": 0.05199
+        },
+        {
+          "frame": 72000,
+          "value": 0.05199
+        },
+        {
+          "frame": 74400,
+          "value": 0.05199
+        },
+        {
+          "frame": 76800,
+          "value": 0.05199
+        },
+        {
+          "frame": 79200,
+          "value": 0.05199
+        },
+        {
+          "frame": 81600,
+          "value": 0.05199
+        },
+        {
+          "frame": 84000,
+          "value": 0.05199
+        },
+        {
+          "frame": 86400,
+          "value": 0.05199
+        },
+        {
+          "frame": 88800,
+          "value": 0.064988
+        },
+        {
+          "frame": 91200,
+          "value": 0.05199
+        },
+        {
+          "frame": 93600,
+          "value": 0.05199
+        },
+        {
+          "frame": 96000,
+          "value": 0.05199
+        },
+        {
+          "frame": 98400,
+          "value": 0.058127
+        },
+        {
+          "frame": 100800,
+          "value": 0.05199
+        },
+        {
+          "frame": 103200,
+          "value": 0.05199
+        },
+        {
+          "frame": 105600,
+          "value": 0.05199
+        },
+        {
+          "frame": 108000,
+          "value": 0.055058
+        },
+        {
+          "frame": 110400,
+          "value": 0.058127
+        },
+        {
+          "frame": 112800,
+          "value": 0.04986
+        },
+        {
+          "frame": 115200,
+          "value": 0.041592
+        },
+        {
+          "frame": 117600,
+          "value": 0.046791
+        },
+        {
+          "frame": 120000,
+          "value": 0.058127
+        },
+        {
+          "frame": 122400,
+          "value": 0.05199
+        },
+        {
+          "frame": 124800,
+          "value": 0.05199
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "assets": [],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 124800
+  },
+  "metadata": {
+    "description": "A palm rubbed along a wooden wall: steady, woody friction. Fitted to a recording.",
+    "tags": [
+      "friction",
+      "wood",
+      "realistic",
+      "calibrated"
+    ],
+    "calibration": {
+      "reference": "小森平的免費下載音效 / rubbing_wooden_wall.mp3",
+      "source": "https://taira-komori.net/freesoundtw.html",
+      "segment": "all",
+      "score": 74.7,
+      "model": "realistic_fit+polish",
+      "scores": {
+        "previous_preset": 63.8,
+        "previous_preset_rematched": 65.9,
+        "realistic_fit": 70.1,
+        "resynthesis": 50.6,
+        "polished": 73.9,
+        "before_polish": 70.1
+      },
+      "metric": "fit_reference v0.7 (spectrum, bands, decay, centroid, attack, stereo; background-aware; colour + stereo matched)",
+      "normalised_score": 90.8,
+      "fair": {
+        "fair": 91.2,
+        "misfit": 0.2306,
+        "energy_score": 0.5888,
+        "plain": 71.6,
+        "model_spread": 0.2473,
+        "real_spread": 0.3581,
+        "uncertainty": 0.9,
+        "misfit_parts": {
+          "spectrum": -0.031,
+          "bands": 0.214,
+          "decay": -0.003,
+          "centroid": -0.019,
+          "attack": 0.077,
+          "stereo": -0.007
+        },
+        "renders": 16,
+        "floor": "typical"
+      }
+    }
+  },
+  "ui": {}
+}

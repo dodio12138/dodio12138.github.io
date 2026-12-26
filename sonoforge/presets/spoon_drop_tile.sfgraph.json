@@ -1,0 +1,141 @@
+{
+  "format": "sonoforge.soundgraph",
+  "schema_version": "0.1.0",
+  "engine_min_version": "0.1.0",
+  "project_id": "preset-spoon-drop-tile",
+  "name": "spoon_drop_tile",
+  "audio": {
+    "sample_rate": 48000,
+    "output_channels": 2,
+    "max_block_frames": 256
+  },
+  "seed": 21,
+  "nodes": [
+    {
+      "id": "object",
+      "type": "sf.physics.impact",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "pattern": "bounce",
+        "velocity": 3.8,
+        "bounces": 7,
+        "restitution": 0.55,
+        "irregularity": 0.3,
+        "contact_ms": 0.06,
+        "hammer_mass": 0.05,
+        "object_mass": 4,
+        "source": "bar",
+        "fundamental_hz": 900,
+        "mode_count": 14,
+        "base_t60": 0.7,
+        "inharmonicity": 0.15,
+        "damping_slope": 1.5,
+        "click_db": -14,
+        "position_jitter": 0.7,
+        "mode_jitter_cents": 8,
+        "support_db": -22,
+        "support_hz": 240,
+        "support_t60": 0.04,
+        "dissipation": 0.1,
+        "gap_scale": 1.35
+      }
+    },
+    {
+      "id": "space",
+      "type": "sf.effect.space",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "distance_m": 1.5,
+        "source_height_m": 0.02,
+        "mic_height_m": 1.5,
+        "room_size_m": 4,
+        "wall_reflect": 0.75,
+        "t60_low": 0.5,
+        "t60_mid": 0.55,
+        "t60_high": 0.4,
+        "reverb_db": -14
+      }
+    },
+    {
+      "id": "stereo",
+      "type": "sf.utility.stereo_width",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "width": 0.35,
+        "high_boost": 0.3,
+        "balance": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "type": "sf.io.output",
+      "node_version": 1,
+      "enabled": true,
+      "parameters": {
+        "gain_db": -37
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "node": "object",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "space",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "space",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "stereo",
+        "port": "audio_in"
+      }
+    },
+    {
+      "from": {
+        "node": "stereo",
+        "port": "audio_out"
+      },
+      "to": {
+        "node": "out",
+        "port": "audio_in"
+      }
+    }
+  ],
+  "macros": {},
+  "bindings": [],
+  "automation": [],
+  "assets": [],
+  "events": [
+    {
+      "frame": 0,
+      "target": {
+        "node": "object",
+        "port": "trigger"
+      },
+      "type": "trigger",
+      "event_id": 1
+    }
+  ],
+  "render": {
+    "mode": "fixed",
+    "duration_frames": 124800
+  },
+  "metadata": {
+    "description": "A steel spoon falls off a table onto kitchen tiles, bounces faster and faster and stops",
+    "tags": [
+      "physics",
+      "described"
+    ]
+  },
+  "ui": {}
+}
