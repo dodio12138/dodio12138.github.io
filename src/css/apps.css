@@ -781,38 +781,51 @@
 
 /* ---------- 系统属性（Levy's PC） ---------- */
 
+/* 三栏：插画、用户和电脑、状态；各栏一样高 */
 .mypc-general {
-    display: flex;
-    gap: 20px;
-    padding: 16px 12px 8px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) max-content;
+    gap: 12px;
+    padding: 8px 6px 6px;
 }
 
+/* 96px 的插画按整数 2 倍显示，像素不糊 */
 .mypc-art {
-    width: 96px;
-    height: 96px;
-    flex-shrink: 0;
-    margin-top: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--ButtonHilight);
+    box-shadow: var(--bevel-sunken);
 }
 
-.mypc-facts {
-    flex: 1;
+.mypc-art img {
+    width: 192px;
+    height: 192px;
+}
+
+.mypc-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     min-width: 0;
 }
 
-.mypc-section {
-    margin-bottom: 14px;
+.mypc-column .groupbox:last-child {
+    flex: 1;
 }
 
-.mypc-heading {
-    margin-bottom: 2px;
-}
-
-.mypc-line {
-    padding-left: 18px;
+.mypc-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 14px;
+    margin: 4px;
     line-height: 18px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+}
+
+/* W95FA 没有粗体字重：按 Win98 的画法，错开 1px 再描一遍 */
+.mypc-list dt {
+    min-width: 66px; /* 上下两个框的内容对齐 */
+    letter-spacing: 1px;
+    text-shadow: 1px 0 currentColor;
 }
 
 .mypc-devices,
@@ -929,17 +942,11 @@
 }
 
 /* 10 格的进度条，和 scripts/my-status.mjs 画给 itch.io 的一样 */
-.mypc-perf-table:has(.mypc-level) dt {
-    min-width: 56px;
-}
-
 .mypc-level {
-    display: inline-block;
+    display: block;
     width: 120px;
     height: 14px;
-    margin-right: 10px;
     padding: 2px;
-    vertical-align: middle;
     background: repeating-linear-gradient(90deg, var(--Highlight) 0 10px, var(--ButtonHilight) 0 12px) 2px 2px / calc(var(--level) * 12px) 14px no-repeat var(--ButtonHilight);
     box-shadow: var(--bevel-shallow);
     box-sizing: content-box;
@@ -966,6 +973,26 @@
 .mypc-devices[hidden],
 .mypc-performance[hidden] {
     display: none;
+}
+
+/* 手机：单列，内容滚动，OK / Cancel 固定在底部 */
+@media (max-width: 780px) {
+    .mypc-general {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mypc-art {
+        padding: 8px;
+    }
+
+    .mypc-art img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .mypc-wincontent .tab-panel {
+        overflow: auto;
+    }
 }
 
 /* 单选框：圆形凹陷，选中时中间一个黑点 */

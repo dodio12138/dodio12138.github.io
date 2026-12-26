@@ -105,7 +105,7 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 
 ### My status
 
-`my-status.json` holds the levels shown on the itch.io profile and in Levy's PC → Status. `.github/workflows/my-status.yml` ("Set my status", a form in the Actions tab; Studio Hub triggers the same one) runs `scripts/my-status.mjs`, which changes the numbers and draws `res/img/status/<id>.svg`. The itch.io profile links to those files and to `res/img/itch-icons.png`, `res/img/desk-bunny.png`, `res/fonts/w95fa.woff2` and several `res/icon/16/` icons: don't rename them.
+`my-status.json` holds the levels shown on the itch.io profile and in Levy's PC → General. `.github/workflows/my-status.yml` ("Set my status", a form in the Actions tab; Studio Hub triggers the same one) runs `scripts/my-status.mjs`, which changes the numbers and draws `res/img/status/<id>.svg`. The itch.io profile links to those files and to `res/img/itch-icons.png`, `res/img/desk-bunny.png`, `res/fonts/w95fa.woff2` and several `res/icon/16/` icons: don't rename them.
 
 ## Testing Guidelines
 

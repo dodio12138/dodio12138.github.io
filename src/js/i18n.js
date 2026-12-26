@@ -49,7 +49,7 @@ const ZH = {
     'Visit &Website': '访问网站(&W)', '&Search': '搜索(&S)', '&Play': '播放(&P)',
     '&Newest First': '最新优先(&N)', '&Most Played': '播放最多(&M)', 'Empty Recycle &Bin': '清空回收站(&B)',
     'View devices by &type': '按类型查看设备(&T)', 'View devices by &connection': '按连接查看设备(&C)',
-    '&General': '常规(&G)', '&Status': '状态(&S)', 'Status': '状态', 'Skills': '技能', 'Health': '体力', 'Attack': '攻击', 'Defence': '防御', 'Code': '代码', 'Camera': '摄影', 'Art': '美术', 'Ideas': '点子', 'The status could not be read.': '读不到状态。', '&Device Manager': '设备管理(&D)', '&Performance': '性能(&P)',
+    '&General': '常规(&G)', 'Status': '状态', 'Skills': '技能', 'Health': '体力', 'Attack': '攻击', 'Defence': '防御', 'Code': '代码', 'Camera': '摄影', 'Art': '美术', 'Ideas': '点子', 'The status could not be read.': '读不到状态。', '&Device Manager': '设备管理(&D)', '&Performance': '性能(&P)',
     '&Date/Time': '日期/时间(&D)', '&Time Zone': '时区(&T)', '&Regional Settings': '区域设置(&R)',
     '&Pet': '摸摸(&P)', '&Feed Grass': '喂草(&F)',
     'Open on &GitHub': '在 GitHub 上打开(&G)', 'Open Profile on &GitHub': '在 GitHub 上打开主页(&G)',
@@ -166,7 +166,8 @@ const ZH = {
         'dodio12138.github.io 上的网页会直接在这里打开；不允许被嵌入的网站可以在新标签页中打开。',
 
     // ---------- 系统属性 ----------
-    'System:': '系统：', 'Registered to:': '注册到：', 'Computer:': '计算机：',
+    'Registered to': '注册到', 'Computer': '计算机', 'User': '用户', 'Account': '账号', 'Studio': '工作室',
+    'System': '系统', 'Version': '版本', 'Model': '型号', 'Processor': '处理器', 'Memory': '内存',
     'Second Edition': '第二版', 'Performance status': '性能状态', 'Advanced settings': '高级设置',
     'Memory:': '内存：', 'System Resources:': '系统资源：', 'File System:': '文件系统：',
     'Virtual Memory:': '虚拟内存：', 'Disk Compression:': '磁盘压缩：', 'PC Cards (PCMCIA):': 'PC 卡 (PCMCIA)：',

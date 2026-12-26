@@ -2,9 +2,20 @@
 // 换电脑时只改 LEVY_PC。
 
 const LEVY_PC = {
-    system: ['Levy95', 'Second Edition', '4.10.2222 A'],
-    registered: ['Levy Zhang', 'Lévy Flight Studio', 'dodio12138'],
-    computer: ['Apple MacBook Pro (16-inch, 2019)', 'Intel(R) Core(TM) i9 CPU @ 2.40GHz', '32.0GB RAM'],
+    general: [
+        { name: 'Registered to', items: [
+            ['User', 'Levy Zhang'],
+            ['Account', 'dodio12138'],
+            ['Studio', 'Lévy Flight Studio']
+        ] },
+        { name: 'Computer', items: [
+            ['System', 'Levy95 Second Edition'],
+            ['Version', '4.10.2222 A'],
+            ['Model', 'MacBook Pro (16-inch, 2019)'],
+            ['Processor', 'Intel Core i9 @ 2.40GHz'],
+            ['Memory', '32.0GB RAM']
+        ] }
+    ],
     devices: [
         { type: 'Display adapters', items: ['AMD Radeon Pro 5600M (8 GB HBM2)', 'Intel UHD Graphics 630'] },
         { type: 'Disk drives', items: ['Apple SSD (2 TB)'] },
@@ -34,9 +45,9 @@ function mypcwin() {
 }
 
 function createMyPC() {
-    const win = createWindow('mypcwin', 420, 400, 'System Properties', icon16('computer'), { resizable: false });
+    const win = createWindow('mypcwin', 764, 340, 'System Properties', icon16('computer'), { resizable: false });
     const content = win.querySelector('.wincontent');
-    content.classList.add('dialog-wincontent');
+    content.classList.add('dialog-wincontent', 'mypc-wincontent');
 
     // ---------- 选项卡 ----------
     const tabs = createEl('div', 'tabs');
@@ -65,19 +76,63 @@ function createMyPC() {
         });
     }
 
-    // ---------- General：左边电脑插画，右边系统 / 注册 / 硬件三段 ----------
+    // ---------- General：左边电脑插画，中间用户和电脑，右边 Levy 的状态 ----------
     const general = createEl('div', 'mypc-general');
-    const art = createEl('img', 'mypc-art');
+    const artFrame = createEl('div', 'mypc-art');
+    const art = createEl('img');
     art.src = asset('img/system-pc.png');
     art.alt = '';
-    const facts = createEl('div', 'mypc-facts');
-    [['System:', LEVY_PC.system], ['Registered to:', LEVY_PC.registered], ['Computer:', LEVY_PC.computer]].forEach(function (section) {
-        const block = createEl('div', 'mypc-section');
-        block.appendChild(createEl('p', 'mypc-heading', section[0]));
-        section[1].forEach(function (line) { block.appendChild(createEl('p', 'mypc-line', line)); });
-        facts.appendChild(block);
+    artFrame.appendChild(art);
+    const facts = createEl('div', 'mypc-column');
+    LEVY_PC.general.forEach(function (group) {
+        facts.appendChild(factsBox(group.name, group.items));
     });
-    general.append(art, facts);
+    const levels = createEl('div', 'mypc-column');
+    levels.appendChild(createEl('p', 'mypc-perf-note', 'Loading...'));
+    general.append(artFrame, facts, levels);
+
+    // 分组框：左列名称，右列内容（文字或元素）
+    function factsBox(name, rows) {
+        const box = createEl('fieldset', 'groupbox');
+        box.appendChild(createEl('legend', '', name));
+        const list = createEl('dl', 'mypc-list');
+        rows.forEach(function (row) {
+            const value = createEl('dd');
+            value.append(row[1]);
+            list.append(createEl('dt', '', row[0]), value);
+        });
+        box.appendChild(list);
+        return box;
+    }
+
+    // my-status.json 里的数值，itch.io 主页显示的也是这一份
+    fetch('my-status.json', { cache: 'no-cache' }).then(function (response) {
+        if (!response.ok) throw new Error('my-status.json: HTTP ' + response.status);
+        return response.json();
+    }).then(function (data) {
+        levels.replaceChildren();
+        data.groups.forEach(function (group) {
+            levels.appendChild(factsBox(group.name, group.items.map(function (item) {
+                const bar = createEl('span', 'mypc-level');
+                bar.style.setProperty('--level', item.value);
+                bar.title = item.value + '/10';
+                bar.setAttribute('role', 'img');
+                bar.setAttribute('aria-label', item.value + '/10');
+                return [item.name, bar];
+            })));
+        });
+        fitHeight();
+    }).catch(function () {
+        levels.replaceChildren(createEl('p', 'mypc-perf-note', 'The status could not be read.'));
+    });
+
+    // 窗口高度由 General 的内容决定；其他两页沿用这个高度，切换时窗口不跳
+    function fitHeight() {
+        if (!win.isConnected || general.hidden) return;
+        content.style.height = 'auto';
+        content.style.height = content.offsetHeight + 'px';
+        centerOnScreen(win);
+    }
 
     // ---------- Device Manager：按类型分组的设备树，点 +/- 折叠 ----------
     const devices = createEl('div', 'mypc-devices');
@@ -167,34 +222,7 @@ function createMyPC() {
     advanced.appendChild(advancedButtons);
     perf.append(status, advanced);
 
-    // ---------- Status：my-status.json 里的数值，itch.io 主页显示的也是这一份 ----------
-    const levels = createEl('div', 'mypc-performance');
-    levels.appendChild(createEl('p', 'mypc-perf-note', 'Loading...'));
-    fetch('my-status.json', { cache: 'no-cache' }).then(function (response) {
-        if (!response.ok) throw new Error('my-status.json: HTTP ' + response.status);
-        return response.json();
-    }).then(function (data) {
-        levels.replaceChildren();
-        data.groups.forEach(function (group) {
-            const box = createEl('fieldset', 'groupbox');
-            box.appendChild(createEl('legend', '', group.name));
-            const list = createEl('dl', 'mypc-perf-table');
-            group.items.forEach(function (item) {
-                const bar = createEl('span', 'mypc-level');
-                bar.style.setProperty('--level', item.value);
-                const value = createEl('dd');
-                value.append(bar, item.value + '/10');
-                list.append(createEl('dt', '', item.name), value);
-            });
-            box.appendChild(list);
-            levels.appendChild(box);
-        });
-    }).catch(function () {
-        levels.replaceChildren(createEl('p', 'mypc-perf-note', 'The status could not be read.'));
-    });
-
     addTab('general', '&General', general);
-    addTab('status', '&Status', levels);
     addTab('devices', '&Device Manager', devices);
     addTab('performance', '&Performance', perf);
     showTab('general');
@@ -209,5 +237,6 @@ function createMyPC() {
 
     content.append(tabs, buttons);
     openWindow(win);
+    fitHeight();
     return win;
 }
