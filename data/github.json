@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-19T03:22:51.739Z",
+    "updated": "2026-12-26T03:23:05.122Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
@@ -12,39 +12,6 @@
     },
     "items": [
         {
-            "name": "loki",
-            "description": "Loki: an event-driven LLM narrative director (game master) agent for games — typed tool calls, rule validation, memory, replay",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/loki",
-            "homepage": "",
-            "pushed": "2026-12-18T22:13:05Z",
-            "created": "2026-12-18T22:08:21Z",
-            "languages": {
-                "Python": 262582,
-                "HTML": 15672
-            }
-        },
-        {
-            "name": "postclock",
-            "description": "When to post, in your time zone: a 24-hour dial of posting windows for V2EX, Bilibili, X, Reddit, Show HN, Product Hunt, Steam and more.",
-            "language": "TypeScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/postclock",
-            "homepage": "https://dodio12138.github.io/postclock/",
-            "pushed": "2026-12-18T21:31:02Z",
-            "created": "2026-12-18T17:41:14Z",
-            "languages": {
-                "TypeScript": 133439,
-                "CSS": 26103,
-                "HTML": 3128
-            }
-        },
-        {
             "name": "dodio12138.github.io",
             "description": "Windows98-style personal website",
             "language": "JavaScript",
@@ -53,43 +20,28 @@
             "topics": [],
             "url": "https://github.com/dodio12138/dodio12138.github.io",
             "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-18T18:23:44Z",
+            "pushed": "2026-12-26T03:09:45Z",
             "created": "2023-04-03T18:37:34Z",
             "languages": {
-                "JavaScript": 318703,
-                "CSS": 70950,
+                "JavaScript": 326101,
+                "CSS": 72660,
                 "HTML": 24447
             }
         },
         {
-            "name": "blog",
-            "description": "",
-            "language": "",
+            "name": "loki",
+            "description": "Loki: an event-driven LLM narrative director (game master) agent for games — typed tool calls, rule validation, memory, replay",
+            "language": "Python",
             "stars": 0,
             "forks": 0,
             "topics": [],
-            "url": "https://github.com/dodio12138/blog",
-            "homepage": "https://dodio12138.github.io/blog/",
-            "pushed": "2026-12-17T23:54:03Z",
-            "created": "2023-12-19T21:29:37Z",
-            "languages": {}
-        },
-        {
-            "name": "homebase",
-            "description": "A new tab page for Chrome that you edit visually: drag modules, restyle colors, add sites from the toolbar.",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/homebase",
+            "url": "https://github.com/dodio12138/loki",
             "homepage": "",
-            "pushed": "2026-12-14T18:44:56Z",
-            "created": "2026-12-10T21:47:36Z",
+            "pushed": "2026-12-26T02:27:48Z",
+            "created": "2026-12-18T22:08:21Z",
             "languages": {
-                "JavaScript": 1660214,
-                "CSS": 99839,
-                "HTML": 5472,
-                "Shell": 571
+                "Python": 262582,
+                "HTML": 15672
             }
         },
         {
@@ -101,15 +53,76 @@
             "topics": [],
             "url": "https://github.com/dodio12138/naiwa-gothic-tarot",
             "homepage": "https://dodio12138.github.io/naiwa-gothic-tarot/",
-            "pushed": "2026-12-13T01:54:10Z",
+            "pushed": "2026-12-24T20:45:03Z",
             "created": "2026-11-24T19:31:14Z",
             "languages": {
-                "JavaScript": 329862,
-                "Python": 290667,
-                "Jupyter Notebook": 162293,
-                "CSS": 112439,
-                "HTML": 41545,
+                "JavaScript": 339323,
+                "Python": 329469,
+                "Jupyter Notebook": 217770,
+                "CSS": 113627,
+                "HTML": 42207,
                 "Shell": 1572
+            }
+        },
+        {
+            "name": "homebase",
+            "description": "A new tab page for Chrome that you edit visually: drag modules, restyle colors, add sites from the toolbar.",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/homebase",
+            "homepage": "",
+            "pushed": "2026-12-24T19:56:06Z",
+            "created": "2026-12-10T21:47:36Z",
+            "languages": {
+                "JavaScript": 1754516,
+                "CSS": 100709,
+                "HTML": 5550,
+                "Shell": 571
+            }
+        },
+        {
+            "name": "blog",
+            "description": "",
+            "language": "",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/blog",
+            "homepage": "https://dodio12138.github.io/blog/",
+            "pushed": "2026-12-24T00:11:16Z",
+            "created": "2023-12-19T21:29:37Z",
+            "languages": {}
+        },
+        {
+            "name": "dodio12138",
+            "description": "README on public profile.",
+            "language": "",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/dodio12138",
+            "homepage": "",
+            "pushed": "2026-12-23T20:05:55Z",
+            "created": "2023-08-15T12:31:15Z",
+            "languages": {}
+        },
+        {
+            "name": "postclock",
+            "description": "When to post, in your time zone: a 24-hour dial of posting windows for V2EX, Bilibili, X, Reddit, Show HN, Product Hunt, Steam and more.",
+            "language": "TypeScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/postclock",
+            "homepage": "https://dodio12138.github.io/postclock/",
+            "pushed": "2026-12-19T03:56:15Z",
+            "created": "2026-12-18T17:41:14Z",
+            "languages": {
+                "TypeScript": 147291,
+                "CSS": 26963,
+                "HTML": 3128
             }
         },
         {
@@ -287,19 +300,6 @@
                 "HTML": 45076,
                 "G-code": 185
             }
-        },
-        {
-            "name": "dodio12138",
-            "description": "README on public profile.",
-            "language": "",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/dodio12138",
-            "homepage": "",
-            "pushed": "2026-11-07T10:24:27Z",
-            "created": "2023-08-15T12:31:15Z",
-            "languages": {}
         },
         {
             "name": "campaignandbattle",
