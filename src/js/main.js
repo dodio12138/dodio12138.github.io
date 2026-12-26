@@ -413,6 +413,7 @@ const DesktopActions = {
     bilibili: function (url) { bilibiliwin(url); },
     projects: function (folder) { projectswin(folder); },
     notepad: function () { notepadwin(); },
+    mail: function () { mailwin(); },
     aboutme: function () { notepadwin('AboutMe.md'); },
     meterminal: function () { meterminalwin(); },
     instagram: function () { instagramwin(); },

@@ -87,6 +87,24 @@ const ZH = {
     'Open on &itch.io': '在 itch.io 上打开(&I)', 'View &Source on GitHub': '在 GitHub 上查看源码(&S)',
     'Show in My &Projects': '在“我的项目”中显示(&P)', 'Also on itch.io': '也发布在 itch.io', 'Source on GitHub': 'GitHub 上的源码',
 
+    // ---------- Mail ----------
+    'Mail': '邮件', 'New Message': '新邮件', 'Write to me.': '给我写信。', '&Send Message': '发送邮件(&S)', 'Send': '发送',
+    'Send from &My E-mail': '用我的邮箱发送(&M)', 'My E-mail': '用我的邮箱',
+    'Open this message in your own mail program': '在你自己的邮件程序里打开这封信',
+    'Nothing opened? Use Send instead.': '没有反应？请直接点“发送”。',
+    'This message is too long to pass on, so it has been copied. Paste it into the e-mail that opens.': '正文太长，已经复制好了。请粘贴到接下来打开的邮件里。',
+    'This message is too long to pass on. Copy the text into your own e-mail.': '正文太长，请自己复制到你的邮件里。',
+    'Cut': '剪切', 'Copy': '复制', 'Paste': '粘贴', 'To:': '收件人：', 'From:': '发件人：', 'Subject:': '主题：', 'Message': '正文',
+    'Your e-mail, if you want a reply': '你的邮箱，想收到回信就填', 'Sending message...': '正在发送邮件...',
+    'The e-mail address does not look right. Correct it, or leave it empty.': '邮箱地址好像不对。请改正，或者留空。',
+    'The message is empty. Write something first.': '邮件还是空的，先写点什么吧。',
+    'Your message has been sent. Thank you!': '邮件已发送，谢谢！',
+    'Too many messages at once. Wait a minute, then try again.': '发得太快了，请等一分钟再试。',
+    'The message could not be sent. Your text is still here, so you can try again.': '邮件没有发出去。写好的内容还在，可以再试一次。',
+    'This message has not been sent. Close it anyway?': '这封邮件还没有发送，确定要关闭吗？',
+    'Write to Levy from this desktop.': '在这个桌面上给 Levy 写信。',
+    'Your message goes straight to my inbox and is not shown on this site.': '邮件直接进我的收件箱，不会显示在网站上。',
+
     // ---------- My Projects 分类文件夹 ----------
     'Games': '游戏', 'Tools': '工具', 'Websites': '网站', 'Archive': '归档',
     'AI & Robotics': 'AI 与机器人', 'Apps': '应用', 'Generators': '生成器',

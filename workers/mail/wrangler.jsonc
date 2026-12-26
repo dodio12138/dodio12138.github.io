@@ -1,0 +1,21 @@
+{
+  // 主页 Mail 窗口的收信程序，部署步骤见 README.md
+  "name": "levy-mail",
+  "main": "index.js",
+  "compatibility_date": "2026-11-13",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "letters.levyflight.uk", "custom_domain": true }
+  ],
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "9801", "simple": { "limit": 3, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "9802", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://dodio12138.github.io",
+    "MAIL_FROM": "letters@levyflight.uk"
+  }
+}
