@@ -13,7 +13,7 @@ const LEVY_PC = {
             ['Version', '4.10.2222 A'],
             ['Model', 'MacBook Pro (16-inch, 2019)'],
             ['Processor', 'Intel Core i9 @ 2.40GHz'],
-            ['Memory', '32.0GB RAM']
+            ['Memory', '64.0GB RAM']
         ] }
     ],
     devices: [
@@ -21,11 +21,11 @@ const LEVY_PC = {
         { type: 'Disk drives', items: ['Apple SSD (2 TB)'] },
         { type: 'Monitors', items: ['Built-in Retina display (3072 x 1920)'] },
         { type: 'Processors', items: ['Intel Core i9, 8 cores / 16 threads @ 2.4 GHz'] },
-        { type: 'System memory', items: ['32 GB DDR4'] },
+        { type: 'System memory', items: ['64 GB DDR4'] },
         { type: 'Operating system', items: ['macOS 15.7 (Levy95 runs on top)'] }
     ],
     performance: [
-        ['Memory:', '32.0 GB of RAM'],
+        ['Memory:', '64.0 GB of RAM'],
         ['System Resources:', '97% free'],
         ['File System:', '64-bit'],
         ['Virtual Memory:', '64-bit'],
