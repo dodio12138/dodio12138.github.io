@@ -105,7 +105,7 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 
 ### Mail
 
-The Mail window posts to the Cloudflare Worker in `workers/mail/` (`https://letters.levyflight.uk/`), which checks the message and e-mails it to Levy. It is deployed separately with `npx wrangler deploy`; pushing this repository does not update it. The address it delivers to is the Worker secret `MAIL_TO`: never write it in the repository or the page. The My E-mail button opens a filled-in `mailto:` in the visitor's own mail program, addressed to the public address in `MAIL_ADDRESS`. Setup and local testing: `workers/mail/README.md`.
+The Mail window posts to the Cloudflare Worker in `workers/mail/` (`https://letters.levyflight.uk/`), which checks the message and e-mails it to Levy. Before sending, the visitor clicks the bunny among six pictures and the browser does about a second of hashing (`mail-worker.js`); the Worker accepts each challenge once and caps mails per visitor and per day. It is deployed separately with `npx wrangler deploy`; pushing this repository does not update it. The address it delivers to is the Worker secret `MAIL_TO`: never write it in the repository or the page. The My E-mail button opens a filled-in `mailto:` in the visitor's own mail program, addressed to the public address in `MAIL_ADDRESS`. Setup and local testing: `workers/mail/README.md`.
 
 ### My status
 

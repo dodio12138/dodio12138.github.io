@@ -21,7 +21,31 @@
    npx wrangler secret put MAIL_TO
    ```
 
+   ```bash
+   openssl rand -hex 32 | npx wrangler secret put CHALLENGE_KEY
+   ```
+
+## 防刷
+
+每封信要先点出兔子（`check.js` 出题），浏览器再算一秒左右（`src/js/mail-worker.js`）。一道题只能交一次，10 分钟过期。每个访客每分钟取题和发信各 10 次、每天 10 封，全站每天 100 封（`index.js` 的 `PER_DAY`，按 UTC 日期算）。
+
+正在被刷时，在本文件夹里运行这条暂停收信，访客会看到“信箱暂时关闭”：
+
+```bash
+npx wrangler deploy --var PAUSED:1
+```
+
+恢复：
+
+```bash
+npx wrangler deploy
+```
+
+- 想让刷的人更费电：把 `check.js` 里 `WORK.bits` 加 1，计算量翻一倍（手机上也会慢一倍）。
+- 换题目图片：改 `scripts/mail-pictures.py` 再运行，然后部署。
+- 收件箱里已经有垃圾留言：Gmail 搜 `subject:"[主页留言]"`，全选删除。
+
 ## 改动
 
-- 程序在 `index.js`，字数和频率限制在 `index.js` 的 `LIMITS` 和 `wrangler.jsonc` 的 `ratelimits`。`LIMITS` 要和 `src/js/mail.js` 的 `MAIL_MAX` 一致。
-- 本地测试：在这里建 `.dev.vars`（不要提交），写 `MAIL_TO=test@example.com` 和 `ALLOWED_ORIGINS=http://localhost:8000`，运行 `npx wrangler dev --local`。邮件只会写进本地文件，不会真的发出去。
+- 程序在 `index.js`，字数限制在 `LIMITS`，每分钟的频率在 `wrangler.jsonc` 的 `ratelimits`。`LIMITS` 要和 `src/js/mail.js` 的 `MAIL_MAX` 一致。
+- 本地测试：在这里建 `.dev.vars`（不要提交），写 `MAIL_TO=test@example.com`、`CHALLENGE_KEY=test` 和 `ALLOWED_ORIGINS=http://localhost:8000`，运行 `npx wrangler dev --local`。邮件只会写进本地文件，不会真的发出去。

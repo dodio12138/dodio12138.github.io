@@ -855,6 +855,70 @@
     to { left: calc(100% - 40px); }
 }
 
+/* “你是人类吗？”小窗口 */
+.human-prompt {
+    padding: 4px 2px 0;
+}
+
+.human-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 4px;
+    justify-content: center;
+    min-height: 208px;
+    padding: 4px;
+    background: var(--ButtonHilight);
+    box-shadow: var(--bevel-sunken);
+    box-sizing: content-box;
+}
+
+.human-tile {
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    background: var(--ButtonFace);
+    box-shadow: var(--bevel-raised);
+}
+
+.human-tile canvas {
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+}
+
+.human-tile:focus-visible {
+    outline: 1px dotted var(--ButtonText);
+    outline-offset: -5px;
+}
+
+.human-tile.chosen {
+    background: var(--dither), var(--ButtonHilight);
+    box-shadow: var(--bevel-pressed);
+}
+
+.human-grid.waiting .human-tile:not(.chosen) canvas {
+    opacity: 0.35;
+}
+
+/* 老式进度条：一格代表一轮计算 */
+.human-bar {
+    display: flex;
+    gap: 2px;
+    height: 20px;
+    padding: 3px;
+    background: var(--ButtonHilight);
+    box-shadow: var(--bevel-sunken);
+}
+
+.human-bar span {
+    flex: 1;
+}
+
+.human-bar .full {
+    background: var(--Highlight);
+}
+
 /* 手机上工具栏保留文字：两个发送按钮只看图标分不清 */
 @media (max-width: 520px) {
     .mail-toolbar .browser-tool {

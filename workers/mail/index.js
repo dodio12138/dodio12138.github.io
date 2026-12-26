@@ -1,11 +1,16 @@
 // 主页 Mail 窗口（src/js/mail.js）的收信程序：检查留言，再发到 Levy 的邮箱。
 // 收件地址不写在仓库里，用 `wrangler secret put MAIL_TO` 设置；部署步骤见 README.md。
 
+import { checkAnswer, gate, makeChallenge, visitorKey } from './check.js';
+
+export { Gate } from './check.js';
+
 const LIMITS = { from: 254, subject: 150, message: 5000, body: 32 * 1024 };
+const PER_DAY = { visitor: 10, everyone: 100 };
 const EMAIL = /^[^\s@<>"',;:\\()[\]]+@[^\s@<>"',;:\\()[\]]+\.[^\s@<>"',;:\\()[\]]+$/;
 
 function reply(status, data, origin) {
-    const headers = { 'Content-Type': 'application/json', 'Vary': 'Origin' };
+    const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Vary': 'Origin' };
     if (origin) headers['Access-Control-Allow-Origin'] = origin;
     return new Response(JSON.stringify(data), { status: status, headers: headers });
 }
@@ -23,18 +28,18 @@ export default {
         if (request.method === 'OPTIONS') {
             return new Response(null, { status: 204, headers: {
                 'Access-Control-Allow-Origin': origin,
-                'Access-Control-Allow-Methods': 'POST',
+                'Access-Control-Allow-Methods': 'GET, POST',
                 'Access-Control-Allow-Headers': 'Content-Type',
                 'Access-Control-Max-Age': '86400',
                 'Vary': 'Origin'
             } });
         }
-        if (request.method !== 'POST') return reply(405, { error: 'method' }, origin);
+        if (request.method !== 'GET' && request.method !== 'POST') return reply(405, { error: 'method' }, origin);
+        if (env.PAUSED === '1') return reply(503, { error: 'paused' }, origin);
 
-        // 每个访客每分钟 3 封，全站每分钟 20 封
-        const visitor = request.headers.get('CF-Connecting-IP') || 'unknown';
-        const allowed = (await env.PER_VISITOR.limit({ key: visitor })).success && (await env.EVERYONE.limit({ key: 'all' })).success;
-        if (!allowed) return reply(429, { error: 'rate' }, origin);
+        const visitor = await visitorKey(env, request.headers.get('CF-Connecting-IP') || 'unknown');
+        if (!(await env.PER_VISITOR.limit({ key: request.method + visitor })).success) return reply(429, { error: 'rate' }, origin);
+        if (request.method === 'GET') return reply(200, await makeChallenge(env), origin);
 
         const raw = await request.text();
         if (raw.length > LIMITS.body) return reply(413, { error: 'size' }, origin);
@@ -52,6 +57,10 @@ export default {
         if (!message) return reply(400, { error: 'empty' }, origin);
         if (subject.length > LIMITS.subject || message.length > LIMITS.message) return reply(413, { error: 'size' }, origin);
 
+        const verdict = await checkAnswer(env, data.check);
+        if (verdict !== 'ok') return reply(403, { error: verdict }, origin);
+        if (!await gate(env).reserve(visitor, PER_DAY.visitor, PER_DAY.everyone)) return reply(429, { error: 'today' }, origin);
+
         const mail = {
             to: env.MAIL_TO,
             from: { email: env.MAIL_FROM, name: "Levy's Desktop" },
@@ -63,6 +72,7 @@ export default {
         try {
             await env.EMAIL.send(mail);
         } catch (error) {
+            await gate(env).release(visitor);
             console.error('send failed', error.code || '', error.message);
             return reply(502, { error: 'send' }, origin);
         }

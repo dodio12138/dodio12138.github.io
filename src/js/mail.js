@@ -1,5 +1,6 @@
 // Mail：仿 Outlook Express 的写信窗口，访客在这里给 Levy 留言。
 // 留言发给 workers/mail（Cloudflare Worker），由它转成邮件；本地预览时发给本机的 wrangler dev。
+// 发送前先过一道“点出兔子”的验证，防止被脚本刷（mail-worker.js 做后台计算）。
 
 const MAIL_ENDPOINT = location.hostname === 'localhost' ? 'http://localhost:8787/' : 'https://letters.levyflight.uk/';
 const MAIL_MAX = { from: 254, subject: 150, message: 5000 }; // 与 workers/mail/index.js 的 LIMITS 一致
@@ -10,6 +11,141 @@ const MAIL_ADDRESS = ['dodio12138', 'gmail.com'];
 const MAILTO_MAX = /Windows/.test(navigator.userAgent) ? 2000 : 16000;
 
 let mailInstance = null;
+
+const MAIL_ERRORS = {
+    rate: 'Too many messages at once. Wait a minute, then try again.',
+    today: 'The mailbox is full for today. Try again tomorrow, or use the My E-mail button.',
+    paused: 'The mailbox is closed for now. Please use the My E-mail button.',
+    failed: 'The message could not be sent. Your text is still here, so you can try again.'
+};
+
+// 返回服务器的 JSON；连不上、超时或出错时为 { error }
+function mailRequest(options) {
+    const abort = new AbortController();
+    const timer = setTimeout(function () { abort.abort(); }, 20000);
+    return fetch(MAIL_ENDPOINT, Object.assign({ signal: abort.signal }, options))
+        .then(function (response) {
+            return response.json().then(function (data) { return response.ok ? data : { error: data.error || 'failed' }; });
+        })
+        .catch(function () { return { error: 'failed' }; })
+        .then(function (data) { clearTimeout(timer); return data; });
+}
+
+// ---------- “你是人类吗？” ----------
+// 出一组图让访客点兔子，点完后台做一小段计算，再调用 deliver(check) 发信。
+// 选错就换一组。返回 'ok'、'cancel' 或出错的原因。
+function askHuman(deliver) {
+    return new Promise(function (resolve) {
+        const win = dialogWindow('Are You Human?', icon16('mail'), 336, 0);
+        const content = win.querySelector('.wincontent');
+        content.style.height = 'auto';
+        let worker = null;
+        let busy = false;
+
+        const prompt = createEl('p', 'human-prompt');
+        const grid = createEl('div', 'human-grid');
+        const bar = createEl('div', 'human-bar');
+        bar.setAttribute('role', 'progressbar');
+        const row = createEl('div', 'dialog-buttons message-buttons');
+        const other = createEl('button', 'btn', 'Other Pictures');
+        other.type = 'button';
+        other.addEventListener('click', function () { load('Click the bunny to send your letter.'); });
+        const cancel = createEl('button', 'btn', 'Cancel');
+        cancel.type = 'button';
+        cancel.addEventListener('click', function () { finish('cancel'); });
+        row.append(other, cancel);
+        content.append(prompt, grid, bar, row);
+
+        function finish(result) {
+            if (worker) worker.terminate();
+            win.beforeClose = null;
+            closeWindow(win, true);
+            resolve(result);
+        }
+        // 信已经在路上时不能取消
+        win.beforeClose = function () { if (!cancel.disabled) finish('cancel'); return false; };
+        win.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !cancel.disabled) finish('cancel');
+        });
+
+        function setProgress(done, total) {
+            bar.replaceChildren(...Array.from({ length: total }, function (_, i) { return createEl('span', i < done ? 'full' : ''); }));
+        }
+
+        function load(message) {
+            if (busy) return;
+            busy = true;
+            other.disabled = true;
+            prompt.textContent = message;
+            grid.classList.add('waiting');
+            mailRequest({ method: 'GET' }).then(function (challenge) {
+                if (!win.isConnected) return;
+                if (challenge.error) { finish(challenge.error); return; }
+                busy = false;
+                other.disabled = false;
+                cancel.disabled = false;
+                setProgress(0, challenge.work.rounds);
+                grid.classList.remove('waiting');
+                grid.replaceChildren(...challenge.tiles.map(function (tile, i) {
+                    const button = createEl('button', 'human-tile');
+                    button.type = 'button';
+                    button.setAttribute('aria-label', t('Picture') + ' ' + (i + 1));
+                    button.appendChild(drawHumanTile(challenge, tile));
+                    button.addEventListener('click', function () { choose(challenge, i, button); });
+                    return button;
+                }));
+            });
+        }
+
+        function choose(challenge, answer, button) {
+            if (busy) return;
+            busy = true;
+            other.disabled = true;
+            button.classList.add('chosen');
+            grid.classList.add('waiting');
+            prompt.textContent = 'Checking...';
+            worker = new Worker('src/js/mail-worker.js');
+            worker.addEventListener('error', function () { finish('failed'); });
+            worker.addEventListener('message', function (event) {
+                if (event.data.done) { setProgress(event.data.done, challenge.work.rounds); return; }
+                worker.terminate();
+                worker = null;
+                cancel.disabled = true;
+                prompt.textContent = 'Sending message...';
+                deliver({
+                    id: challenge.id, expires: challenge.expires, seal: challenge.seal, key: challenge.key,
+                    answer: answer, proof: event.data.proof
+                }).then(function (result) {
+                    busy = false;
+                    if (result === 'answer') load('That was not the bunny. Try again.');
+                    else if (result === 'expired' || result === 'used') load('That took too long. Click the bunny once more.');
+                    else finish(result);
+                });
+            });
+            worker.postMessage({ id: challenge.id, rounds: challenge.work.rounds, bits: challenge.work.bits });
+        }
+
+        openWindow(win);
+        setProgress(0, 10);
+        load('Click the bunny to send your letter.');
+        centerOnScreen(win);
+        cancel.focus();
+    });
+}
+
+// 一张小图：每个字符一个像素，画在 1:1 的画布上，CSS 放大到整数 2 倍
+function drawHumanTile(challenge, tile) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const canvas = createEl('canvas');
+    canvas.width = canvas.height = challenge.size;
+    const context = canvas.getContext('2d');
+    for (let i = 0; i < tile.length; i++) {
+        if (tile[i] === '.') continue;
+        context.fillStyle = challenge.palette[chars.indexOf(tile[i])];
+        context.fillRect(i % challenge.size, Math.floor(i / challenge.size), 1, 1);
+    }
+    return canvas;
+}
 
 function mailwin() {
     if (mailInstance && mailInstance.isConnected) {
@@ -175,29 +311,30 @@ function createMail() {
             return;
         }
         setSending(true);
-        const abort = new AbortController();
-        const timer = setTimeout(function () { abort.abort(); }, 20000);
-        const request = fetch(MAIL_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ from: from.value, subject: subject.value, message: text.value, fax: trap.value }),
-            signal: abort.signal
-        });
-        // 至少飞完一趟再给结果
-        Promise.all([request, new Promise(function (resolve) { setTimeout(resolve, 1200); })]).then(function (results) {
-            if (results[0].ok) return 'sent';
-            return results[0].status === 429 ? 'busy' : 'failed';
-        }).catch(function () { return 'failed'; }).then(function (result) {
-            clearTimeout(timer);
+        statusMain.replaceChildren();
+        askHuman(function (check) {
+            setSending(true);
+            return post({ from: from.value, subject: subject.value, message: text.value, fax: trap.value, check: check });
+        }).then(function (result) {
             setSending(false);
-            if (result === 'sent') {
+            if (result === 'cancel') return;
+            if (result === 'ok') {
                 closeWindow(win, true);
                 messageBox({ title: 'Mail', icon: 'info', message: 'Your message has been sent. Thank you!' });
-            } else if (result === 'busy') {
-                complain('Too many messages at once. Wait a minute, then try again.', text);
-            } else {
-                complain('The message could not be sent. Your text is still here, so you can try again.', text);
+                return;
             }
+            complain(MAIL_ERRORS[result] || MAIL_ERRORS.failed, text);
+        });
+    }
+
+    // 至少让小信封飞完一趟再给结果
+    function post(letter) {
+        return Promise.all([
+            mailRequest({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(letter) }),
+            new Promise(function (resolve) { setTimeout(resolve, 1200); })
+        ]).then(function (results) {
+            statusMain.replaceChildren();
+            return results[0].error || 'ok';
         });
     }
 
