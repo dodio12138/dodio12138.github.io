@@ -1,7 +1,8 @@
-// 主页 Mail 窗口（src/js/mail.js）的收信程序：检查留言，再发到 Levy 的邮箱。
+// 主页 HopMail（兔信）窗口（src/js/mail.js）的收信程序：检查留言，再发到 Levy 的邮箱。
 // 收件地址不写在仓库里，用 `wrangler secret put MAIL_TO` 设置；部署步骤见 README.md。
 
 import { checkAnswer, gate, makeChallenge, visitorKey } from './check.js';
+import { letterHtml, paperId } from './letter.js';
 
 export { Gate } from './check.js';
 
@@ -63,9 +64,10 @@ export default {
 
         const mail = {
             to: env.MAIL_TO,
-            from: { email: env.MAIL_FROM, name: "Levy's Desktop" },
+            from: { email: env.MAIL_FROM, name: 'HopMail 兔信' },
             subject: '[主页留言] ' + (subject || '（无主题）'),
-            text: message + '\n\n--\n来自：' + (from || '没有留邮箱，无法回复') + '\n发自：' + origin
+            text: message + '\n\n--\n来自：' + (from || '没有留邮箱，无法回复') + '\n发自：' + origin,
+            html: letterHtml({ from: from, message: message, paper: paperId(data.paper) })
         };
         if (from) mail.replyTo = from; // 在邮箱里直接点“回复”就能回给访客
 

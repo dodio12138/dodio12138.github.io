@@ -841,18 +841,154 @@
     left: -9999px;
 }
 
-/* 发送时飞过状态栏的小信封：一格一格走 */
-.mail-flight {
-    position: absolute;
-    left: 50%;
-    width: 16px;
-    height: 16px;
-    animation: mail-fly 1.2s steps(12) infinite;
+/* 格式栏 */
+.mail-formatbar {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    flex-shrink: 0;
+    padding: 0 2px 4px;
 }
 
-@keyframes mail-fly {
-    from { left: 40%; }
-    to { left: calc(100% - 40px); }
+.mail-format {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 22px;
+    background: none;
+}
+
+.mail-format img {
+    width: 16px;
+    height: 16px;
+}
+
+.mail-format:hover {
+    box-shadow: var(--bevel-thin-raised);
+}
+
+.mail-format:active,
+.mail-format.pressed {
+    background: var(--dither);
+    box-shadow: var(--bevel-shallow);
+}
+
+.mail-preview {
+    width: auto;
+    padding: 0 8px;
+}
+
+.mail-paper {
+    width: 124px;
+    margin-left: auto;
+}
+
+/* 预览页：外观和写信的纸一样 */
+.mail-sheet {
+    flex: 1;
+    min-height: 0;
+    margin: 0 2px 2px;
+    padding: 6px;
+    overflow: auto;
+    background: var(--ButtonHilight);
+    box-shadow: var(--bevel-sunken);
+    outline: none;
+    user-select: text;
+    overflow-wrap: anywhere;
+}
+
+.mail-text,
+.mail-sheet {
+    line-height: 20px;
+}
+
+.mail-text[hidden],
+.mail-sheet[hidden] {
+    display: none;
+}
+
+.mail-sheet p,
+.mail-sheet ul,
+.mail-sheet blockquote {
+    margin: 0 0 20px;
+}
+
+.mail-sheet ul {
+    padding-left: 20px;
+    list-style: square;
+}
+
+.mail-sheet blockquote {
+    padding-left: 10px;
+    box-shadow: inset 3px 0 var(--Highlight);
+    color: var(--GrayText);
+}
+
+/* W95FA 没有粗体和斜体：粗体错开 1px 再描一遍，斜体由浏览器倾斜 */
+.mail-sheet strong {
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-shadow: 1px 0 currentColor;
+}
+
+/* 信纸。横线跟着文字滚动，间距等于行高 */
+.mail-text[data-paper="lined"],
+.mail-sheet[data-paper="lined"] {
+    padding-left: 38px;
+    background:
+        linear-gradient(var(--PaperMargin) 0 0) 28px 0 / 1px 100% no-repeat local,
+        repeating-linear-gradient(transparent 0 19px, var(--PaperRule) 19px 20px) 0 6px local,
+        var(--ButtonHilight);
+}
+
+.mail-text[data-paper="airmail"],
+.mail-sheet[data-paper="airmail"] {
+    padding: 16px;
+    background:
+        linear-gradient(var(--PaperCream) 0 0) 8px 8px / calc(100% - 16px) calc(100% - 16px) no-repeat,
+        repeating-linear-gradient(135deg, var(--AirmailRed) 0 10px, var(--PaperCream) 10px 20px, var(--AirmailBlue) 20px 30px, var(--PaperCream) 30px 40px);
+}
+
+.mail-text[data-paper="bunny"],
+.mail-sheet[data-paper="bunny"] {
+    background: var(--PaperPink) url('../../res/img/bunny-tracks.png') 0 0 local;
+}
+
+/* 发送时兔子叼着信，在状态栏里一跳一跳往右走 */
+.mail-hop {
+    position: absolute;
+    left: 40%;
+    width: 28px;
+    height: 18px;
+    background: url('../../res/img/hopmail-bunny.png') 0 0 no-repeat;
+    animation: mail-hop 1.2s linear infinite, mail-hop-legs 0.3s steps(2) infinite;
+}
+
+@keyframes mail-hop {
+    from { left: 34%; }
+    to { left: calc(100% - 60px); }
+}
+
+@keyframes mail-hop-legs {
+    from { background-position: 0 0; }
+    to { background-position: -56px 0; }
+}
+
+/* 手机上工具栏保留文字：两个发送按钮只看图标分不清 */
+@media (max-width: 520px) {
+    .mail-toolbar .browser-tool {
+        height: 40px;
+    }
+
+    .mail-toolbar .browser-tool .text {
+        display: inline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mail-hop {
+        animation: none;
+    }
 }
 
 /* “你是人类吗？”小窗口 */
@@ -917,23 +1053,6 @@
 
 .human-bar .full {
     background: var(--Highlight);
-}
-
-/* 手机上工具栏保留文字：两个发送按钮只看图标分不清 */
-@media (max-width: 520px) {
-    .mail-toolbar .browser-tool {
-        height: 40px;
-    }
-
-    .mail-toolbar .browser-tool .text {
-        display: inline;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mail-flight {
-        animation: none;
-    }
 }
 
 /* ---------- 系统属性（Levy's PC） ---------- */

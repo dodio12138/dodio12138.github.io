@@ -313,6 +313,28 @@ a.app::before {
     to { transform: translateY(-27px); opacity: 0; }
 }
 
+/* 飞过来被吃掉的信，和掉下的纸屑（deskbunny.js 的 feedBunny） */
+.desk-bunny-food {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-overlay);
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.desk-bunny-crumb {
+    position: fixed;
+    z-index: var(--z-overlay);
+    width: 3px;
+    height: 3px;
+    background: var(--ButtonHilight);
+    box-shadow: 1px 1px var(--ButtonShadow);
+    pointer-events: none;
+}
+
 /* ---------- 屏幕保护程序（screensaver.js） ---------- */
 
 .screensaver {

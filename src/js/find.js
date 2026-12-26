@@ -6,7 +6,7 @@
 const FIND_PROGRAMS = [
     { name: 'Levy Browser', action: 'browser', icon: 'browser', aliases: ['browser', 'iexplore', 'internet explorer'] },
     { name: 'Notepad', action: 'notepad', icon: 'notepad', aliases: ['notepad.exe', 'write'] },
-    { name: 'Mail', action: 'mail', icon: 'mail', aliases: ['email', 'e-mail', 'outlook', 'msimn', 'contact'] },
+    { name: 'HopMail', action: 'mail', icon: 'mail', aliases: ['mail', 'email', 'hotmail', '兔信', 'e-mail', 'outlook', 'msimn', 'contact'] },
     { name: 'MeTerminal', action: 'meterminal', icon: 'console', aliases: ['cmd', 'command', 'terminal'] },
     { name: 'My Projects', action: 'projects', icon: 'folder', aliases: ['explorer', 'projects'] },
     { name: 'GitHub', action: 'github', icon: 'github', aliases: [] },

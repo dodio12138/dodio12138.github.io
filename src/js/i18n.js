@@ -87,8 +87,8 @@ const ZH = {
     'Open on &itch.io': '在 itch.io 上打开(&I)', 'View &Source on GitHub': '在 GitHub 上查看源码(&S)',
     'Show in My &Projects': '在“我的项目”中显示(&P)', 'Also on itch.io': '也发布在 itch.io', 'Source on GitHub': 'GitHub 上的源码',
 
-    // ---------- Mail ----------
-    'Mail': '邮件', 'New Message': '新邮件', 'Write to me.': '给我写信。', '&Send Message': '发送邮件(&S)', 'Send': '发送',
+    // ---------- HopMail（兔信） ----------
+    'HopMail': '兔信', 'New Message': '新邮件', 'Write to me. The bunny delivers.': '给我写信，兔子负责送。', '&Send Message': '发送邮件(&S)', 'Send': '发送',
     'Send from &My E-mail': '用我的邮箱发送(&M)', 'My E-mail': '用我的邮箱',
     'Open this message in your own mail program': '在你自己的邮件程序里打开这封信',
     'Nothing opened? Use Send instead.': '没有反应？请直接点“发送”。',
@@ -100,15 +100,22 @@ const ZH = {
     'The mailbox is full for today. Try again tomorrow, or use the My E-mail button.': '今天的信箱满了。请明天再试，或者点“用我的邮箱”。',
     'The mailbox is closed for now. Please use the My E-mail button.': '信箱暂时关闭了，请点“用我的邮箱”。',
     'Cut': '剪切', 'Copy': '复制', 'Paste': '粘贴', 'To:': '收件人：', 'From:': '发件人：', 'Subject:': '主题：', 'Message': '正文',
-    'Your e-mail, if you want a reply': '你的邮箱，想收到回信就填', 'Sending message...': '正在发送邮件...',
+    'Your e-mail, if you want a reply': '你的邮箱，想收到回信就填', 'Sending message...': '正在寄出...',
     'The e-mail address does not look right. Correct it, or leave it empty.': '邮箱地址好像不对。请改正，或者留空。',
     'The message is empty. Write something first.': '邮件还是空的，先写点什么吧。',
-    'Your message has been sent. Thank you!': '邮件已发送，谢谢！',
+    'Your letter has been sent. Thank you!': '信已经寄出，谢谢！', 'Delivered to Levy. Yum!': '信送到 Levy 那儿了，真好吃！',
     'Too many messages at once. Wait a minute, then try again.': '发得太快了，请等一分钟再试。',
     'The message could not be sent. Your text is still here, so you can try again.': '邮件没有发出去。写好的内容还在，可以再试一次。',
-    'This message has not been sent. Close it anyway?': '这封邮件还没有发送，确定要关闭吗？',
-    'Write to Levy from this desktop.': '在这个桌面上给 Levy 写信。',
-    'Your message goes straight to my inbox and is not shown on this site.': '邮件直接进我的收件箱，不会显示在网站上。',
+    'This letter has not been sent. Close it anyway?': '这封信还没有寄出，确定要关闭吗？',
+    'Write to Levy. Godzilla the bunny delivers.': '给 Levy 写信，由兔子 Godzilla 送达。',
+    'Your letter goes straight to my inbox and is not shown on this site.': '信直接进我的收件箱，不会显示在网站上。',
+    'The bunny is on the way...': '兔子出发了...', 'Draft saved': '草稿已保存', 'Draft restored': '已恢复上次的草稿',
+    '&Discard Draft': '丢弃草稿(&D)', 'Throw this draft away?': '要丢掉这份草稿吗？',
+    'F&ormat': '格式(&O)', '&Bold': '加粗(&B)', '&Italic': '斜体(&I)', 'Bulleted &List': '项目符号(&L)', '&Quote': '引用(&Q)',
+    'Insert Lin&k...': '插入链接(&K)...', '&Stationery': '信纸(&S)', 'Bold': '加粗', 'Italic': '斜体', 'Bulleted List': '项目符号', 'Quote': '引用',
+    'Insert Link': '插入链接', 'Preview Letter': '预览', 'Stationery': '信纸', '&Address:': '网址(&A)：', 'bold text': '粗体文字', 'italic text': '斜体文字',
+    'Plain Paper': '白纸', 'Lined Paper': '横格纸', 'Airmail': '航空信', 'Bunny Tracks': '兔子脚印',
+    'Levy\'s time:': 'Levy 那边', 'Levy is probably asleep:': 'Levy 可能睡了', 'London time': '伦敦时间',
 
     // ---------- My Projects 分类文件夹 ----------
     'Games': '游戏', 'Tools': '工具', 'Websites': '网站', 'Archive': '归档',
@@ -238,6 +245,7 @@ const ZH_PATTERNS = [
     [/^(\d+) photo\(s\)$/, function (m, n) { return n + ' 张照片'; }],
     [/^(\d{1,2}):(\d\d) (AM|PM)$/, function (m, h, min, ap) { return (ap === 'AM' ? '上午 ' : '下午 ') + h + ':' + min; }],
     [/^(.+) - Levy Browser$/, function (m, page) { return t(page) + ' - Levy 浏览器'; }],
+    [/^(.+) - HopMail$/, function (m, title) { return t(title) + ' - 兔信'; }],
     [/^(.+) - Notepad$/, function (m, file) { return t(file) + ' - 记事本'; }],
     [/^&About (.+)$/, function (m, name) { return '关于 ' + t(name) + '(&A)'; }],
     [/^About (.+)$/, function (m, name) { return '关于 ' + t(name); }],
@@ -260,7 +268,7 @@ function t(text) {
 
 // ---------- 页面上的界面文字 ----------
 // 内容区域（项目说明、仓库、视频、记事本正文、作品页等）不翻译
-const I18N_SKIP = '.notepad-preview, .notepad-text, .listview tbody, .iconview-item, .card-title, .card-text, ' +
+const I18N_SKIP = '.notepad-preview, .notepad-text, .mail-sheet, .listview tbody, .iconview-item, .card-title, .card-text, ' +
     '.folder-side-name, .github-facts dd, .github-legend-name, .browser-game h1, .browser-game-info > p:not(.browser-detail), .mypc-leaf, .start-menu-band, textarea, script, style';
 
 function translateTextNode(node) {

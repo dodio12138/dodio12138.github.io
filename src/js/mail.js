@@ -1,4 +1,4 @@
-// Mail：仿 Outlook Express 的写信窗口，访客在这里给 Levy 留言。
+// HopMail（兔信）：仿 Outlook Express 的写信窗口，访客在这里给 Levy 留言，由兔子 Godzilla 送信。
 // 留言发给 workers/mail（Cloudflare Worker），由它转成邮件；本地预览时发给本机的 wrangler dev。
 // 发送前先过一道“点出兔子”的验证，防止被脚本刷（mail-worker.js 做后台计算）。
 
@@ -9,6 +9,9 @@ const MAIL_MAX = { from: 254, subject: 150, message: 5000 }; // 与 workers/mail
 const MAIL_ADDRESS = ['dodio12138', 'gmail.com'];
 // Windows 会截断太长的 mailto 链接（中文一个字占 9 个字符）
 const MAILTO_MAX = /Windows/.test(navigator.userAgent) ? 2000 : 16000;
+
+const MAIL_DRAFT = 'hopmail-draft'; // 没寄出的信存在访客自己的浏览器里
+const MAIL_PAPERS = { plain: 'Plain Paper', lined: 'Lined Paper', airmail: 'Airmail', bunny: 'Bunny Tracks' }; // 键同 LETTER_PAPERS
 
 let mailInstance = null;
 
@@ -156,10 +159,12 @@ function mailwin() {
 }
 
 function createMail() {
-    const win = createWindow('mailwin', 540, 400, 'New Message', icon16('mail'), { minWidth: 300, minHeight: 260 });
+    const win = createWindow('mailwin', 560, 440, 'New Message - HopMail', icon16('mail'), { minWidth: 320, minHeight: 280 });
     const content = win.querySelector('.wincontent');
     content.classList.add('app-wincontent');
     let sending = false;
+    let paper = 'plain';
+    let preview = false;
 
     // ---------- 收件人、发件人、主题、正文 ----------
     const form = createEl('form', 'mail-form');
@@ -200,7 +205,12 @@ function createMail() {
     const text = createEl('textarea', 'mail-text');
     text.maxLength = MAIL_MAX.message;
     text.setAttribute('aria-label', 'Message');
-    form.append(fields, trap, text);
+    // 预览：和收到的邮件用同一份格式（mail-format.js，内容已转义）
+    const sheet = createEl('div', 'mail-sheet');
+    sheet.tabIndex = 0;
+    sheet.hidden = true;
+    const formatbar = createEl('div', 'mail-formatbar');
+    form.append(fields, trap, formatbar, text, sheet);
 
     // ---------- 编辑命令：作用在最后用过的输入框上 ----------
     let target = text;
@@ -209,6 +219,70 @@ function createMail() {
     function edit(command) {
         target.focus();
         document.execCommand(command);
+    }
+
+    function insert(value) {
+        text.focus();
+        // execCommand 保留撤销记录；不支持时直接替换
+        if (!document.execCommand('insertText', false, value)) text.setRangeText(value, text.selectionStart, text.selectionEnd, 'end');
+        changed();
+    }
+
+    // 给选中的文字加上或去掉 ** / *；没有选中时放一段示例文字
+    function wrap(mark, sample) {
+        setPreview(false);
+        const start = text.selectionStart;
+        const chosen = text.value.slice(start, text.selectionEnd);
+        const inside = chosen.length > mark.length * 2 && chosen.startsWith(mark) && chosen.endsWith(mark);
+        const body = inside ? chosen.slice(mark.length, -mark.length) : (chosen.trim() || t(sample));
+        insert(inside ? body : mark + body + mark);
+        const from = start + (inside ? 0 : mark.length);
+        text.setSelectionRange(from, from + body.length);
+    }
+
+    // 给选中的每一行加上或去掉行首的 "- " / "> "
+    function prefixLines(mark) {
+        setPreview(false);
+        const start = text.value.lastIndexOf('\n', text.selectionStart - 1) + 1;
+        const next = text.value.indexOf('\n', text.selectionEnd);
+        const end = next === -1 ? text.value.length : next;
+        const lines = text.value.slice(start, end).split('\n');
+        const all = lines.every(function (line) { return line.startsWith(mark); });
+        text.setSelectionRange(start, end);
+        insert(lines.map(function (line) { return all ? line.slice(mark.length) : mark + line; }).join('\n'));
+    }
+
+    function insertLink() {
+        setPreview(false);
+        const start = text.selectionStart;
+        const end = text.selectionEnd;
+        inputDialog({ title: 'Insert Link', icon: 'mail', label: '&Address:', value: 'https://' }).then(function (url) {
+            text.focus();
+            url = (url || '').trim();
+            if (!url || /^https?:\/\/$/i.test(url)) return;
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+            url = url.replace(/\s/g, '%20').replace(/\)/g, '%29');
+            text.setSelectionRange(start, end);
+            const label = text.value.slice(start, end).trim();
+            insert(label ? '[' + label + '](' + url + ')' : url);
+        });
+    }
+
+    function setPreview(on) {
+        if (preview === on) return;
+        preview = on;
+        if (on) sheet.innerHTML = renderLetter(text.value) || '';
+        text.hidden = on;
+        sheet.hidden = !on;
+        previewButton.classList.toggle('pressed', on);
+        previewButton.setAttribute('aria-pressed', String(on));
+        (on ? sheet : text).focus();
+    }
+
+    function setPaper(id) {
+        paper = LETTER_PAPERS.includes(id) ? id : 'plain';
+        [text, sheet].forEach(function (el) { el.dataset.paper = paper; });
+        paperText.textContent = MAIL_PAPERS[paper];
     }
 
     function paste() {
@@ -221,7 +295,7 @@ function createMail() {
     }
 
     function pasteHint() {
-        messageBox({ title: 'Mail', icon: 'info', message: 'Use Ctrl+V to paste here.' });
+        messageBox({ title: 'HopMail', icon: 'info', message: 'Use Ctrl+V to paste here.' });
     }
 
     // ---------- 菜单和工具栏 ----------
@@ -231,6 +305,7 @@ function createMail() {
                 { label: '&Send Message', shortcut: 'Ctrl+Enter', bold: true, disabled: sending, action: send },
                 { label: 'Send from &My E-mail', disabled: sending, action: useOwnMail },
                 '-',
+                { label: '&Discard Draft', disabled: sending || !(text.value || subject.value), action: discard },
                 { label: '&Close', action: function () { closeWindow(win); } }
             ];
         } },
@@ -245,11 +320,23 @@ function createMail() {
                 { label: 'Select &All', shortcut: 'Ctrl+A', action: function () { target.focus(); target.select(); } }
             ];
         } },
+        { label: 'F&ormat', items: function () {
+            return [
+                { label: '&Bold', shortcut: 'Ctrl+B', action: function () { wrap('**', 'bold text'); } },
+                { label: '&Italic', shortcut: 'Ctrl+I', action: function () { wrap('*', 'italic text'); } },
+                { label: 'Bulleted &List', action: function () { prefixLines('- '); } },
+                { label: '&Quote', action: function () { prefixLines('> '); } },
+                { label: 'Insert Lin&k...', shortcut: 'Ctrl+K', action: insertLink },
+                '-',
+                { label: '&Stationery', items: paperItems() },
+                { label: '&Preview', checked: preview, action: function () { setPreview(!preview); } }
+            ];
+        } },
         { label: '&Help', items: function () {
-            return [{ label: '&About Mail', action: function () {
-                aboutDialog('mailabout', 'Mail', icon32('mail'), [
-                    'Write to Levy from this desktop.',
-                    'Your message goes straight to my inbox and is not shown on this site.'
+            return [{ label: '&About HopMail', action: function () {
+                aboutDialog('mailabout', 'HopMail', icon32('mail'), [
+                    'Write to Levy. Godzilla the bunny delivers.',
+                    'Your letter goes straight to my inbox and is not shown on this site.'
                 ]);
             } }];
         } }
@@ -277,14 +364,131 @@ function createMail() {
     tool('copy', 'Copy', function () { edit('copy'); });
     tool('paste', 'Paste', paste);
 
+    // ---------- 格式栏：格式按钮、预览、信纸 ----------
+    function formatButton(icon, label, action) {
+        const button = createEl('button', 'mail-format');
+        button.type = 'button';
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        const img = createEl('img');
+        img.src = icon16(icon);
+        img.alt = '';
+        button.appendChild(img);
+        button.addEventListener('mousedown', function (event) { event.preventDefault(); });
+        button.addEventListener('click', function () { if (!sending) action(); });
+        formatbar.appendChild(button);
+    }
+    formatButton('format-bold', 'Bold', function () { wrap('**', 'bold text'); });
+    formatButton('format-italic', 'Italic', function () { wrap('*', 'italic text'); });
+    formatButton('format-list', 'Bulleted List', function () { prefixLines('- '); });
+    formatButton('format-quote', 'Quote', function () { prefixLines('> '); });
+    formatButton('format-link', 'Insert Link', insertLink);
+    formatbar.appendChild(createEl('span', 'browser-tool-separator'));
+    const previewButton = createEl('button', 'mail-format mail-preview', 'Preview Letter');
+    previewButton.type = 'button';
+    previewButton.setAttribute('aria-pressed', 'false');
+    previewButton.addEventListener('click', function () { setPreview(!preview); });
+    const paperButton = createEl('button', 'combobox mail-paper');
+    paperButton.type = 'button';
+    paperButton.title = 'Stationery';
+    const paperText = createEl('span', 'combobox-text');
+    paperButton.append(paperText, createEl('span', 'combobox-drop'));
+    paperButton.addEventListener('click', function () {
+        const r = paperButton.getBoundingClientRect();
+        openPopupMenu(paperItems(), r.left, r.bottom);
+    });
+    formatbar.append(previewButton, paperButton);
+
+    function paperItems() {
+        return LETTER_PAPERS.map(function (id) {
+            return { label: MAIL_PAPERS[id], checked: paper === id, radio: true, action: function () { setPaper(id); saveDraft(); } };
+        });
+    }
+
+    // ---------- 状态栏：状态、字数、Levy 那边的时间 ----------
     const status = createEl('div', 'statusbar');
     const statusMain = createEl('span', 'status-main');
-    status.append(statusMain, createEl('span', 'size-grip'));
+    const statusCount = createEl('span', 'mail-count');
+    const statusTime = createEl('span', 'mail-time');
+    status.append(statusMain, statusCount, statusTime, createEl('span', 'size-grip'));
+
+    function showCount() {
+        statusCount.textContent = text.value.length + ' / ' + MAIL_MAX.message;
+    }
+
+    function showTime() {
+        const there = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/London' }));
+        const asleep = there.getHours() < 8;
+        statusTime.textContent = t(asleep ? 'Levy is probably asleep:' : 'Levy\'s time:') + ' ' + t(formatClock(there, false));
+        statusTime.title = t('London time');
+    }
+    showTime();
+    const clock = setInterval(function () {
+        if (win.isConnected) showTime(); else clearInterval(clock);
+    }, 10000);
+
+    // ---------- 草稿 ----------
+    let draftTimer = null;
+    let draftSaved = true;
+
+    function saveDraft() {
+        clearTimeout(draftTimer);
+        try {
+            if (text.value.trim() || subject.value.trim()) {
+                localStorage.setItem(MAIL_DRAFT, JSON.stringify({ from: from.value, subject: subject.value, message: text.value, paper: paper }));
+                if (!sending) statusMain.textContent = 'Draft saved';
+            } else {
+                localStorage.removeItem(MAIL_DRAFT);
+                if (!sending) statusMain.textContent = '';
+            }
+            draftSaved = true;
+        } catch (error) {
+            draftSaved = false; // 无痕模式或存储已满：关窗口时改为先问一句
+        }
+    }
+
+    function clearDraft() {
+        clearTimeout(draftTimer);
+        try { localStorage.removeItem(MAIL_DRAFT); } catch (error) { /* 忽略 */ }
+    }
+
+    function changed() {
+        showCount();
+        setWindowTitle(win, (subject.value.trim() || t('New Message')) + ' - HopMail');
+        clearTimeout(draftTimer);
+        draftTimer = setTimeout(saveDraft, 800);
+    }
+
+    function discard() {
+        messageBox({ title: 'HopMail', icon: 'warning', message: 'Throw this draft away?', buttons: ['Yes', 'No'] }).then(function (answer) {
+            if (answer !== 'Yes') return;
+            setPreview(false);
+            subject.value = text.value = '';
+            setPaper('plain');
+            changed();
+            clearDraft();
+            statusMain.textContent = '';
+        });
+    }
+
+    function restoreDraft() {
+        let draft = null;
+        try { draft = JSON.parse(localStorage.getItem(MAIL_DRAFT)); } catch (error) { /* 忽略 */ }
+        setPaper(draft && draft.paper);
+        if (draft && typeof draft === 'object') {
+            from.value = String(draft.from || '').slice(0, MAIL_MAX.from);
+            subject.value = String(draft.subject || '').slice(0, MAIL_MAX.subject);
+            text.value = String(draft.message || '').slice(0, MAIL_MAX.message);
+            statusMain.textContent = 'Draft restored';
+            setWindowTitle(win, (subject.value.trim() || t('New Message')) + ' - HopMail');
+        }
+        showCount();
+    }
     content.append(menubar, toolbar, form, status);
 
     // ---------- 发送 ----------
     function complain(message, field) {
-        return messageBox({ title: 'Mail', icon: 'warning', message: message }).then(function () { field.focus(); });
+        return messageBox({ title: 'HopMail', icon: 'warning', message: message }).then(function () { field.focus(); });
     }
 
     function setSending(on) {
@@ -292,11 +496,8 @@ function createMail() {
         sendButton.disabled = on;
         ownButton.disabled = on;
         [from, subject, text].forEach(function (field) { field.readOnly = on; });
-        // 发送时一个小信封从状态栏左边飞到右边
-        const flight = createEl('img', 'mail-flight');
-        flight.src = icon16('mail');
-        flight.alt = '';
-        statusMain.replaceChildren(...(on ? [flight, createEl('span', '', 'Sending message...')] : []));
+        // 发送时兔子叼着信从状态栏左边跳到右边
+        statusMain.replaceChildren(...(on ? [createEl('span', '', 'The bunny is on the way...'), createEl('span', 'mail-hop')] : []));
     }
 
     function send() {
@@ -314,20 +515,25 @@ function createMail() {
         statusMain.replaceChildren();
         askHuman(function (check) {
             setSending(true);
-            return post({ from: from.value, subject: subject.value, message: text.value, fax: trap.value, check: check });
+            return post({ from: from.value, subject: subject.value, message: text.value, paper: paper, fax: trap.value, check: check });
         }).then(function (result) {
             setSending(false);
             if (result === 'cancel') return;
             if (result === 'ok') {
+                const r = win.getBoundingClientRect();
+                clearDraft();
                 closeWindow(win, true);
-                messageBox({ title: 'Mail', icon: 'info', message: 'Your message has been sent. Thank you!' });
+                // 信飞到桌面右下角，被 Godzilla 吃掉（deskbunny.js）；没有动画时用消息框说明
+                feedBunny(icon32('mail'), r.left + r.width / 2, r.top + r.height / 2, 'Delivered to Levy. Yum!').then(function (shown) {
+                    if (!shown) messageBox({ title: 'HopMail', icon: 'info', message: 'Your letter has been sent. Thank you!' });
+                });
                 return;
             }
             complain(MAIL_ERRORS[result] || MAIL_ERRORS.failed, text);
         });
     }
 
-    // 至少让小信封飞完一趟再给结果
+    // 至少让兔子跳完一趟再给结果
     function post(letter) {
         return Promise.all([
             mailRequest({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(letter) }),
@@ -349,7 +555,7 @@ function createMail() {
         }
         // 太长：正文放进剪贴板，请访客自己粘贴
         Promise.resolve(navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(function () {
-            return messageBox({ title: 'Mail', icon: 'info', message: 'This message is too long to pass on, so it has been copied. Paste it into the e-mail that opens.' });
+            return messageBox({ title: 'HopMail', icon: 'info', message: 'This message is too long to pass on, so it has been copied. Paste it into the e-mail that opens.' });
         }).then(function () { openMailto(start); }).catch(function () {
             complain('This message is too long to pass on. Copy the text into your own e-mail.', text);
         });
@@ -371,22 +577,30 @@ function createMail() {
         if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
             event.preventDefault();
             send();
+        } else if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.target === text && !sending) {
+            const key = event.key.toLowerCase();
+            if (key === 'b') wrap('**', 'bold text');
+            else if (key === 'i') wrap('*', 'italic text');
+            else if (key === 'k') insertLink();
+            else return;
+            event.preventDefault();
         }
     });
 
-    subject.addEventListener('input', function () {
-        setWindowTitle(win, subject.value.trim() || 'New Message');
-    });
+    [from, subject, text].forEach(function (field) { field.addEventListener('input', changed); });
 
-    // 写了内容还没发就关窗口时先问一句
+    // 关窗口时存草稿，下次打开还在；存不了才先问一句
     win.beforeClose = function () {
-        if (!text.value.trim()) return true;
-        messageBox({ title: 'Mail', icon: 'warning', message: 'This message has not been sent. Close it anyway?', buttons: ['Yes', 'No'] })
+        if (sending) return false;
+        saveDraft();
+        if (draftSaved || !text.value.trim()) return true;
+        messageBox({ title: 'HopMail', icon: 'warning', message: 'This letter has not been sent. Close it anyway?', buttons: ['Yes', 'No'] })
             .then(function (answer) { if (answer === 'Yes') closeWindow(win, true); });
         return false;
     };
 
+    restoreDraft();
     openWindow(win);
-    if (!isMobile) from.focus(); // 手机上不自动弹出键盘
+    if (!isMobile) (text.value ? text : from).focus(); // 手机上不自动弹出键盘
     return win;
 }

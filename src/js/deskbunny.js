@@ -2,6 +2,10 @@
 // 悬停：竖耳朵探头、说话、冒爱心；点击：缩一下再弹出来；右键：Win98 菜单。
 // 精灵图 res/img/desk-bunny.png 由她的照片生成：6 帧 × 80px，按 1:1 显示；帧由 data-frame 切换（样式见 index.css）。
 
+// 让桌面上的兔子吃掉一样东西：图片从 (x, y) 飞到她嘴边，被一点点吃进去，再说一句 text。
+// 返回 Promise<boolean>：没有演（兔子不在或访客要求减少动画）时为 false，由调用方另行提示。
+let feedBunny = function () { return Promise.resolve(false); };
+
 (function () {
     const desk = document.getElementById('DeskBackground');
     if (!desk) return;
@@ -52,7 +56,7 @@
         })();
     }
 
-    function say(text) {
+    function say(text, duration) {
         if (!text) {
             let n;
             do { n = Math.floor(Math.random() * LINES.length); } while (n === lastLine && LINES.length > 1);
@@ -62,7 +66,7 @@
         balloon.textContent = text;
         balloon.hidden = false;
         clearTimeout(balloonTimer);
-        balloonTimer = setTimeout(function () { balloon.hidden = true; }, 2600);
+        balloonTimer = setTimeout(function () { balloon.hidden = true; }, duration || 2600);
     }
 
     function heart(delay) {
@@ -106,6 +110,79 @@
             say(text || '我爱吃草草');
             heart(0); heart(180); heart(360);
         }, 160);
+    }
+
+    // 嘴在精灵图里的位置（像素）
+    const MOUTH = { x: 45, y: 50 };
+
+    feedBunny = function (src, x, y, text) {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm || !document.body.animate || !pet.offsetWidth) return Promise.resolve(false);
+        busy = true;
+        show('alert');
+        const food = createEl('img', 'desk-bunny-food');
+        food.src = src;
+        food.alt = '';
+        document.body.appendChild(food);
+
+        function mouth() {
+            const r = pet.getBoundingClientRect();
+            return { x: r.left + MOUTH.x, y: r.top + MOUTH.y };
+        }
+
+        // 飞：沿抛物线从窗口飞到嘴的正上方，起落都放慢
+        const FLY = 1100;
+        const EAT = 1300;
+        const SIZE = 32;
+        let start = null;
+        let crumbs = 0;
+        return new Promise(function (resolve) {
+            requestAnimationFrame(function frame(now) {
+                if (start === null) start = now;
+                const time = now - start;
+                const m = mouth();
+                const end = { x: m.x - SIZE / 2, y: m.y - SIZE + 4 };
+                if (time < FLY) {
+                    const p = time / FLY;
+                    const s = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                    const from = { x: x - SIZE / 2, y: y - SIZE / 2 };
+                    const top = Math.max(8, Math.min(from.y, end.y) - 130);
+                    const left = 1 - s;
+                    food.style.transform = 'translate('
+                        + (left * left * from.x + 2 * left * s * (from.x + end.x) / 2 + s * s * end.x) + 'px,'
+                        + (left * left * from.y + 2 * left * s * top + s * s * end.y) + 'px)';
+                } else if (time < FLY + EAT) {
+                    // 吃：信匀速往下送，低于嘴的部分裁掉；鼻子一动一动，掉点纸屑
+                    const p = (time - FLY) / EAT;
+                    const down = p * SIZE;
+                    show(Math.floor((time - FLY) / 110) % 2 ? 'nose' : 'idle');
+                    food.style.transform = 'translate(' + (end.x + Math.sin(time / 45) * 1.2) + 'px,' + (end.y + down) + 'px)';
+                    food.style.clipPath = 'inset(0 0 ' + down + 'px 0)';
+                    if (p * 9 > crumbs) { crumbs++; crumb(m); }
+                } else {
+                    food.remove();
+                    play([['happy', 1400]], function () { busy = false; rest(); });
+                    say(text, 5000);
+                    heart(0); heart(180); heart(360);
+                    resolve(true);
+                    return;
+                }
+                requestAnimationFrame(frame);
+            });
+        });
+    };
+
+    function crumb(m) {
+        const el = createEl('span', 'desk-bunny-crumb');
+        el.style.left = m.x + 'px';
+        el.style.top = m.y + 'px';
+        document.body.appendChild(el);
+        const side = (Math.random() - 0.5) * 44;
+        el.animate([
+            { transform: 'translate(0, 0)', opacity: 1 },
+            { transform: 'translate(' + side * 0.6 + 'px, -8px)', opacity: 1, offset: 0.35 },
+            { transform: 'translate(' + side + 'px, 34px)', opacity: 0 }
+        ], { duration: 620, easing: 'ease-in' }).onfinish = function () { el.remove(); };
     }
 
     pet.addEventListener('mouseenter', function () {

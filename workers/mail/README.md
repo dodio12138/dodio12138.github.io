@@ -1,6 +1,6 @@
-# 主页 Mail 窗口的收信程序
+# HopMail（兔信）的收信程序
 
-访客在主页的 Mail 窗口写信 → 这个 Cloudflare Worker 检查内容 → 发到 Levy 的邮箱。
+访客在主页的 HopMail 窗口写信 → 这个 Cloudflare Worker 检查内容 → 发到 Levy 的邮箱。
 收件地址是加密变量 `MAIL_TO`，不写进仓库。
 
 ## 第一次开通
@@ -47,5 +47,6 @@ npx wrangler deploy
 
 ## 改动
 
+- 邮件排版和信纸在 `letter.js`；正文格式在 `src/js/mail-format.js`，和主页预览共用，改了它也要重新部署这里。
 - 程序在 `index.js`，字数限制在 `LIMITS`，每分钟的频率在 `wrangler.jsonc` 的 `ratelimits`。`LIMITS` 要和 `src/js/mail.js` 的 `MAIL_MAX` 一致。
 - 本地测试：在这里建 `.dev.vars`（不要提交），写 `MAIL_TO=test@example.com`、`CHALLENGE_KEY=test` 和 `ALLOWED_ORIGINS=http://localhost:8000`，运行 `npx wrangler dev --local`。邮件只会写进本地文件，不会真的发出去。

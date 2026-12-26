@@ -15,7 +15,7 @@ The home page (`index.html`) is a Windows 95-style desktop built from these laye
 | Window manager: create/focus/min/max/close, drag, snap, window/taskbar menus, dialogs | `windows.css` | `window.js` |
 | Desktop icons: selection, rubber-band select, right-click, Arrange Icons, Properties | `index.css` | `desktop.js` |
 | Desktop pet: Godzilla the lionhead bunny peeking up in the bottom-right corner (sprite `res/img/desk-bunny.png`, made from her photo) | `index.css` | `deskbunny.js` |
-| Apps that open inside windows | `instagram.css`, `browser.css`, `apps.css` | `projects.js`, `notepad.js`, `meterminal.js`, `instagram.js`, `browser.js`, `github.js`, `itch.js`, `bilibili.js`, `mypc.js` (Levy's PC: System Properties with the real machine specs in `LEVY_PC`), `recyclebin.js` (Recycle Bin: `RECYCLE_ITEMS`), `mail.js` (Mail: visitors write to Levy) |
+| Apps that open inside windows | `instagram.css`, `browser.css`, `apps.css` | `projects.js`, `notepad.js`, `meterminal.js`, `instagram.js`, `browser.js`, `github.js`, `itch.js`, `bilibili.js`, `mypc.js` (Levy's PC: System Properties with the real machine specs in `LEVY_PC`), `recyclebin.js` (Recycle Bin: `RECYCLE_ITEMS`), `mail.js` (HopMail: visitors write to Levy; `mail-format.js` is its letter format) |
 | Find and Run dialogs (`findwin()`, `runDialog()`) | `apps.css` | `find.js` |
 | Screen saver (idle timer, `runScreenSaver()`; settings in Display Properties → Screen Saver) | `index.css` | `screensaver.js` |
 | Boot screen (once per tab session) and opt-in system sounds (`playSound()`, Start → Settings → Sounds; synthesized with Web Audio, no audio files) | `index.css`, `apps.css` | `startup.js` |
@@ -70,7 +70,7 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 
 ### Where things go: Programs, My Projects, Links
 
-- **Programs** (Start menu) holds only the apps built into this desktop, the ones that open a window here: Levy Browser, Notepad, Mail, MeTerminal, GitHub, itch.io, Bilibili, Instagram.
+- **Programs** (Start menu) holds only the apps built into this desktop, the ones that open a window here: Levy Browser, Notepad, HopMail, MeTerminal, GitHub, itch.io, Bilibili, Instagram.
 - **My Projects** holds every work Levy made, one entry per work whichever platform it is on, in category folders (`categories` in `projects.json`: Games; AI & Robotics; Apps = full applications to install or host yourself; Generators = one click makes a new thing; Tools = small browser tools; Websites; Archive). The My Projects window, the Start menu's My Projects submenus, and Levy Browser's home page and Favorites all show this same catalog.
 - **Links** holds places that are not works: the studio site, the blog, the FunPages collection, and Levy's social accounts (GitHub, itch.io, Bilibili and Instagram open the matching app; Dribbble, DeviantArt and Steam open in a new tab).
 - Each project in `projects.json` has `name`, `category`, optional `year`, `description`, `icon` (its own 16/32 icon name; without one it gets the icon of the place it opens), and its addresses: `url` (its own web page), `itch`, `github`. Double-click opens `url`, else `itch`, else `github`; the others show as "Available on". Do not link private repositories.
@@ -103,9 +103,9 @@ Keep everything plain HTML/CSS/JavaScript, dependency-free, with 4-space indenta
 - Secrets: `INSTAGRAM_TOKEN` (Instagram long-lived token, refreshed every run) and optional `GH_PAT` (fine-grained token with this repo's "Secrets: Read and write", used to save the refreshed token). Never print or commit tokens; all Instagram requests go through `instagramGet`, which strips the token from error messages.
 - GitHub disables scheduled workflows after 60 days without repository activity; re-enable it from the Actions tab if that happens.
 
-### Mail
+### HopMail
 
-The Mail window posts to the Cloudflare Worker in `workers/mail/` (`https://letters.levyflight.uk/`), which checks the message and e-mails it to Levy. Before sending, the visitor clicks the bunny among six pictures and the browser does about a second of hashing (`mail-worker.js`); the Worker accepts each challenge once and caps mails per visitor and per day. It is deployed separately with `npx wrangler deploy`; pushing this repository does not update it. The address it delivers to is the Worker secret `MAIL_TO`: never write it in the repository or the page. The My E-mail button opens a filled-in `mailto:` in the visitor's own mail program, addressed to the public address in `MAIL_ADDRESS`. Setup and local testing: `workers/mail/README.md`.
+HopMail (兔信, a Hotmail joke: the bunny delivers) posts to the Cloudflare Worker in `workers/mail/` (`https://letters.levyflight.uk/`), which checks the message and e-mails it to Levy. Before sending, the visitor clicks the bunny among six pictures and the browser does about a second of hashing (`mail-worker.js`); the Worker accepts each challenge once and caps mails per visitor and per day. `src/js/mail-format.js` (bold, italic, links, lists, quotes) is imported by the Worker too, so the preview and the delivered e-mail match: after changing it, redeploy the Worker. Drafts stay in the visitor's `localStorage`. After sending, `feedBunny()` in `deskbunny.js` makes the desktop bunny eat the letter. It is deployed separately with `npx wrangler deploy`; pushing this repository does not update it. The address it delivers to is the Worker secret `MAIL_TO`: never write it in the repository or the page. The My E-mail button opens a filled-in `mailto:` in the visitor's own mail program, addressed to the public address in `MAIL_ADDRESS`. Setup and local testing: `workers/mail/README.md`.
 
 ### My status
 
