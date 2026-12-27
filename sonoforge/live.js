@@ -8,6 +8,7 @@ const sound = (doc) => JSON.stringify({ ...doc, ui: 0, nodes: doc.nodes.map((n) 
 const sameSound = (a, b) => sound(a) === sound(b);
 
 function pushLive() {
+  stashEdits();
   const id = state.current.id, doc = state.doc;
   api("/api/live", { id, doc, seen: live.seen }).catch(() => {});   // a stale answer: the change is arriving below
   if (live.note && (live.note.id !== id || !sameSound(live.note.after, doc))) hideAiNote();

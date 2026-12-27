@@ -1505,6 +1505,8 @@ async function saveProject() {
     if (res.diagnostics) showDiagnostics(res.diagnostics);
     return;
   }
+  delete describe.edited[state.current.id];      // it is in the project now; the source goes back to what it was
+  state.doc = clone(state.baseDoc);
   await loadPresets(res.id);
   $("#save-result").textContent = t("Saved as {id}", { id: res.id });
 }

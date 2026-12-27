@@ -153,6 +153,7 @@ input[type=range]:disabled { cursor: default; opacity: 0.45; }
 .composer-row { display: flex; align-items: center; gap: var(--s3); min-height: var(--h-s); margin-top: var(--s1); }
 #ask-note { font-variant-numeric: tabular-nums; }
 .target { display: flex; gap: var(--s3); flex: none; }
+#edited { display: flex; align-items: center; gap: var(--s3); }
 .target button, .link { height: var(--h-s); padding: 0; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
 .target button:hover, .link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .target button[aria-pressed=true] { color: var(--text); font-weight: 600; }

@@ -19,7 +19,7 @@ const describe = {
   startedOn: null,      // what was open when the run started: only then may the result open itself
   pollTimer: null,
   notes: {},            // version id -> words typed before giving a verdict
-  edited: {},           // version id -> document changed by hand, kept while switching versions
+  edited: {},           // sound id -> its document with unsaved changes, kept until saved or put back
 };
 
 const versionId = (sound, v) => `described:${sound}:${v}`;
@@ -74,9 +74,11 @@ function buildDescribedList(list) {
 // ================================================================ hand edits
 function stashEdits() {
   const p = state.current;
-  if (!p || !p.sound || !state.doc) return;
-  if (JSON.stringify(state.doc) === JSON.stringify(state.baseDoc)) delete describe.edited[p.id];
-  else describe.edited[p.id] = clone(state.doc);
+  if (!p || !state.doc) return;
+  if (isEdited()) describe.edited[p.id] = clone(state.doc);
+  else delete describe.edited[p.id];
+  $("#edited").hidden = !isEdited();
+  try { localStorage.setItem("sonoforge.edited", JSON.stringify(describe.edited)); } catch (e) { /* no room or a private window: kept until the page is closed */ }
 }
 
 // ================================================================ the current sound: versions and verdict
@@ -176,7 +178,7 @@ function say(message) {
 }
 
 function isEdited() {
-  return !!state.baseDoc && JSON.stringify(state.doc) !== JSON.stringify(state.baseDoc);
+  return !!state.baseDoc && !sameSound(state.doc, state.baseDoc);
 }
 
 let rateTimer = null;
@@ -303,7 +305,14 @@ async function send() {
 
 // ================================================================ wiring
 function initDescribe() {
-  try { describe.draft = localStorage.getItem("sonoforge.prompt") || ""; } catch (e) { /* private window */ }
+  try {
+    describe.draft = localStorage.getItem("sonoforge.prompt") || "";
+    describe.edited = JSON.parse(localStorage.getItem("sonoforge.edited") || "{}");
+  } catch (e) { /* private window */ }
+  $("#btn-original").addEventListener("click", () => {
+    mutate(() => { state.doc = clone(state.baseDoc); ensureLayout(); }, { play: $("#autoplay").checked, delay: 0 });
+    $("#seed").value = state.doc.seed;
+  });
   $("#ask").addEventListener("input", () => {
     describe.message = "";
     if (revising()) { describe.notes[state.current.id] = $("#ask").value; saveRating(600); } else setDraft($("#ask").value);

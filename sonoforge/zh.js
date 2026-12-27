@@ -672,4 +672,6 @@ const ZH = {
   "Settings file": "配置文件",
   "Send this to your agent once, start a new conversation, then press Connect": "把这段话发给你的 agent，只需一次；新开一个对话，再点“连接”",
   "Send this to your agent once, then start a new conversation": "把这段话发给你的 agent，只需一次，再新开一个对话",
+  "Changed, not saved": "改过，还没保存",
+  "Back to the original": "恢复原样",
 };

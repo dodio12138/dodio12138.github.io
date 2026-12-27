@@ -39,25 +39,27 @@ VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 HOW = """SonoForge computes sounds from physical quantities; there are no samples. You and the user share the sound that is open in the SonoForge web page.
 You cannot hear it. `look` gives you measurements, a spectrogram and what the listener said; only the listener decides whether it sounds right, so never claim that it does.
 Work from the event: what touches what, how hard, how often, where it is heard. Find the source that causes the complaint, change that, compare the measurements, then ask the user to listen.
-Use `change` for a few values. Use `guide` and `create` for a new sound, or when sources have to be added, removed or timed differently."""
+Use `change` for a few values. Use `guide` and `create` for a new sound, or when sources have to be added, removed or timed differently.
+Measurements marked PROBLEM or NOTE are advice for a sound you are making; in a finished preset leave them alone unless the user minds.
+Unsaved changes stay with their sound when another is opened, in this browser. "Save project" in the page keeps them for good; say so when the user is satisfied."""
 
 WHY = {"type": "string", "description": "One short sentence for the user, in their language: what was wrong and what this does about it"}
 TOOLS = [
-    {"name": "look", "description": "The sound open in the Studio: nodes, parameters, trigger times, measurements, spectrogram, the listener's verdict and words.",
-     "inputSchema": {"type": "object", "properties": {}}, "annotations": {"readOnlyHint": True}},
+    {"name": "look", "description": "The sound open in the page: nodes, parameters, trigger times, curves, measurements, spectrogram, the listener's verdict and words. With an id: another sound, for reference, without opening it.",
+     "inputSchema": {"type": "object", "properties": {"id": {"type": "string", "description": "An id from `sounds`; leave out for the open one"}}}, "annotations": {"readOnlyHint": True}},
     {"name": "change", "description": "Change values in the open sound. Checked by the engine first: if it refuses, nothing changes. The page plays the result and the user can undo it. "
      "Returns the measurements before and after.",
      "inputSchema": {"type": "object", "required": ["changes", "why"], "properties": {"why": WHY, "changes": {
-         "type": "object", "description": 'Keys: "node.parameter", "node.at_s" (list of trigger times in seconds), "node.enabled", "macro.name", "seed". '
+         "type": "object", "description": 'Keys: "node.parameter", "node.at_s" (list of trigger times in seconds), "node.enabled", "macro.name", "seed". A parameter that follows a curve takes the whole curve, [[seconds, value], ...]. '
                                           'Example: {"hit.contact_ms": 0.2, "hit.at_s": [0, 0.35]}'}}}},
     {"name": "sounds", "description": "Every sound that can be opened: the described ones with the listener's verdicts, and the presets.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": {"readOnlyHint": True}},
-    {"name": "open", "description": "Open a sound in the Studio, also in the user's page. Values changed by hand and not saved are left behind, so say so first.",
+    {"name": "open", "description": "Open a sound in the user's page. Unsaved changes of the one that was open are kept with it. To look something up, use `look` with an id instead.",
      "inputSchema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "An id from `sounds`"}}}},
-    {"name": "guide", "description": "The design sheet format and the nodes with their parameters, units and ranges. Read it before `create`.",
-     "inputSchema": {"type": "object", "properties": {"nodes": {"type": "array", "items": {"type": "string"}, "description": "Only these node types, in full"}}},
+    {"name": "guide", "description": "The design sheet format, an example and the list of nodes; with nodes, their parameters, units and ranges. Read both before `create`.",
+     "inputSchema": {"type": "object", "properties": {"nodes": {"type": "array", "items": {"type": "string"}, "description": "Full names such as sf.physics.impact: their parameters"}}},
      "annotations": {"readOnlyHint": True}},
-    {"name": "create", "description": "Make a sound from a design sheet: sources are rendered alone, balanced to their level_db and mixed. It becomes a new version in the Studio and opens in the user's page; nothing is overwritten.",
+    {"name": "create", "description": "Make a sound from a design sheet: sources are rendered alone, balanced to their level_db and mixed. It becomes a new version and opens in the user's page; nothing is overwritten, and unsaved changes of the sound that was open stay with it.",
      "inputSchema": {"type": "object", "required": ["sheet", "why"], "properties": {"why": WHY, "sheet": {"type": "object"}, "revises": {
          "type": "string", "description": "Id of the described version this improves on, e.g. described:20261226-110002:2. Leave out for a new sound"}}}},
 ]
@@ -258,7 +260,9 @@ def call(name: str, a: dict) -> dict:
     try:
         if name == "guide":
             return fetch(STUDIO + "/api/live/guide?" + urllib.parse.urlencode([("node", n) for n in a.get("nodes") or []]))
-        return fetch(f"{STUDIO}/api/live/{name}", None if name in ("look", "sounds") else a)
+        if name in ("look", "sounds"):
+            return fetch(f"{STUDIO}/api/live/{name}" + ("?" + urllib.parse.urlencode({"id": a["id"]}) if a.get("id") else ""))
+        return fetch(f"{STUDIO}/api/live/{name}", a)
     except OSError:
         raise RuntimeError(f"No SonoForge page is connected. Ask the user to open {PAGE} and press \"Connect an AI\", "
                            f"or to start the Studio on this computer (python3 tools/studio/server.py), then try again.") from None

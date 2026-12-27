@@ -20,7 +20,7 @@ const request = () => {
   const extra = online ? (usual() ? "" : `SONOFORGE_ORIGINS=${location.origin}`) : elsewhere() ? `SONOFORGE_STUDIO=${location.origin}` : "";
   return `Add an MCP server named "sonoforge" for all my projects. ${online
     ? `Download ${new URL("mcp.py", location.href)} to ${FILE} and register it as a stdio server that runs: python3 followed by the full path of that file.`
-    : `Register it as a stdio server that runs: python3 ${quoted(setup.path)}`}${extra ? ` Give it the environment variable ${extra}.` : online ? "" : "."} Then tell me to start a new conversation.`;
+    : `Register it as a stdio server that runs: python3 ${quoted(setup.path)}`}${extra ? ` Give it the environment variable ${extra}.` : online ? "" : "."} Then tell me to start a new conversation${online ? ", open the SonoForge page and press Connect" : ""}.`;
 };
 
 // The name goes before -e: that option takes every word up to the next one.

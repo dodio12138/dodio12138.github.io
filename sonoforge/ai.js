@@ -19,7 +19,8 @@ const engineForAI = {
   render: async (doc) => {
     const r = await askEngine({ cmd: "render", doc, depth: "32f" });
     const bad = (r.diagnostics || []).filter((d) => d.severity === "error");
-    if (!r.ok) throw new Error("the engine refuses this: " + bad.slice(0, 6).map((d) => `${d.field_path || d.node_id || ""} ${d.message}`).join("; "));
+    if (!r.ok) throw new Error(("the engine refuses this: " + bad.slice(0, 6).map((d) => `${d.field_path || d.node_id || ""} ${d.message}`).join("; "))
+      .replace(/nodes\[(\d+)\]\.parameters\./g, (m, i) => (doc.nodes[i] ? `${doc.nodes[i].id}.` : m)));     // the engine counts nodes; people know them by id
     return channelsOf(r.wav);
   },
 };
@@ -77,11 +78,22 @@ async function measure(doc) {
 // ---------------------------------------------------------------- the open sound
 const timesOf = (doc, id) => (doc.events || []).filter((e) => e.target.node === id).map((e) => +(e.frame / doc.audio.sample_rate).toFixed(4));
 
+const targetOf = (x) => `${x.target.node}.${x.target.parameter}`;
+const curvesOf = (doc) => Object.fromEntries((doc.automation || []).map((a) => [targetOf(a), { between_points: a.interpolation || "linear",
+  points: a.points.map((p) => [+(p.frame / doc.audio.sample_rate).toFixed(4), p.value]) }]));
+
+// An error that says what to write instead
+function suggest(wrong, known, what) {
+  const pairs = (s) => new Set(Array.from({ length: Math.max(0, s.length - 1) }, (_, i) => s.slice(i, i + 2)));
+  const a = pairs(String(wrong)), near = [...known].map((k) => { const b = pairs(k); return [k, (2 * [...a].filter((x) => b.has(x)).length) / (a.size + b.size || 1)]; })
+    .filter(([k, v]) => v > 0.45 || (String(wrong).length > 2 && k.includes(wrong))).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([k]) => k);
+  return near.length ? `${what}; did you mean ${near.join(", ")}` : what;
+}
+
 // Parameters whose own value has no effect, and what sets them instead
 function drivenBy(doc) {
-  const name = (x) => `${x.target.node}.${x.target.parameter}`;
-  return Object.fromEntries([...(doc.bindings || []).map((b) => [name(b), `macro.${String(b.source).replace("macros.", "")}`]),
-    ...(doc.automation || []).map((a) => [name(a), "a curve over time"])]);
+  return Object.fromEntries([...(doc.bindings || []).map((b) => [targetOf(b), `macro.${String(b.source).replace("macros.", "")}`]),
+    ...(doc.automation || []).map((a) => [targetOf(a), "a curve over time"])]);
 }
 
 function setValues(doc, changes, types) {
@@ -98,7 +110,7 @@ function setValues(doc, changes, types) {
       if (macro === undefined || !number(value)) refuse(`no macro '${param}', or its value is not a number`);
       if (macro !== null && typeof macro === "object") [old, macro.value] = [macro.value, value];
       else [old, doc.macros[param]] = [macro, value];
-    } else if (!nodes[owner]) refuse(`no node '${owner}'; there are: ${Object.keys(nodes).join(", ")}`);
+    } else if (!nodes[owner]) refuse(`no node '${owner}'; there are: ${Object.keys(nodes).join(", ")}, and macro.<name>, seed`);
     else if (param === "enabled") {
       if (typeof value !== "boolean") refuse(`${key} must be true or false`);
       [old, nodes[owner].enabled] = [nodes[owner].enabled !== false, value];
@@ -110,8 +122,21 @@ function setValues(doc, changes, types) {
         .sort((a, b) => a.frame - b.frame).map((e, k) => ({ ...e, event_id: k + 1 }));
     } else {
       const known = Object.fromEntries((types[nodes[owner].type]?.parameters || []).map((p) => [p.id, p]));
-      if (!known[param]) refuse(`${nodes[owner].type} has no parameter '${param}'; it has: ${Object.keys(known).join(", ")}`);
-      if (driven[key]) refuse(`${key} is set by ${driven[key]}${driven[key].startsWith("macro.") ? ", change that instead" : ""}`);
+      if (!known[param]) refuse(suggest(param, Object.keys(known), `${owner} (${nodes[owner].type}) has no parameter '${param}'`) + ". `guide` with this node type lists them all");
+      if (driven[key]?.startsWith("macro.")) refuse(`${key} is set by ${driven[key]}, change that instead`);
+      if (driven[key]) {
+        if (!Array.isArray(value) || !value.length || !value.every((p) => Array.isArray(p) && p.length === 2 && p.every(number) && p[0] >= 0)) {
+          refuse(`${key} follows a curve (a trigger time with a velocity makes one too). Give the whole curve: [[seconds, value], ...]; \`look\` shows it under curves`);
+        }
+        const before = curvesOf(doc)[key].points, frames = [];
+        for (const [t, v] of [...value].sort((a, b) => a[0] - b[0])) {
+          const frame = Math.round(t * doc.audio.sample_rate);
+          frames.push({ frame: frames.length ? Math.max(frame, frames.at(-1).frame + 1) : frame, value: v });
+        }
+        doc.automation.find((a) => targetOf(a) === key).points = frames;
+        if (JSON.stringify(before) !== JSON.stringify(value)) lines.push(`${key} ${JSON.stringify(before)} → ${JSON.stringify(value)}`);
+        continue;
+      }
       if (!number(value) && !["string", "boolean"].includes(typeof value)) refuse(`${key}: bad value`);
       const params = (nodes[owner].parameters ||= {});
       [old, params[param]] = [params[param] ?? known[param].default, value];
@@ -135,15 +160,20 @@ const TOOLS_HERE = {
       projects: presets.map((p) => ({ id: p.id, description: p.description })) };
   },
 
-  async look() {
-    const doc = state.doc, id = state.current.id, { notes, png } = await measure(doc), v = versionOf(state.current);
+  // the open sound, or another one without opening it
+  async look({ id: other } = {}) {
+    const p = other ? state.presets.find((x) => x.id === other) : state.current;
+    if (!p) throw new Error(suggest(other, state.presets.map((x) => x.id), `no such sound: ${other}`) + ". `sounds` lists them all");
+    const id = p.id, open = id === state.current.id;
+    const doc = open ? state.doc : describe.edited[id] || await api(p.sound ? `/api/described/document?id=${encodeURIComponent(p.sound)}&v=${p.version}` : `/api/document?id=${encodeURIComponent(id)}`);
+    const { notes, png } = await measure(doc), v = versionOf(p);
     const nodes = Object.fromEntries(doc.nodes.map((n) => [n.id, { type: n.type, parameters: n.parameters || {}, ...(n.enabled === false ? { enabled: false } : {}),
       ...(timesOf(doc, n.id).length ? { at_s: timesOf(doc, n.id) } : {}) }]));
-    return { id, name: doc.name, description: (doc.metadata || {}).description || "", nodes,
+    return { id, open, unsaved_changes: open ? isEdited() : !!describe.edited[id], name: doc.name, description: (doc.metadata || {}).description || "", nodes,
       connections: (doc.connections || []).map((c) => `${c.from.node}.${c.from.port} -> ${c.to.node}.${c.to.port}`),
       macros: Object.fromEntries(Object.entries(doc.macros || {}).map(([k, m]) => [k, m !== null && typeof m === "object" ? m.value : m])),
-      driven: drivenBy(doc), seed: doc.seed, measured: notes,
-      ...(v ? { listener: v.rating ? { verdict: v.rating.verdict, said: said(v.rating) } : "not rated yet", design_sheet: made().find((s) => s.id === state.current.sound)?.versions.find((x) => x.v === v.v)?.sheet } : {}),
+      driven: drivenBy(doc), curves: curvesOf(doc), seed: doc.seed, measured: notes,
+      ...(v ? { listener: v.rating ? { verdict: v.rating.verdict, said: said(v.rating) } : "not rated yet", design_sheet: made().find((s) => s.id === p.sound)?.versions.find((x) => x.v === v.v)?.sheet } : {}),
       picture_png: png };
   },
 
@@ -158,7 +188,7 @@ const TOOLS_HERE = {
   },
 
   async open({ id }) {
-    if (!state.presets.some((p) => p.id === id)) throw new Error(`no such sound: ${id}`);
+    if (!state.presets.some((p) => p.id === id)) throw new Error(suggest(id, state.presets.map((p) => p.id), `no such sound: ${id}`) + ". `sounds` lists them all");
     await selectPreset(id, { play: $("#autoplay").checked });
     return TOOLS_HERE.look();
   },
@@ -179,7 +209,7 @@ const TOOLS_HERE = {
 
   async guide({ nodes }) {
     const guide = await file("guide.json"), unknown = (nodes || []).filter((n) => !guide.nodes[n]);
-    if (unknown.length) throw new Error(`no such node: ${unknown.join(", ")}`);
+    if (unknown.length) throw new Error(unknown.map((n) => suggest(n, Object.keys(guide.nodes), `no such node: ${n}`)).join("; "));
     return { text: nodes?.length ? nodes.map((n) => guide.nodes[n]).join("\n") : guide.all };
   },
 };

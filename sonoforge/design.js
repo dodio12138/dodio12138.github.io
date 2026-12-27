@@ -215,6 +215,7 @@ const Design = (() => {
     const size = 8192, x = m.length < size ? Float64Array.from({ length: size }, (_, i) => m[i] ?? 0) : m, q = new Float64Array(size / 2 + 1);
     for (const p of spectra(x, size, size / 2, { flat: true })) p.forEach((v, k) => { q[k] += v; });
     let all = 0;
+    const raw = q.slice();
     const freq = (k) => (k * SR) / size;
     q.forEach((v, k) => {
       const f = freq(k), a = (12194 ** 2 * f ** 4) / ((f ** 2 + 20.6 ** 2) * Math.sqrt((f ** 2 + 107.7 ** 2) * (f ** 2 + 737.9 ** 2)) * (f ** 2 + 12194 ** 2) + 1e-9) / 0.7943;
@@ -224,6 +225,10 @@ const Design = (() => {
     const share = (a, b) => 10 * Math.log10(q.reduce((s, v, k) => (freq(k) >= a && freq(k) < b ? s + v : s), 0) / all + 1e-9);
     out.push("what the ear gets (A-weighted, dB of the whole): " + [["<250 Hz", 0, 250], ["250-1k", 250, 1000], ["1-2.5k", 1000, 2500], ["2.5-6k", 2500, 6000], [">6k", 6000, 24000]]
       .map(([n, a, b]) => `${n} ${signed(share(a, b))}`).join(", "));
+    let plain = 0;
+    const low = [0, 0, 0, 0];
+    raw.forEach((v, k) => { plain += v; low[freq(k) < 60 ? 0 : freq(k) < 120 ? 1 : freq(k) < 250 ? 2 : 3] += freq(k) < 24000 ? v : 0; });
+    out.push("weight, unweighted energy (dB of the whole): " + ["<60 Hz", "60-120", "120-250", ">250"].map((n, i) => `${n} ${signed(10 * Math.log10(low[i] / plain + 1e-9))}`).join(", "));
     const flat = noisiness(m);
     out.push(`treble noisiness ${flat.toFixed(2)}` + (flat < 0.1 ? " (below 0.10: the treble is a few steady lines; 22 rated versions: 'too shrill' ones had a median of 0.05, "
       + "liked ones 0.16. Fine for things that really whistle, creak or ring)" : ""));
