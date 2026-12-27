@@ -114,6 +114,17 @@
             "itch": "https://xarce.itch.io/damjam"
         },
         {
+            "name": "SonoForge",
+            "category": "ai",
+            "tags": ["AI", "Generator"],
+            "year": 2026,
+            "released": "2026-12-26",
+            "description": "Describe a sound and an AI sets the physical quantities, then the engine computes it. No samples, every part can be changed.",
+            "url": "https://dodio12138.github.io/sonoforge/",
+            "cover": "res/img/projects/sonoforge.jpg",
+            "github": "https://github.com/dodio12138/SonoForge"
+        },
+        {
             "name": "Loki",
             "category": "ai",
             "tags": ["AI"],
