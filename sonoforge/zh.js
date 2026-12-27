@@ -640,7 +640,7 @@ const ZH = {
   "There is already a project with this name": "已经有同名的工程了",
   "This browser does not let the page store anything": "这个浏览器不让网页保存东西",
   "The engine could not be loaded": "引擎没有加载成功",
-  "Run it in a terminal, start a new conversation, then press Connect": "在终端运行，新开一个对话，再点“连接”",
+  "Run once in a terminal, start a new conversation, then press Connect": "在终端运行一次就行，新开一个对话，再点“连接”",
   "Connect": "连接",
   "Disconnect": "断开",
   "AI connected": "AI 已连接",

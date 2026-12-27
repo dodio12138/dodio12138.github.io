@@ -12,7 +12,7 @@ const FILE = "~/.sonoforge-mcp.py";
 const download = () => `curl -fsSo ${FILE} ${new URL("mcp.py", location.href)}`;
 const usual = () => location.origin === "https://dodio12138.github.io" || /^http:\/\/(localhost|127\.0\.0\.1):/.test(location.origin);
 const origins = (flag) => (usual() ? "" : `${flag} SONOFORGE_ORIGINS=${location.origin} `);
-const RUN = online ? t("Run it in a terminal, start a new conversation, then press Connect") : t("Run it in a terminal, then start a new conversation");
+const RUN = online ? t("Run once in a terminal, start a new conversation, then press Connect") : t("Run it in a terminal, then start a new conversation");
 
 // The name goes before -e: that option takes every word up to the next one.
 const AGENTS = {
