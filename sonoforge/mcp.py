@@ -51,6 +51,7 @@ TOOLS = [
      "Returns the measurements before and after.",
      "inputSchema": {"type": "object", "required": ["changes", "why"], "properties": {"why": WHY, "changes": {
          "type": "object", "description": 'Keys: "node.parameter", "node.at_s" (list of trigger times in seconds), "node.enabled", "macro.name", "seed". A parameter that follows a curve takes the whole curve, [[seconds, value], ...]. '
+                                          'A parameter listed under driven is set by its macro: change "macro.name". `look` shows under macros what each one sets (sets) at a few of its values (at). '
                                           'Example: {"hit.contact_ms": 0.2, "hit.at_s": [0, 0.35]}'}}}},
     {"name": "sounds", "description": "Every sound that can be opened: the described ones with the listener's verdicts, and the presets.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": {"readOnlyHint": True}},

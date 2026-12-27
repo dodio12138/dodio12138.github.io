@@ -96,6 +96,101 @@ function drivenBy(doc) {
     ...(doc.automation || []).map((a) => [targetOf(a), "a curve over time"])]);
 }
 
+// Four digits are enough to read
+const short = (v) => (typeof v === "number" ? +v.toPrecision(4) : v);
+
+// What a binding sets when its macro is at v: the same sums as the engine's validator.cpp
+function bound(transform, v) {
+  const t = transform || {}, kind = t.kind || "linear", x = typeof v === "string" ? 0 : Number(v), low = t.minimum ?? null, high = t.maximum ?? null;
+  if (kind === "lookup") return (Array.isArray(t.table) ? (Number.isInteger(v) ? t.table[v] : null) : (t.table || {})[String(v)]) ?? null;
+  if (kind === "exponential") return low > 0 && high > 0 ? low * (high / low) ** Math.min(1, Math.max(0, x)) : null;
+  if (kind === "piecewise") {
+    const points = t.points || [];
+    if (!points.length || x <= points[0][0]) return points.length ? points[0][1] : null;
+    for (let i = 1; i < points.length; i++) {
+      const [ax, ay] = points[i - 1], [bx, by] = points[i], u = (x - ax) / (bx - ax);
+      if (x < bx) return t.interpolation === "log" ? ay * (by / ay) ** u : ay + (by - ay) * u;
+    }
+    return points.at(-1)[1];
+  }
+  let y = (t.scale ?? 1) * x + (t.offset ?? 0);
+  if (kind === "clamped_linear") {
+    if (low !== null) y = Math.max(low, y);
+    if (high !== null) y = Math.min(high, y);
+  }
+  return y;
+}
+
+// The engine rounds what a binding gives and keeps it inside the parameter's own range
+function fit(spec, v) {
+  if (!spec || typeof v !== "number") return v;
+  const names = spec.enum_values || [];
+  if (spec.type === "bool") return v >= 0.5;
+  if (["int", "enum", "seed"].includes(spec.type)) v = Math.sign(v) * Math.floor(Math.abs(v) + 0.5);
+  if (spec.type === "enum") return names[Math.min(names.length - 1, Math.max(0, v))];
+  return short(Math.min(spec.maximum ?? Infinity, Math.max(spec.minimum ?? -Infinity, v)));
+}
+const isMacro = (m) => m !== null && typeof m === "object";
+
+// Where to show what a macro does: its choices, or both ends and the middle
+function macroPlaces(m) {
+  if (!isMacro(m)) return [];
+  if (m.type === "enum") return [...(m.options || [])];
+  if (m.type === "bool") return [false, true];
+  if (m.stops?.length) return m.stops.map((s) => s.value);
+  if (m.minimum == null || m.maximum == null) return [];
+  const middle = (m.minimum + m.maximum) / 2;
+  return [m.minimum, m.type === "int" ? Math.floor(middle) : short(middle), m.maximum];
+}
+
+// [parameter, macro, what the parameter becomes for a macro value] wherever a macro has the last word
+function bindingsOf(doc, types) {
+  const driven = drivenBy(doc), specOf = (t) => types[doc.nodes.find((n) => n.id === t.node)?.type]?.parameters.find((p) => p.id === t.parameter);
+  return (doc.bindings || []).map((b) => [targetOf(b), String(b.source).replace("macros.", ""), (v) => fit(specOf(b.target), bound(b.transform, v))])
+    .filter(([key, macro]) => driven[key] === `macro.${macro}` && macro in (doc.macros || {}));
+}
+const setByMacros = (doc, types) => Object.fromEntries(bindingsOf(doc, types).map(([key, macro, gives]) => {
+  const m = doc.macros[macro];
+  return [key, gives(isMacro(m) ? m.value : m)];
+}));
+
+// Each macro's value, and what it sets its parameters to at a few places
+function macrosOf(doc, types) {
+  return Object.fromEntries(Object.entries(doc.macros || {}).map(([name, m]) => {
+    const out = { value: isMacro(m) ? m.value : m }, places = macroPlaces(m);
+    for (const k of ["label", "variation"]) if (m?.[k]) out[k] = m[k];
+    if (places.length) {
+      out.at = places;
+      if (m.stops?.length) out.at_means = m.stops.map((s) => s.label);
+      out.sets = Object.fromEntries(bindingsOf(doc, types).filter(([, macro]) => macro === name).map(([key, , gives]) => [key, places.map(gives)]));
+    }
+    return [name, out];
+  }));
+}
+
+function setMacro(doc, name, value, refuse) {
+  const macros = doc.macros || {}, names = Object.keys(macros), number = typeof value === "number" && Number.isFinite(value);
+  if (!names.includes(name)) refuse(suggest(name, names, `no macro '${name}'`) + (names.length ? `. There are: ${names.join(", ")}` : ". This sound has none"));
+  const m = macros[name];
+  if (!isMacro(m)) {
+    if (!number) refuse(`macro.${name} must be a number`);
+    macros[name] = value;
+    return m;
+  }
+  const low = m.minimum ?? null, high = m.maximum ?? null;
+  let ok, want;
+  if (m.type === "enum") [ok, want] = [(m.options || []).includes(value), `one of ${(m.options || []).join(", ")}`];
+  else if (m.type === "bool") [ok, want] = [typeof value === "boolean", "true or false"];
+  else {
+    ok = number && (m.type !== "int" || Number.isInteger(value)) && (low === null || value >= low) && (high === null || value <= high);
+    want = (m.type === "int" ? "a whole number" : "a number") + (low !== null && high !== null ? ` from ${short(low)} to ${short(high)}` : "");
+  }
+  if (!ok) refuse(`macro.${name} must be ${want}`);
+  const old = m.value;
+  m.value = value;
+  return old;
+}
+
 function setValues(doc, changes, types) {
   const nodes = Object.fromEntries(doc.nodes.map((n) => [n.id, n])), driven = drivenBy(doc), lines = [];
   const refuse = (message) => { throw new Error(message); }, number = (v) => typeof v === "number" && Number.isFinite(v);
@@ -106,10 +201,7 @@ function setValues(doc, changes, types) {
       if (!Number.isInteger(value) || value < 0) refuse("seed must be a whole number, 0 or more");
       [old, doc.seed] = [doc.seed, value];
     } else if (owner === "macro") {
-      const macro = (doc.macros || {})[param];
-      if (macro === undefined || !number(value)) refuse(`no macro '${param}', or its value is not a number`);
-      if (macro !== null && typeof macro === "object") [old, macro.value] = [macro.value, value];
-      else [old, doc.macros[param]] = [macro, value];
+      old = setMacro(doc, param, value, refuse);
     } else if (!nodes[owner]) refuse(`no node '${owner}'; there are: ${Object.keys(nodes).join(", ")}, and macro.<name>, seed`);
     else if (param === "enabled") {
       if (typeof value !== "boolean") refuse(`${key} must be true or false`);
@@ -123,7 +215,10 @@ function setValues(doc, changes, types) {
     } else {
       const known = Object.fromEntries((types[nodes[owner].type]?.parameters || []).map((p) => [p.id, p]));
       if (!known[param]) refuse(suggest(param, Object.keys(known), `${owner} (${nodes[owner].type}) has no parameter '${param}'`) + ". `guide` with this node type lists them all");
-      if (driven[key]?.startsWith("macro.")) refuse(`${key} is set by ${driven[key]}, change that instead`);
+      if (driven[key]?.startsWith("macro.")) {
+        const m = macrosOf(doc, types)[driven[key].slice(6)];
+        refuse(`${key} is set by ${driven[key]}, change that instead${m?.sets?.[key] ? `: at ${JSON.stringify(m.at)} it makes this ${JSON.stringify(m.sets[key])}` : ""}`);
+      }
       if (driven[key]) {
         if (!Array.isArray(value) || !value.length || !value.every((p) => Array.isArray(p) && p.length === 2 && p.every(number) && p[0] >= 0)) {
           refuse(`${key} follows a curve (a trigger time with a velocity makes one too). Give the whole curve: [[seconds, value], ...]; \`look\` shows it under curves`);
@@ -166,12 +261,16 @@ const TOOLS_HERE = {
     if (!p) throw new Error(suggest(other, state.presets.map((x) => x.id), `no such sound: ${other}`) + ". `sounds` lists them all");
     const id = p.id, open = id === state.current.id;
     const doc = open ? state.doc : describe.edited[id] || await api(p.sound ? `/api/described/document?id=${encodeURIComponent(p.sound)}&v=${p.version}` : `/api/document?id=${encodeURIComponent(id)}`);
-    const { notes, png } = await measure(doc), v = versionOf(p);
-    const nodes = Object.fromEntries(doc.nodes.map((n) => [n.id, { type: n.type, parameters: n.parameters || {}, ...(n.enabled === false ? { enabled: false } : {}),
+    const { notes, png } = await measure(doc), v = versionOf(p), types = await nodeTypes();
+    const nodes = Object.fromEntries(doc.nodes.map((n) => [n.id, { type: n.type, parameters: { ...n.parameters }, ...(n.enabled === false ? { enabled: false } : {}),
       ...(timesOf(doc, n.id).length ? { at_s: timesOf(doc, n.id) } : {}) }]));
+    for (const [key, value] of Object.entries(setByMacros(doc, types))) {       // what is heard, not the unused number in the file
+      const dot = key.indexOf(".");
+      nodes[key.slice(0, dot)].parameters[key.slice(dot + 1)] = value;
+    }
     return { id, open, unsaved_changes: open ? isEdited() : !!describe.edited[id], name: doc.name, description: (doc.metadata || {}).description || "", nodes,
       connections: (doc.connections || []).map((c) => `${c.from.node}.${c.from.port} -> ${c.to.node}.${c.to.port}`),
-      macros: Object.fromEntries(Object.entries(doc.macros || {}).map(([k, m]) => [k, m !== null && typeof m === "object" ? m.value : m])),
+      macros: macrosOf(doc, types),
       driven: drivenBy(doc), curves: curvesOf(doc), seed: doc.seed, measured: notes,
       ...(v ? { listener: v.rating ? { verdict: v.rating.verdict, said: said(v.rating) } : "not rated yet", design_sheet: made().find((s) => s.id === p.sound)?.versions.find((x) => x.v === v.v)?.sheet } : {}),
       picture_png: png };
@@ -179,12 +278,13 @@ const TOOLS_HERE = {
 
   async change({ changes, why }) {
     if (!changes || typeof changes !== "object" || Array.isArray(changes) || !Object.keys(changes).length) throw new Error('changes must look like {"hit.contact_ms": 0.2}');
-    const before = JSON.stringify(state.doc), id = state.current.id, doc = clone(state.doc), was = await measure(state.doc), lines = setValues(doc, changes, await nodeTypes());
+    const before = JSON.stringify(state.doc), id = state.current.id, doc = clone(state.doc), types = await nodeTypes(), was = await measure(state.doc), lines = setValues(doc, changes, types);
     if (!lines.length) throw new Error("those are already the values");
     const now = await measure(doc);
     if (state.current.id !== id || JSON.stringify(state.doc) !== before) throw new Error("the user changed the sound meanwhile; look again, then repeat the change");
     await show(id, doc, text(why), lines);
-    return { changed: lines, before: was.notes, after: now.notes, picture_png: now.png };
+    const from = setByMacros(JSON.parse(before), types), moved = Object.entries(setByMacros(doc, types)).filter(([k, v]) => from[k] !== v).map(([k, v]) => [k, [from[k], v]]);
+    return { changed: lines, ...(moved.length ? { macros_moved: Object.fromEntries(moved) } : {}), before: was.notes, after: now.notes, picture_png: now.png };
   },
 
   async open({ id }) {
