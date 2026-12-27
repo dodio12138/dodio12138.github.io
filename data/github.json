@@ -1,16 +1,38 @@
 {
-    "updated": "2026-12-26T03:23:05.122Z",
+    "updated": "2026-12-27T03:25:29.969Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
         "bio": "Do something interesting.",
         "avatar": "https://avatars.githubusercontent.com/u/35823785?v=4",
         "url": "https://github.com/dodio12138",
-        "followers": 8,
+        "followers": 7,
         "following": 38,
-        "publicRepos": 57
+        "publicRepos": 58
     },
     "items": [
+        {
+            "name": "CyberBookcase",
+            "description": "A virtual bookshelf for your yearly reading list",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "books",
+                "bookshelf",
+                "javascript",
+                "reading-list"
+            ],
+            "url": "https://github.com/dodio12138/CyberBookcase",
+            "homepage": "https://dodio12138.github.io/CyberBookcase/",
+            "pushed": "2026-12-27T03:07:10Z",
+            "created": "2024-01-12T19:30:48Z",
+            "languages": {
+                "JavaScript": 4703,
+                "CSS": 2468,
+                "HTML": 333
+            }
+        },
         {
             "name": "dodio12138.github.io",
             "description": "Windows98-style personal website",
@@ -20,12 +42,41 @@
             "topics": [],
             "url": "https://github.com/dodio12138/dodio12138.github.io",
             "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-26T03:09:45Z",
+            "pushed": "2026-12-27T03:05:59Z",
             "created": "2023-04-03T18:37:34Z",
             "languages": {
-                "JavaScript": 326101,
-                "CSS": 72660,
-                "HTML": 24447
+                "JavaScript": 560160,
+                "CSS": 106845,
+                "HTML": 38453,
+                "Python": 18054
+            }
+        },
+        {
+            "name": "SonoForge",
+            "description": "Describe a sound; an AI sets the physical quantities and the engine computes it. Procedural sound effects, no samples.",
+            "language": "C++",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "mcp",
+                "physical-modeling",
+                "procedural-audio",
+                "sound-effects",
+                "sound-synthesis",
+                "webassembly"
+            ],
+            "url": "https://github.com/dodio12138/SonoForge",
+            "homepage": "https://dodio12138.github.io/sonoforge/",
+            "pushed": "2026-12-27T02:32:00Z",
+            "created": "2026-12-26T23:43:03Z",
+            "languages": {
+                "C++": 788899,
+                "Python": 531856,
+                "JavaScript": 215357,
+                "CSS": 32906,
+                "HTML": 20603,
+                "CMake": 11613,
+                "Faust": 3266
             }
         },
         {
@@ -34,13 +85,20 @@
             "language": "Python",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "ai-agents",
+                "game-ai",
+                "interactive-storytelling",
+                "llm",
+                "narrative",
+                "python"
+            ],
             "url": "https://github.com/dodio12138/loki",
             "homepage": "",
-            "pushed": "2026-12-26T02:27:48Z",
+            "pushed": "2026-12-26T17:32:42Z",
             "created": "2026-12-18T22:08:21Z",
             "languages": {
-                "Python": 262582,
+                "Python": 791741,
                 "HTML": 15672
             }
         },
@@ -50,13 +108,19 @@
             "language": "JavaScript",
             "stars": 1,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "cards",
+                "gothic",
+                "javascript",
+                "tarot",
+                "web"
+            ],
             "url": "https://github.com/dodio12138/naiwa-gothic-tarot",
             "homepage": "https://dodio12138.github.io/naiwa-gothic-tarot/",
-            "pushed": "2026-12-24T20:45:03Z",
+            "pushed": "2026-12-26T09:13:57Z",
             "created": "2026-11-24T19:31:14Z",
             "languages": {
-                "JavaScript": 339323,
+                "JavaScript": 340179,
                 "Python": 329469,
                 "Jupyter Notebook": 217770,
                 "CSS": 113627,
@@ -70,9 +134,15 @@
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "chrome-extension",
+                "dashboard",
+                "javascript",
+                "new-tab",
+                "new-tab-page"
+            ],
             "url": "https://github.com/dodio12138/homebase",
-            "homepage": "",
+            "homepage": "https://chromewebstore.google.com/detail/homebase/cepimdbjbggondjgkhmompjeaibhddfe",
             "pushed": "2026-12-24T19:56:06Z",
             "created": "2026-12-10T21:47:36Z",
             "languages": {
@@ -84,7 +154,7 @@
         },
         {
             "name": "blog",
-            "description": "",
+            "description": "Source of my blog",
             "language": "",
             "stars": 0,
             "forks": 0,
@@ -114,7 +184,13 @@
             "language": "TypeScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "scheduling",
+                "social-media",
+                "timezone",
+                "typescript",
+                "web"
+            ],
             "url": "https://github.com/dodio12138/postclock",
             "homepage": "https://dodio12138.github.io/postclock/",
             "pushed": "2026-12-19T03:56:15Z",
@@ -131,7 +207,13 @@
             "language": "HTML",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "chinese-history",
+                "classical-chinese",
+                "digital-humanities",
+                "local-gazetteer",
+                "web"
+            ],
             "url": "https://github.com/dodio12138/dongtai-xianzhi",
             "homepage": "https://dodio12138.github.io/dongtai-xianzhi/",
             "pushed": "2026-11-29T18:20:04Z",
@@ -181,7 +263,14 @@
             "language": "Python",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "game-ai",
+                "godot",
+                "llm",
+                "lora",
+                "qwen",
+                "tetris"
+            ],
             "url": "https://github.com/dodio12138/Block-the-Bot",
             "homepage": "",
             "pushed": "2026-11-24T18:01:00Z",
@@ -202,9 +291,16 @@
             "language": "GDScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "game",
+                "game-off",
+                "gdscript",
+                "godot",
+                "pixel-art",
+                "table-tennis"
+            ],
             "url": "https://github.com/dodio12138/shift-pong",
-            "homepage": "",
+            "homepage": "https://dodio12138.itch.io/shift-pong",
             "pushed": "2026-11-24T17:01:07Z",
             "created": "2026-11-04T04:53:54Z",
             "languages": {
@@ -220,7 +316,14 @@
             "language": "Python",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "ableton-link",
+                "llm",
+                "midi",
+                "multi-agent",
+                "music-generation",
+                "supercollider"
+            ],
             "url": "https://github.com/dodio12138/agent-ensemble",
             "homepage": "",
             "pushed": "2026-11-21T05:18:11Z",
@@ -241,7 +344,13 @@
             "language": "JavaScript",
             "stars": 1,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "editor",
+                "javascript",
+                "military-symbols",
+                "order-of-battle",
+                "web"
+            ],
             "url": "https://github.com/dodio12138/military-unit-system",
             "homepage": "https://dodio12138.github.io/military-unit-system/",
             "pushed": "2026-11-18T01:30:04Z",
@@ -307,7 +416,13 @@
             "language": "C++",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "game-ai",
+                "simulation",
+                "strategy-game",
+                "three-kingdoms",
+                "wargame"
+            ],
             "url": "https://github.com/dodio12138/campaignandbattle",
             "homepage": "https://dodio12138.github.io/campaignandbattle/",
             "pushed": "2026-10-29T04:13:15Z",
@@ -370,11 +485,18 @@
         },
         {
             "name": "ThingsTerminal",
-            "description": "",
+            "description": "Self-hosted inventory of your devices, in a Windows 98 style",
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "asset-management",
+                "docker",
+                "inventory-management",
+                "self-hosted",
+                "sqlite",
+                "windows-98"
+            ],
             "url": "https://github.com/dodio12138/ThingsTerminal",
             "homepage": "",
             "pushed": "2026-08-13T01:05:01Z",
@@ -406,11 +528,17 @@
         },
         {
             "name": "REMBG-Studio",
-            "description": "",
+            "description": "Self-hosted web UI for background removal, powered by rembg",
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "background-removal",
+                "docker",
+                "rembg",
+                "self-hosted",
+                "webui"
+            ],
             "url": "https://github.com/dodio12138/REMBG-Studio",
             "homepage": "",
             "pushed": "2026-08-07T14:50:46Z",
@@ -426,11 +554,17 @@
         },
         {
             "name": "MenuWeb",
-            "description": "",
+            "description": "Modular restaurant menu editor with PDF, PNG, JPEG and CMYK export",
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "cmyk",
+                "javascript",
+                "menu-editor",
+                "pdf-export",
+                "restaurant"
+            ],
             "url": "https://github.com/dodio12138/MenuWeb",
             "homepage": "",
             "pushed": "2026-07-17T03:47:02Z",
@@ -448,7 +582,13 @@
             "language": "TypeScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "browser-tool",
+                "canvas",
+                "image-annotation",
+                "image-stitching",
+                "javascript"
+            ],
             "url": "https://github.com/dodio12138/MergeCanvas",
             "homepage": "https://dodio12138.github.io/MergeCanvas/",
             "pushed": "2026-04-21T01:54:28Z",
@@ -483,7 +623,13 @@
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "dashboard",
+                "docker",
+                "homepage",
+                "nas",
+                "self-hosted"
+            ],
             "url": "https://github.com/dodio12138/Dashhhh",
             "homepage": "",
             "pushed": "2026-04-18T13:45:56Z",
@@ -497,11 +643,17 @@
         },
         {
             "name": "SSHDock",
-            "description": "",
+            "description": "A macOS app to organise and launch SSH connections",
             "language": "Swift",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "macos",
+                "ssh",
+                "ssh-manager",
+                "swift",
+                "swiftui"
+            ],
             "url": "https://github.com/dodio12138/SSHDock",
             "homepage": "",
             "pushed": "2026-04-17T01:19:29Z",
@@ -570,30 +722,18 @@
             "language": "HTML",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "html",
+                "tools",
+                "utilities",
+                "web"
+            ],
             "url": "https://github.com/dodio12138/TinyToolkit",
             "homepage": "https://dodio12138.github.io/TinyToolkit/",
             "pushed": "2026-03-26T13:50:30Z",
             "created": "2025-04-04T17:46:30Z",
             "languages": {
                 "HTML": 24348
-            }
-        },
-        {
-            "name": "CyberBookcase",
-            "description": "",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/CyberBookcase",
-            "homepage": "https://dodio12138.github.io/CyberBookcase/",
-            "pushed": "2025-04-09T14:13:12Z",
-            "created": "2024-01-12T19:30:48Z",
-            "languages": {
-                "JavaScript": 4703,
-                "CSS": 2468,
-                "HTML": 333
             }
         },
         {
@@ -623,7 +763,7 @@
         },
         {
             "name": "haidilao-waimai-heatmap",
-            "description": "",
+            "description": "London takeaway heatmaps",
             "language": "HTML",
             "stars": 0,
             "forks": 0,
@@ -642,7 +782,12 @@
             "language": "HTML",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "chart-generator",
+                "family-tree",
+                "genealogy",
+                "web"
+            ],
             "url": "https://github.com/dodio12138/Descent-Chart-Generator",
             "homepage": "https://dodio12138.github.io/Descent-Chart-Generator/",
             "pushed": "2024-09-27T15:13:16Z",
@@ -654,11 +799,16 @@
         },
         {
             "name": "Fleet-Battle-Simulator",
-            "description": "",
+            "description": "A small fleet battle simulator in the browser",
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "battle-simulator",
+                "fleet",
+                "game",
+                "javascript"
+            ],
             "url": "https://github.com/dodio12138/Fleet-Battle-Simulator",
             "homepage": "https://dodio12138.github.io/Fleet-Battle-Simulator/",
             "pushed": "2024-09-16T17:46:54Z",
@@ -675,7 +825,12 @@
             "language": "Python",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "python",
+                "reinforcement-learning",
+                "robot-locomotion",
+                "robotics"
+            ],
             "url": "https://github.com/dodio12138/Final-Research-QMUL",
             "homepage": "",
             "pushed": "2024-08-26T21:13:19Z",
@@ -708,11 +863,16 @@
         },
         {
             "name": "MujocoQuickPreview",
-            "description": "",
+            "description": "Quick browser preview of simple MuJoCo geoms, made with Three.js",
             "language": "JavaScript",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "3d-viewer",
+                "mujoco",
+                "robotics",
+                "threejs"
+            ],
             "url": "https://github.com/dodio12138/MujocoQuickPreview",
             "homepage": "",
             "pushed": "2024-02-17T15:24:40Z",
@@ -724,7 +884,7 @@
         },
         {
             "name": "WebPosterTemplates",
-            "description": "",
+            "description": "Make a book list poster in the browser",
             "language": "CSS",
             "stars": 0,
             "forks": 0,
@@ -737,21 +897,6 @@
                 "CSS": 3384,
                 "HTML": 2096,
                 "JavaScript": 1378
-            }
-        },
-        {
-            "name": "IsekaiFootballManager",
-            "description": "",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/IsekaiFootballManager",
-            "homepage": "",
-            "pushed": "2023-10-27T22:34:43Z",
-            "created": "2023-10-27T22:15:39Z",
-            "languages": {
-                "Python": 2643
             }
         },
         {
@@ -771,56 +916,6 @@
             }
         },
         {
-            "name": "auto-gaming",
-            "description": "Automatically play the Google little dinosaur game",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "automation",
-                "game",
-                "python"
-            ],
-            "url": "https://github.com/dodio12138/auto-gaming",
-            "homepage": "",
-            "pushed": "2023-08-28T21:58:31Z",
-            "created": "2021-04-13T13:47:27Z",
-            "languages": {
-                "Python": 3289
-            }
-        },
-        {
-            "name": "random-units-generator",
-            "description": "Generate representatives",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/random-units-generator",
-            "homepage": "",
-            "pushed": "2023-08-28T21:54:34Z",
-            "created": "2021-03-31T08:08:48Z",
-            "languages": {
-                "JavaScript": 10595,
-                "Python": 4459
-            }
-        },
-        {
-            "name": "politico-economic-simulator",
-            "description": "",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/politico-economic-simulator",
-            "homepage": "",
-            "pushed": "2023-08-28T21:54:05Z",
-            "created": "2021-04-02T11:59:02Z",
-            "languages": {
-                "Python": 7427
-            }
-        },
-        {
             "name": "awesome-websites",
             "description": "Great websites I've come across in my studies and developping.",
             "language": "",
@@ -834,27 +929,17 @@
             "languages": {}
         },
         {
-            "name": "power-watcher",
-            "description": "An application to monitor battery charging and discharging",
-            "language": "C#",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/power-watcher",
-            "homepage": "",
-            "pushed": "2023-08-22T10:46:40Z",
-            "created": "2023-07-02T14:07:23Z",
-            "languages": {
-                "C#": 20358
-            }
-        },
-        {
             "name": "auto-tasker",
             "description": "A multi-step auto clicker",
             "language": "C#",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "auto-clicker",
+                "automation",
+                "csharp",
+                "windows"
+            ],
             "url": "https://github.com/dodio12138/auto-tasker",
             "homepage": "",
             "pushed": "2023-08-21T13:59:47Z",
@@ -864,27 +949,16 @@
             }
         },
         {
-            "name": "WAV-encryptor",
-            "description": "",
-            "language": "C#",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/WAV-encryptor",
-            "homepage": "",
-            "pushed": "2023-08-20T21:21:36Z",
-            "created": "2023-04-27T23:26:56Z",
-            "languages": {
-                "C#": 11063
-            }
-        },
-        {
             "name": "BMP-encryptor",
             "description": "A converter to convert any file into a picture.",
             "language": "C++",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "bmp",
+                "cpp",
+                "file-converter"
+            ],
             "url": "https://github.com/dodio12138/BMP-encryptor",
             "homepage": "",
             "pushed": "2023-08-20T21:12:57Z",
@@ -920,7 +994,11 @@
             "language": "C#",
             "stars": 0,
             "forks": 0,
-            "topics": [],
+            "topics": [
+                "csharp",
+                "project-template",
+                "scaffolding"
+            ],
             "url": "https://github.com/dodio12138/pro-tem-craft",
             "homepage": "",
             "pushed": "2023-07-17T17:55:10Z",
@@ -928,50 +1006,6 @@
             "languages": {
                 "C#": 8199
             }
-        },
-        {
-            "name": "ChunQiu-Console",
-            "description": "A strategy game with console.",
-            "language": "C++",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/ChunQiu-Console",
-            "homepage": "",
-            "pushed": "2023-04-23T05:40:09Z",
-            "created": "2023-04-17T11:45:36Z",
-            "languages": {
-                "C++": 15874
-            }
-        },
-        {
-            "name": "air",
-            "description": "air_conditioning",
-            "language": "CSS",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/air",
-            "homepage": "https://dodio12138.github.io/air",
-            "pushed": "2021-04-24T08:24:12Z",
-            "created": "2021-04-24T07:56:35Z",
-            "languages": {
-                "CSS": 2795,
-                "HTML": 986
-            }
-        },
-        {
-            "name": "Levy-dictionary",
-            "description": "Levy's dictionary ",
-            "language": "",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/Levy-dictionary",
-            "homepage": "",
-            "pushed": "2020-09-30T13:56:45Z",
-            "created": "2020-09-25T14:28:50Z",
-            "languages": {}
         }
     ],
     "languageColors": {
@@ -996,6 +1030,7 @@
         "GDShader": "#478CBF",
         "G-code": "#D08CF2",
         "SuperCollider": "#46390b",
-        "Jupyter Notebook": "#DA5B0B"
+        "Jupyter Notebook": "#DA5B0B",
+        "Faust": "#c37240"
     }
 }
