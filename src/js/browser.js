@@ -4,6 +4,7 @@ const BROWSER_NAME = 'Levy Browser';
 const BROWSER_VERSION = '1.0';
 const BROWSER_HOME = 'about:home';
 const BROWSER_ABOUT = 'about:levy';
+const BROWSER_CABLE = 'about:cable'; // 兔子咬断网线的那一页，平时只有连不上网才看得到
 const BROWSER_ICON = icon16('browser');
 // 工具栏 20px，其余 16px / 32px，全部按原始尺寸显示
 const BROWSER_ICONS = {
@@ -40,7 +41,7 @@ const BROWSER_FAVORITES = [
     { title: 'Bilibili', url: 'https://space.bilibili.com/12027943', icon: icon16('bilibili'), desc: 'Dev logs, photography and videos.' }
 ];
 
-const BROWSER_PAGES = [BROWSER_HOME, BROWSER_ABOUT];
+const BROWSER_PAGES = [BROWSER_HOME, BROWSER_ABOUT, BROWSER_CABLE];
 
 let browserInstance = null;
 
@@ -339,6 +340,83 @@ function createBrowser() {
         showPage([box], options.title || options.heading);
     }
 
+    // 连不上网：兔子把网线咬断了。Repair 把两截接起来再重试，还是不通就是又被咬了
+    let bites = 0;
+
+    function cablePage() {
+        const url = currentUrl();
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        bites++;
+
+        const scene = createEl('div', 'cable-scene');
+        const bunny = createEl('span', 'cable-bunny');
+        const sprite = createEl('span', 'desk-bunny-sprite');
+        sprite.dataset.frame = 'nose';
+        bunny.appendChild(sprite);
+        scene.append(
+            iconImg(icon32('computer'), 'cable-from'),
+            createEl('span', 'cable-half'),
+            bunny,
+            createEl('span', 'cable-half cable-half-right'),
+            iconImg(BROWSER_ICONS.globeLarge, 'cable-to'),
+            createEl('span', 'cable-tape')
+        );
+        // 嚼个不停
+        const chew = setInterval(function () {
+            if (!scene.isConnected) { clearInterval(chew); return; }
+            if (!calm) sprite.dataset.frame = sprite.dataset.frame === 'nose' ? 'idle' : 'nose';
+        }, 220);
+
+        const body = createEl('div', 'cable-text');
+        const actions = createEl('div', 'browser-error-actions');
+        const repair = createEl('button', '', 'Repair');
+        repair.type = 'button';
+        repair.addEventListener('click', function () {
+            repair.disabled = true;
+            clearInterval(chew);
+            sprite.dataset.frame = 'alert';
+            scene.classList.add('repaired');
+            setStatus('Repairing the cable...');
+            setTimeout(function () {
+                if (!scene.isConnected) return; // 等的时候去了别的页面
+                if (url === BROWSER_CABLE) goHome(); else render();
+            }, calm ? 600 : 1900);
+        });
+        const home = createEl('button', '', 'Home');
+        home.type = 'button';
+        home.addEventListener('click', goHome);
+        actions.append(repair, home);
+        body.append(
+            createEl('h1', '', bites > 1 ? 'She did it again.' : 'The cable was delicious.'),
+            createEl('p', '', 'The page cannot be reached. Godzilla the bunny has chewed through the network cable.'),
+            createEl('p', '', 'Check your own Internet connection too. She may not have been working alone.'),
+            actions
+        );
+        if (url !== BROWSER_CABLE) body.appendChild(createEl('p', 'browser-muted browser-detail', url));
+
+        const box = createEl('div', 'cable-page');
+        box.append(scene, body);
+        showPage([box], 'No connection');
+        finishLoading('Cable not connected');
+    }
+
+    // iframe 打不开时浏览器不会告诉我们，所以同时发一个只要响应头的请求：它失败就是连不上
+    let probe = 0;
+
+    function checkConnection(url) {
+        const id = ++probe;
+        const parsed = new URL(url);
+        fetch(parsed.href, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+            .then(function () { if (id === probe) bites = 0; })
+            .catch(function () {
+                // 本站的页面离线时可能有缓存（sw.js），能打开就不打扰
+                const cached = parsed.origin === location.origin && window.caches ? caches.match(parsed.href) : Promise.resolve();
+                return cached.catch(function () {}).then(function (hit) {
+                    if (!hit && id === probe && win.isConnected) cablePage();
+                });
+            });
+    }
+
     function blockedPage(url) {
         const host = new URL(url).hostname;
         errorPage({
@@ -417,6 +495,7 @@ function createBrowser() {
         const url = currentUrl();
         input.value = url;
         clearTimeout(progressTimer);
+        probe++; // 上一页的连接检查作废
 
         if (url === BROWSER_HOME) {
             homePage();
@@ -424,6 +503,8 @@ function createBrowser() {
         } else if (url === BROWSER_ABOUT) {
             aboutPage();
             finishLoading();
+        } else if (url === BROWSER_CABLE) {
+            cablePage();
         } else if (ITCH_GAME_URL.test(url)) {
             itchGamePage(url);
             finishLoading();
@@ -434,6 +515,7 @@ function createBrowser() {
             setWindowTitle(win, new URL(url).hostname + ' - ' + BROWSER_NAME);
             startLoading(url);
             frame.src = url;
+            checkConnection(url);
         } else {
             blockedPage(url);
             finishLoading('Done, but the page cannot be displayed here');
@@ -480,6 +562,7 @@ function createBrowser() {
 
     function stop() {
         if (!loading) return;
+        probe++;
         const url = currentUrl();
         errorPage({
             heading: 'Navigation canceled',

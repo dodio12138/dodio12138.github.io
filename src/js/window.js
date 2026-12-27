@@ -302,8 +302,9 @@ function dialogWindow(title, icon, width, height) {
 
 function centerOnScreen(win) {
     const r = win.getBoundingClientRect();
-    win.style.left = Math.max(0, Math.round((window.innerWidth - r.width) / 2)) + 'px';
-    win.style.top = Math.max(0, Math.round((window.innerHeight - taskbarHeight() - r.height) / 2)) + 'px';
+    const screen = document.documentElement; // 不用 innerWidth，原因见 keepOnScreen
+    win.style.left = Math.max(0, Math.round((screen.clientWidth - r.width) / 2)) + 'px';
+    win.style.top = Math.max(0, Math.round((screen.clientHeight - taskbarHeight() - r.height) / 2)) + 'px';
 }
 
 function messageBox(options) {

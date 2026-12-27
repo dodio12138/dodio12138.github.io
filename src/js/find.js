@@ -9,6 +9,8 @@ const FIND_PROGRAMS = [
     { name: 'HopMail', action: 'mail', icon: 'mail', aliases: ['mail', 'email', 'hotmail', '兔信', 'e-mail', 'outlook', 'msimn', 'contact'] },
     { name: 'MeTerminal', action: 'meterminal', icon: 'console', aliases: ['cmd', 'command', 'terminal'] },
     { name: 'My Projects', action: 'projects', icon: 'folder', aliases: ['explorer', 'projects'] },
+    { name: 'Bunnysweeper', action: 'bunnysweeper', icon: 'bunnysweeper', aliases: ['winmine', 'minesweeper', '扫雷', '兔子扫雷'] },
+    { name: 'Disk Defragmenter', action: 'defrag', icon: 'defrag', aliases: ['defrag', 'dfrg.msc', '碎片整理', '磁盘碎片整理'] },
     { name: 'GitHub', action: 'github', icon: 'github', aliases: [] },
     { name: 'itch.io', action: 'itch', icon: 'itch', aliases: ['itch'] },
     { name: 'Bilibili', action: 'bilibili', icon: 'bilibili', aliases: [] },
@@ -255,6 +257,10 @@ function saveRunHistory(text) {
 function resolveRun(text) {
     const key = findKey(text);
     if (!key) return Promise.resolve(null);
+    // 会弄坏电脑的老命令：蓝屏给你看（bluescreen.js）
+    const crash = blueScreenFor(text);
+    if (crash) return Promise.resolve({ action: 'bluescreen', arg: crash });
+    if (/^about:/i.test(text) && normalizeBrowserUrl(text)) return Promise.resolve({ url: normalizeBrowserUrl(text) });
     // 网址：带协议，或者像 example.com/path 这样的地址
     if (/^https?:\/\//i.test(text)) return Promise.resolve({ url: text });
     if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(text) && !/\.(md|txt|cpl|exe)$/i.test(text)) return Promise.resolve({ url: 'https://' + text });

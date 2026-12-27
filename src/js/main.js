@@ -420,6 +420,9 @@ const DesktopActions = {
     mypc: function () { mypcwin(); },
     recyclebin: function () { recyclebinwin(); },
     notepadfile: function (name) { notepadwin(name); },
+    bunnysweeper: function () { bunnysweeperwin(); },
+    defrag: function () { defragwin(); },
+    bluescreen: function (kind) { blueScreen(kind); },
     find: function (text) { findwin(text); },
     run: function () { runDialog(); },
     cleardocuments: function () { clearRecent(); }

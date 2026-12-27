@@ -1,5 +1,5 @@
 // 缓存空间名称：只有修改 CACHE_FILES 列表时才需要改版本号（替换图片不需要）
-const CACHE_VERSION = 'sw_v31';
+const CACHE_VERSION = 'sw_v32';
 //首页需预缓存的文件
 const CACHE_FILES = [
     '/',
@@ -13,17 +13,20 @@ const CACHE_FILES = [
     '/src/css/instagram.css',
     '/src/css/browser.css',
     '/src/css/apps.css',
+    '/src/css/fun.css',
     '/src/css/startmenu.css',
     '/src/js/i18n.js',
     '/src/js/main.js',
     '/src/js/menu.js',
     '/src/js/window.js',
     '/src/js/desktop.js',
+    '/src/js/bunnyhelper.js',
     '/src/js/deskbunny.js',
     '/src/js/projects.js',
     '/src/js/notepad.js',
     '/src/js/mail-format.js',
     '/src/js/mail.js',
+    '/src/js/mail-postcard.js',
     '/src/js/mail-worker.js',
     '/src/js/meterminal.js',
     '/src/js/instagram.js',
@@ -33,12 +36,22 @@ const CACHE_FILES = [
     '/src/js/bilibili.js',
     '/src/js/mypc.js',
     '/src/js/recyclebin.js',
+    '/src/js/bunnysweeper.js',
+    '/src/js/defrag.js',
+    '/src/js/bluescreen.js',
     '/src/js/find.js',
     '/src/js/screensaver.js',
     '/src/js/startup.js',
     '/src/js/startmenu.js',
     '/src/js/clock.js',
-    '/res/fonts/w95fa.woff2'
+    '/res/fonts/w95fa.woff2',
+    // 断网时要用的图：不能等断了再下载
+    '/res/img/desk-bunny.png',
+    '/res/img/cable.png',
+    '/res/img/cable-end.png',
+    '/res/img/cable-tape.png',
+    '/res/icon/32/computer.png',
+    '/res/icon/32/globe.png'
 ];
 
 // 只处理本仓库的路径；同域名下的其他项目（/blog/、/fun-pages/、/MeTerminal/ 等）不拦截

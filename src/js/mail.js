@@ -521,11 +521,12 @@ function createMail() {
             if (result === 'cancel') return;
             if (result === 'ok') {
                 const r = win.getBoundingClientRect();
+                const about = subject.value.trim();
                 clearDraft();
                 closeWindow(win, true);
-                // 信飞到桌面右下角，被 Godzilla 吃掉（deskbunny.js）；没有动画时用消息框说明
+                // 信飞到桌面右下角，被 Godzilla 吃掉（deskbunny.js），然后给一张盖了邮戳的回执（mail-postcard.js）
                 feedBunny(icon32('mail'), r.left + r.width / 2, r.top + r.height / 2, 'Delivered to Levy. Yum!').then(function (shown) {
-                    if (!shown) messageBox({ title: 'HopMail', icon: 'info', message: 'Your letter has been sent. Thank you!' });
+                    setTimeout(function () { postcardwin(about); }, shown ? 1500 : 0);
                 });
                 return;
             }

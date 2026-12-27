@@ -1,12 +1,14 @@
 // 屏幕保护程序：桌面闲置一段时间后全屏播放，动一下鼠标或按任意键就退出。
 // 在 Display Properties → Screen Saver 里选择和设置等待时间（存在访客的浏览器里）；手机上不启用。
 // - Flying Bunnies：Godzilla 和作品图标从星空深处飞出来（像素图按整数倍放大，不做平滑）
+// - Disk Defragmenter：和碎片整理程序同一套方块（defrag.js），兔子也会来捣乱
 // - Project Slideshow：作品封面在屏幕上弹来弹去，每撞一次墙换一个作品
 // 对外：SCREENSAVERS、readScreenSaver()、saveScreenSaver(config)、startScreenSaver(name)、runScreenSaver(name, canvas)
 
 const SCREENSAVERS = [
     { id: 'none', name: '(None)' },
     { id: 'bunnies', name: 'Flying Bunnies' },
+    { id: 'defrag', name: 'Disk Defragmenter' },
     { id: 'slideshow', name: 'Project Slideshow' }
 ];
 const SCREENSAVER_KEY = 'levy95-screensaver';
@@ -114,6 +116,36 @@ function runScreenSaver(id, canvas) {
                     ctx.drawImage(icon, Math.round(sx - size / 2), Math.round(sy - size / 2), size, size);
                 }
             });
+        };
+    } else if (id === 'defrag') {
+        let catalog = null;
+        let run = null;
+        let area = '';
+        let rest = 0;
+        loadCatalog().then(function (data) { catalog = data; }).catch(function () {});
+        draw = function () {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, w, h);
+            if (!catalog) return;
+            const cell = Math.max(5, Math.round(18 * unit()));
+            const foot = Math.round(28 * unit());
+            const columns = Math.floor((w - cell) / cell);
+            const rows = Math.floor((h - foot - cell) / cell);
+            if (columns < 1 || rows < 1) return;
+            // 尺寸变了，或整理完歇了几秒：重新弄乱
+            if (!run || area !== columns + 'x' + rows || rest > 150) {
+                run = createDefrag(catalog, columns * rows);
+                area = columns + 'x' + rows;
+                rest = 0;
+            }
+            if (run.done()) rest++;
+            for (let i = 0; i < Math.ceil(columns * rows / 1500); i++) run.step();
+            const left = Math.floor((w - columns * cell) / 2);
+            run.draw(ctx, left, Math.floor(cell / 2), columns, cell, Math.max(1, Math.round(2 * unit())));
+            ctx.fillStyle = '#c0c0c0';
+            ctx.font = Math.max(9, Math.round(14 * unit())) + 'px W95FA, "Fusion Pixel ZH", sans-serif';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(run.message(), left, h - foot / 2, w - left * 2);
         };
     } else if (id === 'slideshow') {
         let slides = [];

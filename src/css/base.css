@@ -45,6 +45,26 @@
     --PaperMargin: #e08080;
     --AirmailRed: #cc3333;
     --AirmailBlue: #336699;
+    /* Bunnysweeper：数字 1–8、红色数码管 */
+    --Sweeper1: #0000ff;
+    --Sweeper2: #008000;
+    --Sweeper3: #ff0000;
+    --Sweeper4: #000080;
+    --Sweeper5: #800000;
+    --Sweeper6: #008080;
+    --Sweeper7: #000000;
+    --Sweeper8: #808080;
+    --LedOn: #ff0000;
+    --LedOff: #3a0000;
+    /* 碎片整理：按作品分类的顺序取色，和图标同一组颜色 */
+    --Defrag1: #6699cc;
+    --Defrag2: #cc6666;
+    --Defrag3: #66cccc;
+    --Defrag4: #ffcc66;
+    --Defrag5: #66bb66;
+    --Defrag6: #cc99cc;
+    --Defrag7: #999999;
+    --BlueScreen: #0000aa;
     /* 开机画面：Lévy Flight Studio 的品牌色，金色只用在一处强调 */
     --BootInk: #121314;
     --BootCream: #e8e2d4;

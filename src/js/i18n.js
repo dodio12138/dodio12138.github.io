@@ -117,6 +117,39 @@ const ZH = {
     'Plain Paper': '白纸', 'Lined Paper': '横格纸', 'Airmail': '航空信', 'Bunny Tracks': '兔子脚印',
     'Levy\'s time:': 'Levy 那边', 'Levy is probably asleep:': 'Levy 可能睡了', 'London time': '伦敦时间',
 
+    // ---------- 兔子的恶作剧：断网页、蓝屏、扫雷、碎片整理、助手、回执 ----------
+    'The cable was delicious.': '网线真好吃。', 'She did it again.': '她又咬了一口。', 'No connection': '没有连接', 'Repair': '修好它',
+    'The page cannot be reached. Godzilla the bunny has chewed through the network cable.': '连不上这个网页。兔子 Godzilla 把网线咬断了。',
+    'Check your own Internet connection too. She may not have been working alone.': '也看看你自己的网络，她可能还有同伙。',
+    'Repairing the cable...': '正在接网线...', 'Cable not connected': '网线没有接好',
+    'A fatal carrot has occurred at 0xBUNNY in VXD GODZILLA(01) + 0000C4RR. The current snack will be terminated.': '在 VXD GODZILLA(01) + 0000C4RR 的 0xBUNNY 处发生致命胡萝卜错误。当前零食将被终止。',
+    'Press any key to return to the desktop.': '按任意键回到桌面。', 'If the carrot persists, feed it to the bunny in the corner.': '如果胡萝卜仍然存在，请喂给角落里的兔子。',
+    'Press any key to continue': '按任意键继续',
+    'Drive C: was not formatted. The bunny ate the command first.': 'C 盘没有被格式化。命令先被兔子吃了。',
+    'This is Levy95. We do not remove files here, we lose them.': '这里是 Levy95。我们不删文件，只会弄丢。',
+    'You remembered the oldest crash in the book.': '这么老的死机方法你还记得。', 'You asked for it, politely.': '是你自己要看的，还挺客气。',
+    'Bunnysweeper': '兔子扫雷', '&Game': '游戏(&G)', '&Beginner': '初级(&B)', '&Intermediate': '中级(&I)', '&Expert': '高级(&E)',
+    'Beginner': '初级', 'Intermediate': '中级', 'Expert': '高级', 'Best &Times...': '最好成绩(&T)...', 'Best Times': '最好成绩',
+    '&How to Play': '怎么玩(&H)', 'New game': '新的一局',
+    'Bunnies are asleep under some of the squares. A number tells how many of its neighbours hide one. Dig up everything else without waking them, and plant a carrot where you think one sleeps.':
+        '有些格子下面睡着兔子。数字表示周围有几只。把其余的格子都挖开，别吵醒它们；觉得哪里有兔子，就插一根胡萝卜。',
+    'No bunnies are harmed. They are only annoyed.': '没有兔子受伤，它们只是有点烦。',
+    'Click to dig, right-click for a carrot': '单击挖开，右键插胡萝卜', 'Tap to dig, hold to plant a carrot': '点一下挖开，按住插胡萝卜',
+    'You woke everyone up.': '全被你吵醒了。', 'Everyone is still asleep. Shh.': '大家都还睡着，嘘。', 'Nobody woke up. Well dug!': '一只都没醒，挖得好！',
+    'bunny': '兔子', 'carrot': '胡萝卜', 'covered': '未挖开', 'empty': '空',
+    'Disk Defragmenter': '磁盘碎片整理', 'Defragmenting Drive C...': '正在整理 C 盘...', 'The bunny took 1% back.': '兔子叼走了 1%。',
+    'Everything is where it belongs, for now.': '都放回原位了，暂时。', 'Tidy! I give it a day.': '真整齐！我看能撑一天。',
+    'Point at a block to see whose it is.': '指着方块，看看是哪个作品。', 'Free space': '可用空间',
+    'Pause': '暂停', 'Resume': '继续', 'Start Again': '再来一次', 'Close': '关闭',
+    '&Writing Tips': '写作提示(&W)', 'Yes, please': '好啊', 'Don\'t show me this again': '不再提示',
+    'It looks like you\'re writing a letter. Would you like me to eat it?': '你好像在写信。需要我吃掉它吗？',
+    'It looks like you\'re writing something. Would you like me to eat it?': '你好像在写东西。需要我吃掉它吗？',
+    'Then finish it and press Send. I eat them on arrival.': '那就写完点发送，送到了我再吃。',
+    'Delicious margins. Your words are all still there.': '页边真好吃。你的字一个都没少。', 'Fine. I will just smell it.': '好吧，我就闻闻。',
+    'Delivery Receipt': '送达回执', 'Save Picture': '保存图片', 'Dear visitor,': '亲爱的访客：', 'your letter reached Levy today.': '你的信今天送到 Levy 那里了。',
+    'It was read by a bunny, folded once, and then eaten.': '兔子读了一遍，对折，然后吃掉了。',
+    'Re:': '关于：', 'Postmaster': '邮局局长', 'To: you': '收件人：你',
+
     // ---------- My Projects 分类文件夹 ----------
     'Games': '游戏', 'Tools': '工具', 'Websites': '网站', 'Archive': '归档',
     'AI & Robotics': 'AI 与机器人', 'Apps': '应用', 'Generators': '生成器',
@@ -231,6 +264,7 @@ const ZH = {
 
 // 带数字、名字的动态文字
 const ZH_PATTERNS = [
+    [/^New best time: (\d+) s\. Shh\.$/, function (m, n) { return '新纪录：' + n + ' 秒，嘘。'; }],
     [/^(\d+) object\(s\)$/, function (m, n) { return n + ' 个对象'; }],
     [/^Open on (.+)$/, function (m, place) { return '在 ' + place + ' 上打开'; }],
     [/^(\d+) file\(s\) found$/, function (m, n) { return '找到 ' + n + ' 个文件'; }],
@@ -268,7 +302,7 @@ function t(text) {
 
 // ---------- 页面上的界面文字 ----------
 // 内容区域（项目说明、仓库、视频、记事本正文、作品页等）不翻译
-const I18N_SKIP = '.notepad-preview, .notepad-text, .mail-sheet, .listview tbody, .iconview-item, .card-title, .card-text, ' +
+const I18N_SKIP = '.notepad-preview, .notepad-text, .mail-sheet, .defrag-hint[data-file], .listview tbody, .iconview-item, .card-title, .card-text, ' +
     '.folder-side-name, .github-facts dd, .github-legend-name, .browser-game h1, .browser-game-info > p:not(.browser-detail), .mypc-leaf, .start-menu-band, textarea, script, style';
 
 function translateTextNode(node) {

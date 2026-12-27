@@ -6,6 +6,13 @@
 // 返回 Promise<boolean>：没有演（兔子不在或访客要求减少动画）时为 false，由调用方另行提示。
 let feedBunny = function () { return Promise.resolve(false); };
 
+// 让她高兴一下并说一句 text（扫雷赢了、碎片整理完了）
+let cheerBunny = function () {};
+
+// 让她问一句，气泡里带按钮：{ text, answers: [{ label, reply, frame, action }], extra: 元素 }
+// 她被窗口挡住、正忙或已经在问时返回 false，什么也不发生
+let askBunny = function () { return false; };
+
 (function () {
     const desk = document.getElementById('DeskBackground');
     if (!desk) return;
@@ -112,12 +119,65 @@ let feedBunny = function () { return Promise.resolve(false); };
         }, 160);
     }
 
+    cheerBunny = cheer;
+
+    // ---------- 提问（bunnyhelper.js） ----------
+    const ASK_TIME = 25000;    // 没人理就自己收起来
+    let question = null;
+    let askTimer = null;
+
+    function endQuestion() {
+        if (!question) return;
+        clearTimeout(askTimer);
+        question.remove();
+        question = null;
+        busy = false;
+        rest();
+    }
+
+    function visible() {
+        const r = pet.getBoundingClientRect();
+        return r.width > 0 && pet.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }
+
+    askBunny = function (options) {
+        if (busy || question || !visible()) return false;
+        busy = true;           // 问话时不插别的话
+        balloon.hidden = true;
+        show('alert');
+        question = createEl('div', 'desk-bunny-balloon desk-bunny-question');
+        question.setAttribute('role', 'status');
+        const answers = createEl('div', 'desk-bunny-answers');
+        options.answers.forEach(function (item) {
+            const button = createEl('button', 'btn', item.label);
+            button.type = 'button';
+            button.addEventListener('click', function () {
+                if (options.onanswer) options.onanswer();
+                endQuestion();
+                say(item.reply, 3600);
+                busy = true;
+                play([[item.frame, 1400]], function () { busy = false; rest(); });
+            });
+            answers.appendChild(button);
+        });
+        question.append(createEl('p', '', options.text), answers);
+        if (options.extra) question.appendChild(options.extra);
+        // 回答时不抢正在写的输入框的焦点
+        question.addEventListener('mousedown', function (event) {
+            if (!event.target.closest('.checkbox')) event.preventDefault();
+        });
+        document.body.appendChild(question);
+        askTimer = setTimeout(endQuestion, ASK_TIME);
+        return true;
+    };
+
     // 嘴在精灵图里的位置（像素）
     const MOUTH = { x: 45, y: 50 };
 
     feedBunny = function (src, x, y, text) {
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (calm || !document.body.animate || !pet.offsetWidth) return Promise.resolve(false);
+        endQuestion();
         busy = true;
         show('alert');
         const food = createEl('img', 'desk-bunny-food');
@@ -207,6 +267,7 @@ let feedBunny = function () { return Promise.resolve(false); };
             { label: '&Pet', bold: true, action: function () { cheer('Purr... wait, rabbits don\'t purr.'); } },
             { label: '&Feed Grass', action: function () { cheer('Nom nom nom'); } },
             '-',
+            { label: '&Writing Tips', checked: bunnyTipsOn(), action: function () { setBunnyTips(!bunnyTipsOn()); } },
             { label: '&About Godzilla', action: function () { openUrl(new URL('src/page/Godzilla.html', location.href).href); } }
         ], event.clientX, event.clientY);
     });
