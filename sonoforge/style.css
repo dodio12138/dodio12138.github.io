@@ -58,6 +58,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .brand-sub { color: var(--muted); font-size: 12px; }
 .topbar-right { display: flex; align-items: center; gap: var(--s4); font-size: 12px; }
 .topbar-right a, .topbar-right .link { display: inline-flex; align-items: center; height: var(--h); color: var(--muted); text-decoration: none; line-height: 1; }
+.topbar-right .link.on::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--accent); }
 .topbar-right a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 #engine-version { font-family: var(--mono); font-size: 11px; }
 .status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
@@ -270,6 +271,17 @@ canvas { display: block; width: 100%; height: 200px; background: none; }
 .param-reset:hover { color: var(--text); }
 .param-bound { font: 11px var(--mono); color: var(--muted); }
 
+/* ---- the graph's menu ---- */
+.menu { position: fixed; z-index: 40; width: 280px; padding: 4px; background: var(--surface); border: 1px solid var(--ctl); border-radius: var(--r); box-shadow: 0 6px 24px rgb(20 20 19 / .14); }
+.menu > input { width: 100%; margin-bottom: 4px; }
+.menu-list { max-height: 320px; overflow-y: auto; font-size: 12px; color: var(--muted); }
+.menu-group { padding: 8px 8px 2px; font-size: 11px; color: var(--muted); }
+.menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); width: 100%; min-height: var(--h-s); padding: 4px 8px; background: none; border: 0; border-radius: 4px; color: var(--text); font: 13px var(--font); text-align: left; cursor: pointer; }
+.menu-item span { font: 11px var(--mono); color: var(--muted); white-space: nowrap; }
+.menu-item:hover { background: var(--surface-2); }
+.menu-item.active { background: var(--surface-3); }
+.menu-item:focus-visible { outline-offset: -2px; }
+
 /* ---- node graph ---- */
 .graph-card { position: relative; border: 0; padding: 0; }
 .graph-toolbar { display: flex; align-items: center; gap: var(--s2); margin-bottom: 6px; flex-wrap: wrap; }
@@ -309,8 +321,8 @@ canvas { display: block; width: 100%; height: 200px; background: none; }
 .trigger-row { display: flex; align-items: center; gap: 6px; margin: var(--s1) 0; font-size: 12px; }
 .trigger-row input { width: 90px; height: 26px; }
 
-/* ---- the public site (tools/web): no server, so no AI and no recordings ---- */
-.web .dock, .web #connect, .web .local { display: none; }
+/* ---- the public site (tools/web): no server, so no box for the AI and no recordings ---- */
+.web .dock, .web .local { display: none; }
 
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 232px minmax(0, 1fr); height: auto; }

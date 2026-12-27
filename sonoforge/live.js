@@ -4,7 +4,8 @@
 "use strict";
 
 const live = { seen: 0, note: null };
-const sameSound = (a, b) => JSON.stringify({ ...a, ui: 0 }) === JSON.stringify({ ...b, ui: 0 });   // where the nodes are drawn does not count
+const sound = (doc) => JSON.stringify({ ...doc, ui: 0, nodes: doc.nodes.map((n) => ({ ...n, ui: 0 })) });   // where the nodes are drawn does not count
+const sameSound = (a, b) => sound(a) === sound(b);
 
 function pushLive() {
   const id = state.current.id, doc = state.doc;

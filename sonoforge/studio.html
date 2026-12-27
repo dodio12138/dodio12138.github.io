@@ -40,7 +40,8 @@
 
       <section class="card graph-card" id="graph-card" hidden>
         <div class="graph-toolbar">
-          <span class="graph-title" title="Drag from an output to an input to connect. Delete removes the selection. Drag the background to pan, scroll to zoom.">Graph</span>
+          <span class="graph-title" title="Right-click to add a node. Drag from an output to an input to connect, or let go over nothing to add a node there. Drag the background to pan, scroll to zoom.">Graph</span>
+          <button id="btn-add-node" class="btn small" title="Or right-click the graph">Add a node</button>
           <button id="btn-fit" class="btn small" title="Bring every node into view">Fit</button>
           <button id="btn-undo" class="btn small" title="Undo (⌘Z)">Undo</button>
           <button id="btn-redo" class="btn small" title="Redo (⇧⌘Z)">Redo</button>
@@ -70,8 +71,6 @@
             <button class="btn" data-verdict="near" aria-pressed="false">Almost</button>
             <button class="btn" data-verdict="no" aria-pressed="false">No</button>
           </div>
-          <span class="spacer"></span>
-          <span id="review-cost" class="muted small"></span>
         </div>
         <div id="review-tags" class="choices" role="group" aria-label="What is wrong?" hidden></div>
         <div id="review-message" class="small" role="status"></div>
@@ -119,13 +118,6 @@
       </div>
 
       <section class="card" id="graph-panel" hidden>
-        <div class="card-head">
-          <h2>Add a node</h2>
-        </div>
-        <div class="row">
-          <select id="add-node-type" aria-label="Node type"></select>
-          <button id="btn-add-node" class="btn">Add</button>
-        </div>
         <div id="inspector"></div>
       </section>
 
@@ -203,6 +195,8 @@
     </aside>
   </div>
 
+  <div id="graph-menu" class="menu" role="menu" hidden></div>
+
   <dialog id="connect-dialog" class="dialog" aria-labelledby="connect-title">
     <div class="dialog-head">
       <h2 id="connect-title">Connect an AI</h2>
@@ -214,13 +208,17 @@
       <span id="connect-where" class="muted small"></span>
       <span class="spacer"></span>
       <button id="connect-copy" class="btn primary">Copy</button>
+      <button id="connect-go" class="btn primary ai" hidden>Connect</button>
     </div>
   </dialog>
 
   <script src="zh.js"></script>
   <script src="i18n.js"></script>
   <script src="app.js"></script>
+  <script src="graphmenu.js"></script>
+  <script src="design.js"></script>
   <script src="browser.js"></script>
+  <script src="ai.js"></script>
   <script src="describe.js"></script>
   <script src="live.js"></script>
   <script src="connect.js"></script>

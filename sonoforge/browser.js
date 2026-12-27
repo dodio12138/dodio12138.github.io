@@ -1,7 +1,8 @@
 // The Studio without its server, for a static web site: the engine runs in a
 // worker, presets are files, saved projects stay in this browser. Loaded after
-// app.js, whose api() it replaces. What needs the user's own computer (making
-// sounds with an AI, comparing with recordings) is hidden by the "web" class.
+// app.js, whose api() it replaces. An AI connects through ai.js. What needs the
+// local Studio (the box at the bottom, comparing with recordings) is hidden by
+// the "web" class.
 "use strict";
 
 const engineWorker = new Worker("engine_worker.js");
@@ -42,7 +43,32 @@ engineWorker.onerror = (e) => {          // the engine could not be loaded
 // ---------------------------------------------------------------- what the page asks for
 const file = (path) => fetch(path).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const presetFiles = file("presets.json");
-const STORE = "sonoforge.projects", OPEN = "sonoforge.open";
+const STORE = "sonoforge.projects", OPEN = "sonoforge.open", MADE = "sonoforge.made";
+
+// Sounds an AI made here: [{id, prompt, versions: [{v, sheet, doc, words, based_on, feedback, rating}]}], newest first
+const made = () => JSON.parse(localStorage.getItem(MADE) || "[]");
+function keepMade(list) {
+  try {
+    localStorage.setItem(MADE, JSON.stringify(list));
+  } catch (e) {
+    throw new Error("This browser has no room to store the sound");
+  }
+}
+function madeList() {
+  return made().map((s) => ({ id: s.id, prompt: s.prompt, versions: s.versions.map(({ doc, sheet, ...v }) => ({ ...v, name: doc.name, node_count: doc.nodes.length,
+    channels: doc.audio.output_channels, changes: v.based_on ? Design.changes(s.versions.find((x) => x.v === v.based_on).sheet, sheet) : [] })) }));
+}
+function madeVersion(sound, v) {
+  const list = made(), version = list.find((s) => s.id === sound)?.versions.find((x) => x.v === Number(v));
+  return { list, version };
+}
+function rateMade({ id, version: v, verdict, tags, note }) {
+  const { list, version } = madeVersion(id, v);
+  if (!version) return { ok: false, error: "no such version" };
+  version.rating = { verdict, tags, note };
+  keepMade(list);
+  return { ok: true, rating: version.rating };
+}
 
 function savedProjects() {
   return JSON.parse(localStorage.getItem(STORE) || "{}");
@@ -76,11 +102,13 @@ api = async (path, body) => {
     case "/api/presets": return [...Object.entries(savedProjects()).map(([k, doc]) => describeProject(k, doc)), ...await presetFiles];
     case "/api/document": return savedProjects()[id] || file(id);
     case "/api/info": return { engine_version: (await file("version.json")).version, describe: { ok: false, detail: "" } };
-    case "/api/described": return [];
+    case "/api/described": return madeList();
+    case "/api/described/document": return madeVersion(id, url.searchParams.get("v")).version?.doc;
+    case "/api/described/rate": return rateMade(body);
     case "/api/describe": return { state: "none" };
     case "/api/live":
       if (body) { try { sessionStorage.setItem(OPEN, JSON.stringify({ id: body.id, doc: body.doc })); } catch (e) { /* only for reloading */ } return { ok: true }; }
-      if (url.searchParams.has("seen")) return new Promise(() => {});        // no AI on this side
+      if (url.searchParams.has("seen")) return new Promise(() => {});        // an AI changes the page directly (ai.js)
       return { rev: 0, ai: { rev: 0 }, ...JSON.parse(sessionStorage.getItem(OPEN) || '{"id":null,"doc":null}') };
     default: return { ok: false, error: `no ${url.pathname}` };
   }

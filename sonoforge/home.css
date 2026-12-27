@@ -33,8 +33,6 @@
 .knob-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
 
 .revision > p:first-of-type { font: 20px/1.5 var(--serif); }
-.home:not(.web) .web-only { display: none; }
-.web-only { margin-top: var(--s1); }
 .takes { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 32px 0 var(--s4); }
 .takes .wave { height: 88px; }
 .takes blockquote { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--border); }

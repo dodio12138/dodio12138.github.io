@@ -110,9 +110,6 @@ function showDescribed() {
     d.appendChild(ul);
     why.appendChild(d);
   }
-  const total = s.versions.reduce((t, x) => t + (x.cost || 0), 0);
-  $("#review-cost").textContent = total ? `$${total.toFixed(2)}` : "";
-  $("#review-cost").title = t("Spent on this sound so far, at list price");
 
   const r = v.rating || { verdict: null, tags: [], note: "" };
   document.querySelectorAll("#review-verdicts button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.verdict === r.verdict)));
@@ -170,7 +167,7 @@ function refreshReview() {
     : describe.message ? describe.message
     : !describe.ready.ok ? tm(describe.ready.detail)
     : revising() && text && isEdited() ? t("Values you changed by hand do not carry over")
-    : text ? t("about 1 min · $0.2–1.2") : "";
+    : text ? t("about 1 min") : "";
 }
 
 function say(message) {
@@ -271,7 +268,7 @@ async function finished(job) {
     }
     return;
   }
-  say((job.state === "cancelled" ? t("Cancelled") : tm(job.error)) + (job.cost ? ` ($${job.cost.toFixed(2)})` : ""));
+  say((job.state === "cancelled" ? t("Cancelled") : tm(job.error)));
 }
 
 function showJob() {

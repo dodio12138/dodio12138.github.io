@@ -731,7 +731,9 @@ function drawGraph() {
     const stereo = fromPort && portChannels(fromPort) === 2;
     svgEl("path", { d, class: `edge${stereo ? " stereo" : ""}${selected ? " selected" : ""}` }, edges);
     const hit = svgEl("path", { d, class: "edge-hit" }, edges);
+    hit.dataset.index = index;
     hit.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
       e.stopPropagation();
       state.selection = { kind: "edge", index };
       drawGraph();
@@ -788,7 +790,7 @@ function toWorld(e) {
 }
 
 function startNodeDrag(e, node) {
-  if (e.target.classList.contains("port")) return;
+  if (e.button || e.target.classList.contains("port")) return;
   e.stopPropagation();
   const start = toWorld(e);
   const origin = nodePos(node);
@@ -823,6 +825,7 @@ function startNodeDrag(e, node) {
 }
 
 function startWire(e, node, port) {
+  if (e.button) return;
   e.stopPropagation();
   const world = $("#graph").querySelector("#world");
   const a = portPos(node, port.id);
@@ -847,6 +850,7 @@ function startWire(e, node, port) {
       connect(node.id, port.id, el.dataset.node, el.dataset.port);
     } else {
       drawGraph();
+      if (el === $("#graph")) openAddMenu(ev.clientX, ev.clientY, toWorld(ev), { node: node.id, port: port.id });
     }
   };
   window.addEventListener("pointermove", move);
@@ -924,19 +928,19 @@ function uniqueNodeId(type) {
   return id;
 }
 
-function addNode(typeKey) {
+// at: world position; from: {node, port} of an output to connect to the new node
+function addNode(typeKey, at, from = null) {
   const desc = state.registry[typeKey];
   if (!desc || !state.doc) return;
-  const r = $("#graph").getBoundingClientRect();
-  const cx = (r.width / 2 - state.view.x) / state.view.scale - NODE_W / 2;
-  const cy = (r.height / 2 - state.view.y) / state.view.scale - 40;
-  const id = uniqueNodeId(desc.type);
+  const id = uniqueNodeId(desc.type), node = { id, type: desc.type, node_version: desc.node_version, enabled: true, parameters: {} };
+  const out = from && nodePorts(nodeById(from.node)).outputs.find((p) => p.id === from.port), into = out && fittingInput(desc, out);
+  const dy = into ? HEAD_H + nodePorts(node).inputs.findIndex((p) => p.id === into.id) * ROW_H + ROW_H / 2 : 0;
+  node.ui = { x: Math.round(at.x), y: Math.round(at.y - dy) };
   state.selection = { kind: "node", id };
   mutate((doc) => {
-    doc.nodes.push({ id, type: desc.type, node_version: desc.node_version, enabled: true, parameters: {},
-                     ui: { x: Math.round(cx), y: Math.round(cy) } });
+    doc.nodes.push(node);
+    if (into) doc.connections.push({ from: { ...from }, to: { node: id, port: into.id } });
   }, { delay: 0 });
-  toast(t("Added {id}; drag from its output to connect it", { id }), true);
 }
 
 function fitGraph() {
@@ -964,7 +968,7 @@ function fitGraph() {
 function initGraphPan() {
   const svg = $("#graph");
   svg.addEventListener("pointerdown", (e) => {
-    if (e.target !== svg) return;
+    if (e.button || e.target !== svg) return;
     if (state.selection) {
       state.selection = null;
       buildInspector();
@@ -1000,27 +1004,13 @@ function initGraphPan() {
 }
 
 // ---------------------------------------------------------------- inspector
-function buildAddNodeMenu() {
-  const sel = $("#add-node-type");
-  sel.innerHTML = "";
-  const byCat = {};
-  for (const [key, d] of Object.entries(state.registry)) (byCat[d.category] ||= []).push([key, d]);
-  for (const cat of Object.keys(byCat).sort()) {
-    const group = document.createElement("optgroup");
-    group.label = cat;
-    for (const [key, d] of byCat[cat].sort((a, b) => a[1].type.localeCompare(b[1].type))) {
-      group.appendChild(new Option(`${d.label} — ${d.type}`, key));
-    }
-    sel.appendChild(group);
-  }
-}
-
 function buildInspector() {
   const box = $("#inspector");
   if (!box) return;
   box.innerHTML = "";
-  if (state.mode !== "graph" || !state.doc) return;
   const sel = state.selection;
+  $("#graph-panel").hidden = state.mode !== "graph" || !sel;
+  if (state.mode !== "graph" || !state.doc) return;
   if (!sel) return;
   if (sel.kind === "edge") {
     const c = state.doc.connections[sel.index];
@@ -1115,7 +1105,6 @@ function setMode(mode) {
   document.querySelectorAll(".mode-tab[data-mode]").forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
   $("#advanced-card").hidden = mode !== "advanced";
   $("#graph-card").hidden = mode !== "graph";
-  $("#graph-panel").hidden = mode !== "graph";
   rebuildViews();
   if (mode === "graph") requestAnimationFrame(fitGraph);
   drawAll();
@@ -1542,7 +1531,7 @@ function init() {
   $("#btn-undo").addEventListener("click", undo);
   $("#btn-redo").addEventListener("click", redo);
   $("#btn-fit").addEventListener("click", fitGraph);
-  $("#btn-add-node").addEventListener("click", () => addNode($("#add-node-type").value));
+  initGraphMenu();
   document.querySelectorAll(".mode-tab[data-mode]").forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
   $("#wave").addEventListener("click", (e) => {
     if (!state.render) return;
@@ -1589,7 +1578,6 @@ function init() {
   });
   api("/api/nodes").then((nodes) => {
     for (const d of nodes) state.registry[`${d.type}@${d.node_version}`] = d;
-    buildAddNodeMenu();
     return reopenLive();
   }).catch(() => setStatus(t("The Studio does not answer"), "error"));
 }
