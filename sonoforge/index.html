@@ -46,6 +46,16 @@
       <p class="muted small">An AI made the second one from those words. Yours can do the same: connect it in the Studio.</p>
     </section>
 
+    <section class="own-ai">
+      <h2>Bring your own AI</h2>
+      <p>Claude Code, Codex or any agent that speaks MCP can work on the sound that is open in your browser. Run this once in a terminal, start a new conversation, then press Connect in the Studio.</p>
+      <div class="command">
+        <pre id="command" tabindex="0">curl -fsSo ~/.sonoforge-mcp.py https://dodio12138.github.io/sonoforge/mcp.py &amp;&amp; claude mcp add --scope user sonoforge -- python3 ~/.sonoforge-mcp.py</pre>
+        <button id="copy-command" class="btn">Copy</button>
+      </div>
+      <p class="muted small">This one is for Claude Code. The Studio has the others under “Connect an AI”.</p>
+    </section>
+
     <section class="index">
       <h2>Each began as a sentence</h2>
       <ul id="sounds"></ul>

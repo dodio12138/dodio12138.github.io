@@ -38,6 +38,9 @@
 .takes blockquote { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--border); }
 .takes blockquote b { font-weight: 600; }
 
+.command { display: flex; align-items: center; gap: var(--s4); max-width: 760px; margin: 24px 0 var(--s3); padding: 14px 14px 14px 18px; background: var(--surface); border: 1px solid var(--ctl); border-radius: var(--r-l); }
+.command pre { flex: 1; min-width: 0; margin: 0; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
 .index ul { list-style: none; margin: 24px 0 24px; padding: 0; border-bottom: 1px solid var(--border); }
 .index li { border-top: 1px solid var(--border); }
 .line { display: grid; grid-template-columns: minmax(0, 1fr) 200px 44px; align-items: center; gap: var(--s5); width: 100%; min-height: 64px; padding: 14px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; }
@@ -49,6 +52,7 @@
 .end { text-align: center; }
 
 @media (max-width: 700px) {
+  .command { flex-direction: column; align-items: stretch; }
   .home section + section { margin-top: 88px; }
   .hero { padding-top: 24px; }
   .score .wave { height: 140px; }

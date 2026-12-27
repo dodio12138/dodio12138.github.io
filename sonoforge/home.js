@@ -144,6 +144,19 @@ function wave(sound, label, also = () => {}) {
   }));
 }
 
+{
+  const code = document.getElementById("command"), b = document.getElementById("copy-command");
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      b.textContent = t("Copied");
+      setTimeout(() => { b.textContent = t("Copy"); }, 2000);
+    } catch (e) {                      // no permission: select it, so that it can be copied by hand
+      getSelection().selectAllChildren(code);
+    }
+  });
+}
+
 const redraw = () => drawings.forEach((d) => d());
 redraw();
 addEventListener("resize", redraw);

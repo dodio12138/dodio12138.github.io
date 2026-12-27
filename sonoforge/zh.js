@@ -667,4 +667,7 @@ const ZH = {
   "io": "输出",
   "faust": "Faust",
   "Loop (L)": "循环 (L)",
+  "Bring your own AI": "接上你自己的 AI",
+  "Claude Code, Codex or any agent that speaks MCP can work on the sound that is open in your browser. Run this once in a terminal, start a new conversation, then press Connect in the Studio.": "Claude Code、Codex 或任何支持 MCP 的 agent，都能直接调你浏览器里打开的声音。在终端运行一次，新开一个对话，再到 Studio 里点“连接”。",
+  "This one is for Claude Code. The Studio has the others under “Connect an AI”.": "这条是给 Claude Code 的。其他 agent 的命令在 Studio 的“接入 AI”里。",
 };
