@@ -1148,7 +1148,9 @@ async function doRender(play) {
   drawAll();
   const warnings = (report.diagnostics || []).filter((d) => d.severity === "warning").length;
   setStatus(warnings ? t("Done, {n} notes", { n: warnings }) : t("Done"), "ok");
-  if (play) playBuffer(buffer, 0);
+  const p = state.playing;      // a loop goes on with the new sound, at the same point if it is the same one
+  if (p && p.source.loop) playBuffer(buffer, p.id === state.current.id ? playPosition() % buffer.duration : 0);
+  else if (play) playBuffer(buffer, 0);
 }
 
 function showDiagnostics(list) {
@@ -1201,15 +1203,21 @@ function playBuffer(buffer, offset = 0) {
   stopPlayback();
   const source = audioCtx.createBufferSource();
   source.buffer = buffer;
+  source.loop = $("#loop").checked;
   source.connect(gainNode);
   source.start(0, offset);
-  const entry = { source, startedAt: audioCtx.currentTime, offset, buffer };
+  const entry = { source, startedAt: audioCtx.currentTime, offset, buffer, id: state.current && state.current.id };
   state.playing = entry;
   source.onended = () => {
     if (state.playing === entry) state.playing = null;
     drawWave();
   };
   requestAnimationFrame(animatePlayhead);
+}
+
+function playPosition() {
+  const p = state.playing, at = p.offset + (audioCtx.currentTime - p.startedAt);
+  return p.source.loop ? at % p.buffer.duration : at;
 }
 
 function animatePlayhead() {
@@ -1294,7 +1302,7 @@ function drawWave() {
 
   const p = state.playing;
   if (p && p.buffer === buf) {
-    const t = p.offset + (audioCtx.currentTime - p.startedAt);
+    const t = playPosition();
     const x = Math.min(w, (t / dur) * w);
     ctx.strokeStyle = css("--accent");
     ctx.lineWidth = 1.5;
@@ -1516,6 +1524,13 @@ function typingInField(e) {
 function init() {
   $("#btn-play").addEventListener("click", () => state.render && playBuffer(state.render.buffer, 0));
   $("#btn-stop").addEventListener("click", () => { stopPlayback(); drawWave(); });
+  $("#loop").addEventListener("change", () => {      // also for what is playing: from here on
+    const p = state.playing;
+    if (!p) return;
+    p.offset = playPosition();
+    p.startedAt = audioCtx.currentTime;
+    p.source.loop = $("#loop").checked;
+  });
   $("#btn-reset").addEventListener("click", resetMacros);
   $("#btn-clear-overrides").addEventListener("click", resetNodeParameters);
   $("#volume").addEventListener("input", (e) => { if (gainNode) gainNode.gain.value = +e.target.value; });
@@ -1564,6 +1579,8 @@ function init() {
       deleteSelection();
     } else if (e.key === "r" || e.key === "R") {
       setSeed(Math.floor(Math.random() * 1e6));
+    } else if (e.key === "l" || e.key === "L") {
+      $("#loop").click();
     } else if (e.key === "a" || e.key === "A") {
       playSlot("a");
     } else if (e.key === "b" || e.key === "B") {

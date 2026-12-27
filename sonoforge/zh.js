@@ -666,4 +666,5 @@ const ZH = {
   "utility": "工具",
   "io": "输出",
   "faust": "Faust",
+  "Loop (L)": "循环 (L)",
 };

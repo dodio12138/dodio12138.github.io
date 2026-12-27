@@ -71,6 +71,9 @@ class LocalServer(ThreadingHTTPServer):
         socketserver.TCPServer.server_bind(self)       # HTTPServer also looks up the host's name, which can take seconds
         self.server_name, self.server_port = self.server_address[:2]
 
+    def handle_error(self, request, client_address) -> None:      # a page that went away is not worth a traceback
+        pass
+
 
 class Bridge:
     """Work for the web page: it fetches a job, does it, and sends the result.
@@ -116,6 +119,12 @@ class Bridge:
                 if hello or time.monotonic() >= until:
                     return {}
                 self.cond.wait(min(5, max(0.0, until - time.monotonic())))
+
+    def give_back(self, job: dict) -> None:
+        if "job" in job:
+            with self.cond:
+                self.jobs.insert(0, job)
+                self.cond.notify_all()
 
     def finish(self, job: int, reply: dict) -> None:
         with self.cond:
@@ -180,7 +189,11 @@ class BridgeHandler(BaseHTTPRequestHandler):
         path, _, query = self.path.partition("?")
         if path == "/next" and self.allowed(True):
             q = urllib.parse.parse_qs(query)
-            self.reply(200, self.bridge.take(q.get("page", [""])[0], "hello" in q))
+            job = self.bridge.take(q.get("page", [""])[0], "hello" in q)
+            try:
+                self.reply(200, job)
+            except OSError:                    # the page was closed or reloaded while it waited
+                self.bridge.give_back(job)
         elif path != "/next":
             self.reply(404, {"error": "not found"})
 
