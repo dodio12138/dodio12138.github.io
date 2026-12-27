@@ -159,6 +159,7 @@ input[type=range]:disabled { cursor: default; opacity: 0.45; }
 
 .dialog { width: min(560px, calc(100vw - 32px)); padding: var(--s4); background: var(--bg); color: var(--text); border: 1px solid var(--ctl); border-radius: var(--r-l); }
 .dialog::backdrop { background: rgb(20 20 19 / .4); }
+.dialog .mode-tabs { grid-template-columns: repeat(4, auto); }
 .dialog-head, .dialog-foot { display: flex; align-items: center; gap: var(--s2); }
 .dialog-head { justify-content: space-between; margin-bottom: var(--s2); }
 .dialog-head h2 { margin: 0; }

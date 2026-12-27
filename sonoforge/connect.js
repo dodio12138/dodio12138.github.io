@@ -3,7 +3,7 @@
 // calls it when "Connect" is pressed (tools/web/ai.js).
 "use strict";
 
-const setup = { path: "", agent: "Claude Code" };
+const setup = { path: "", agent: "Any agent" };
 const quoted = (s) => (/^[\w./:=-]+$/.test(s) ? s : `'${s.replace(/'/g, "'\\''")}'`);
 const elsewhere = () => location.origin !== "http://127.0.0.1:8765" && location.origin !== "http://localhost:8765";
 
@@ -14,13 +14,23 @@ const usual = () => location.origin === "https://dodio12138.github.io" || /^http
 const origins = (flag) => (usual() ? "" : `${flag} SONOFORGE_ORIGINS=${location.origin} `);
 const RUN = online ? t("Run once in a terminal, start a new conversation, then press Connect") : t("Run it in a terminal, then start a new conversation");
 
+// Words for the agent itself: it knows where its own settings are
+const SAY = t(online ? "Send this to your agent once, start a new conversation, then press Connect" : "Send this to your agent once, then start a new conversation");
+const request = () => {
+  const extra = online ? (usual() ? "" : `SONOFORGE_ORIGINS=${location.origin}`) : elsewhere() ? `SONOFORGE_STUDIO=${location.origin}` : "";
+  return `Add an MCP server named "sonoforge" for all my projects. ${online
+    ? `Download ${new URL("mcp.py", location.href)} to ${FILE} and register it as a stdio server that runs: python3 followed by the full path of that file.`
+    : `Register it as a stdio server that runs: python3 ${quoted(setup.path)}`}${extra ? ` Give it the environment variable ${extra}.` : online ? "" : "."} Then tell me to start a new conversation.`;
+};
+
 // The name goes before -e: that option takes every word up to the next one.
 const AGENTS = {
+  "Any agent": { where: SAY, text: request },
   "Claude Code": { where: RUN,
     text: () => (online ? `${download()} && claude mcp add --scope user sonoforge ${origins("-e")}-- python3 ${FILE}` : `claude mcp add --scope user sonoforge ${elsewhere() ? `-e SONOFORGE_STUDIO=${location.origin} ` : ""}-- python3 ${quoted(setup.path)}`) },
   Codex: { where: RUN,
     text: () => (online ? `${download()} && codex mcp add sonoforge ${origins("--env")}-- python3 ${FILE}` : `codex mcp add sonoforge ${elsewhere() ? `--env SONOFORGE_STUDIO=${location.origin} ` : ""}-- python3 ${quoted(setup.path)}`) },
-  Other: { where: t("Add this to its MCP settings"),
+  "Settings file": { where: t("Add this to its MCP settings"),
     text: () => (online ? `${download()}\n\n${JSON.stringify({ mcpServers: { sonoforge: { command: "sh", args: ["-c", `python3 ${FILE}`],
       ...(usual() ? {} : { env: { SONOFORGE_ORIGINS: location.origin } }) } } }, null, 2)}` : JSON.stringify({ mcpServers: { sonoforge: { command: "python3", args: [setup.path],
       ...(elsewhere() ? { env: { SONOFORGE_STUDIO: location.origin } } : {}) } } }, null, 2)) },
