@@ -297,6 +297,41 @@ a.app::before {
     border-top-color: var(--ButtonDkShadow);
 }
 
+/* 播报新文章：整个气泡是一个按钮，标题像链接 */
+.desk-bunny-news {
+    right: 40px;
+    bottom: 92px;
+    width: max-content;
+    max-width: 232px;
+    padding: 0;
+    white-space: normal;
+    pointer-events: auto;
+}
+
+.desk-bunny-news-link {
+    display: block;
+    width: 100%;
+    padding: 6px 8px;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: var(--cursor-pointer);
+}
+
+.desk-bunny-news-link:focus-visible {
+    outline: 1px dotted var(--ButtonText);
+    outline-offset: -3px;
+}
+
+.desk-bunny-news-title {
+    display: block;
+    margin-top: 2px;
+    color: var(--Highlight);
+    text-decoration: underline;
+}
+
 /* 爱心按整像素一步步往上飘（steps 保持像素清晰） */
 .desk-bunny-heart {
     position: absolute;

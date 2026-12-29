@@ -1,5 +1,5 @@
 // 缓存空间名称：只有修改 CACHE_FILES 列表时才需要改版本号（替换图片不需要）
-const CACHE_VERSION = 'sw_v32';
+const CACHE_VERSION = 'sw_v33';
 //首页需预缓存的文件
 const CACHE_FILES = [
     '/',
@@ -22,6 +22,7 @@ const CACHE_FILES = [
     '/src/js/desktop.js',
     '/src/js/bunnyhelper.js',
     '/src/js/deskbunny.js',
+    '/src/js/bunnynews.js',
     '/src/js/projects.js',
     '/src/js/notepad.js',
     '/src/js/mail-format.js',

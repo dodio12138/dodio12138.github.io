@@ -13,6 +13,10 @@ let cheerBunny = function () {};
 // 她被窗口挡住、正忙或已经在问时返回 false，什么也不发生
 let askBunny = function () { return false; };
 
+// 让她播报一条，点气泡执行 action：{ lead: 开场白, title: 标题, action }
+// 她或气泡被窗口挡住、正忙时返回 false，什么也不发生
+let tellBunny = function () { return false; };
+
 (function () {
     const desk = document.getElementById('DeskBackground');
     if (!desk) return;
@@ -40,6 +44,7 @@ let askBunny = function () { return false; };
     let idleTimer = null;
     let balloonTimer = null;
     let lastLine = -1;
+    let news = null;           // 正在播报的气泡
 
     function show(frame) {
         sprite.dataset.frame = frame;
@@ -64,6 +69,9 @@ let askBunny = function () { return false; };
     }
 
     function say(text, duration) {
+        // 播报时悬停不插话；有正事要说（点击、吃信）就把播报收起来
+        if (news && !text) return;
+        endNews();
         if (!text) {
             let n;
             do { n = Math.floor(Math.random() * LINES.length); } while (n === lastLine && LINES.length > 1);
@@ -121,6 +129,44 @@ let askBunny = function () { return false; };
 
     cheerBunny = cheer;
 
+    // ---------- 播报（bunnynews.js） ----------
+    const NEWS_TIME = 9000;
+    let newsTimer = null;
+
+    function endNews() {
+        if (!news) return;
+        clearTimeout(newsTimer);
+        news.remove();
+        news = null;
+    }
+
+    tellBunny = function (options) {
+        if (busy || news || question || !balloon.hidden || !visible()) return false;
+        news = createEl('div', 'desk-bunny-balloon desk-bunny-news');
+        news.setAttribute('role', 'status');
+        const button = createEl('button', 'desk-bunny-news-link');
+        button.type = 'button';
+        button.append(createEl('span', '', options.lead), createEl('span', 'desk-bunny-news-title', options.title));
+        button.addEventListener('click', function () {
+            endNews();
+            options.action();
+        });
+        news.appendChild(button);
+        // 放在桌面上而不是最上层：窗口开着时不会盖住窗口
+        desk.appendChild(news);
+        const r = news.getBoundingClientRect();
+        if (!news.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) {
+            endNews();
+            return false;
+        }
+        // 指着气泡读的时候不收
+        news.addEventListener('mouseenter', function () { clearTimeout(newsTimer); });
+        news.addEventListener('mouseleave', function () { newsTimer = setTimeout(endNews, 2000); });
+        newsTimer = setTimeout(endNews, NEWS_TIME);
+        play([['twitch', 180], ['idle', 120], ['twitch', 180], ['alert', 1200]]);
+        return true;
+    };
+
     // ---------- 提问（bunnyhelper.js） ----------
     const ASK_TIME = 25000;    // 没人理就自己收起来
     let question = null;
@@ -143,6 +189,7 @@ let askBunny = function () { return false; };
     askBunny = function (options) {
         if (busy || question || !visible()) return false;
         busy = true;           // 问话时不插别的话
+        endNews();
         balloon.hidden = true;
         show('alert');
         question = createEl('div', 'desk-bunny-balloon desk-bunny-question');
@@ -178,6 +225,7 @@ let askBunny = function () { return false; };
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (calm || !document.body.animate || !pet.offsetWidth) return Promise.resolve(false);
         endQuestion();
+        endNews();
         busy = true;
         show('alert');
         const food = createEl('img', 'desk-bunny-food');
@@ -268,6 +316,7 @@ let askBunny = function () { return false; };
             { label: '&Feed Grass', action: function () { cheer('Nom nom nom'); } },
             '-',
             { label: '&Writing Tips', checked: bunnyTipsOn(), action: function () { setBunnyTips(!bunnyTipsOn()); } },
+            { label: '&Blog News', checked: bunnyNewsOn(), action: function () { setBunnyNews(!bunnyNewsOn()); if (!bunnyNewsOn()) endNews(); } },
             { label: '&About Godzilla', action: function () { openUrl(new URL('src/page/Godzilla.html', location.href).href); } }
         ], event.clientX, event.clientY);
     });

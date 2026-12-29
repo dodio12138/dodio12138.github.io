@@ -141,6 +141,9 @@ const ZH = {
     'Everything is where it belongs, for now.': '都放回原位了，暂时。', 'Tidy! I give it a day.': '真整齐！我看能撑一天。',
     'Point at a block to see whose it is.': '指着方块，看看是哪个作品。', 'Free space': '可用空间',
     'Pause': '暂停', 'Resume': '继续', 'Start Again': '再来一次', 'Close': '关闭',
+    '&Blog News': '博客播报(&B)', 'Fresh post, still warm:': '刚出炉的文章，还热着：', 'I sat on Levy\'s new post:': '我刚在 Levy 的新文章上趴过：',
+    'Levy wrote something. I only chewed the corner:': 'Levy 写了新东西，我只啃了个角：',
+    'Psst. New on the blog:': '嘘，博客有新文章：', 'I can\'t read, but this one smells new:': '我不识字，但这篇闻着很新：',
     '&Writing Tips': '写作提示(&W)', 'Yes, please': '好啊', 'Don\'t show me this again': '不再提示',
     'It looks like you\'re writing a letter. Would you like me to eat it?': '你好像在写信。需要我吃掉它吗？',
     'It looks like you\'re writing something. Would you like me to eat it?': '你好像在写东西。需要我吃掉它吗？',
@@ -302,7 +305,7 @@ function t(text) {
 
 // ---------- 页面上的界面文字 ----------
 // 内容区域（项目说明、仓库、视频、记事本正文、作品页等）不翻译
-const I18N_SKIP = '.notepad-preview, .notepad-text, .mail-sheet, .defrag-hint[data-file], .listview tbody, .iconview-item, .card-title, .card-text, ' +
+const I18N_SKIP = '.desk-bunny-news-title, .notepad-preview, .notepad-text, .mail-sheet, .defrag-hint[data-file], .listview tbody, .iconview-item, .card-title, .card-text, ' +
     '.folder-side-name, .github-facts dd, .github-legend-name, .browser-game h1, .browser-game-info > p:not(.browser-detail), .mypc-leaf, .start-menu-band, textarea, script, style';
 
 function translateTextNode(node) {
