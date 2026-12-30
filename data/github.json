@@ -1,16 +1,72 @@
 {
-    "updated": "2026-12-27T03:25:29.969Z",
+    "updated": "2026-12-30T03:24:46.785Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
         "bio": "Do something interesting.",
         "avatar": "https://avatars.githubusercontent.com/u/35823785?v=4",
         "url": "https://github.com/dodio12138",
-        "followers": 7,
+        "followers": 8,
         "following": 38,
         "publicRepos": 58
     },
     "items": [
+        {
+            "name": "dodio12138.github.io",
+            "description": "Windows98-style personal website",
+            "language": "JavaScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/dodio12138.github.io",
+            "homepage": "https://dodio12138.github.io/",
+            "pushed": "2026-12-29T12:44:44Z",
+            "created": "2023-04-03T18:37:34Z",
+            "languages": {
+                "JavaScript": 629675,
+                "CSS": 116945,
+                "HTML": 39336,
+                "Python": 24955
+            }
+        },
+        {
+            "name": "blog",
+            "description": "Source of my blog",
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "topics": [],
+            "url": "https://github.com/dodio12138/blog",
+            "homepage": "https://dodio12138.github.io/blog/",
+            "pushed": "2026-12-29T12:44:00Z",
+            "created": "2023-12-19T21:29:37Z",
+            "languages": {
+                "Python": 5181
+            }
+        },
+        {
+            "name": "loki",
+            "description": "Loki: an event-driven LLM narrative director (game master) agent for games — typed tool calls, rule validation, memory, replay",
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "ai-agents",
+                "game-ai",
+                "interactive-storytelling",
+                "llm",
+                "narrative",
+                "python"
+            ],
+            "url": "https://github.com/dodio12138/loki",
+            "homepage": "",
+            "pushed": "2026-12-27T23:49:39Z",
+            "created": "2026-12-18T22:08:21Z",
+            "languages": {
+                "Python": 994677,
+                "HTML": 29541
+            }
+        },
         {
             "name": "CyberBookcase",
             "description": "A virtual bookshelf for your yearly reading list",
@@ -34,28 +90,10 @@
             }
         },
         {
-            "name": "dodio12138.github.io",
-            "description": "Windows98-style personal website",
-            "language": "JavaScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/dodio12138.github.io",
-            "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-27T03:05:59Z",
-            "created": "2023-04-03T18:37:34Z",
-            "languages": {
-                "JavaScript": 560160,
-                "CSS": 106845,
-                "HTML": 38453,
-                "Python": 18054
-            }
-        },
-        {
             "name": "SonoForge",
             "description": "Describe a sound; an AI sets the physical quantities and the engine computes it. Procedural sound effects, no samples.",
             "language": "C++",
-            "stars": 0,
+            "stars": 1,
             "forks": 0,
             "topics": [
                 "mcp",
@@ -71,35 +109,12 @@
             "created": "2026-12-26T23:43:03Z",
             "languages": {
                 "C++": 788899,
-                "Python": 531856,
-                "JavaScript": 215357,
+                "Python": 542700,
+                "JavaScript": 222004,
                 "CSS": 32906,
                 "HTML": 20603,
-                "CMake": 11613,
+                "CMake": 11810,
                 "Faust": 3266
-            }
-        },
-        {
-            "name": "loki",
-            "description": "Loki: an event-driven LLM narrative director (game master) agent for games — typed tool calls, rule validation, memory, replay",
-            "language": "Python",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "ai-agents",
-                "game-ai",
-                "interactive-storytelling",
-                "llm",
-                "narrative",
-                "python"
-            ],
-            "url": "https://github.com/dodio12138/loki",
-            "homepage": "",
-            "pushed": "2026-12-26T17:32:42Z",
-            "created": "2026-12-18T22:08:21Z",
-            "languages": {
-                "Python": 791741,
-                "HTML": 15672
             }
         },
         {
@@ -151,19 +166,6 @@
                 "HTML": 5550,
                 "Shell": 571
             }
-        },
-        {
-            "name": "blog",
-            "description": "Source of my blog",
-            "language": "",
-            "stars": 0,
-            "forks": 0,
-            "topics": [],
-            "url": "https://github.com/dodio12138/blog",
-            "homepage": "https://dodio12138.github.io/blog/",
-            "pushed": "2026-12-24T00:11:16Z",
-            "created": "2023-12-19T21:29:37Z",
-            "languages": {}
         },
         {
             "name": "dodio12138",
