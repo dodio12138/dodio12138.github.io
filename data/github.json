@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-30T03:24:46.785Z",
+    "updated": "2027-01-02T03:23:35.204Z",
     "profile": {
         "login": "dodio12138",
         "name": "Levy",
@@ -20,13 +20,88 @@
             "topics": [],
             "url": "https://github.com/dodio12138/dodio12138.github.io",
             "homepage": "https://dodio12138.github.io/",
-            "pushed": "2026-12-29T12:44:44Z",
+            "pushed": "2027-01-02T00:07:49Z",
             "created": "2023-04-03T18:37:34Z",
             "languages": {
                 "JavaScript": 629675,
                 "CSS": 116945,
                 "HTML": 39336,
-                "Python": 24955
+                "Python": 25520
+            }
+        },
+        {
+            "name": "SonoForge",
+            "description": "Describe a sound; an AI sets the physical quantities and the engine computes it. Procedural sound effects, no samples.",
+            "language": "C++",
+            "stars": 1,
+            "forks": 0,
+            "topics": [
+                "mcp",
+                "physical-modeling",
+                "procedural-audio",
+                "sound-effects",
+                "sound-synthesis",
+                "webassembly"
+            ],
+            "url": "https://github.com/dodio12138/SonoForge",
+            "homepage": "https://dodio12138.github.io/sonoforge/",
+            "pushed": "2027-01-02T00:07:00Z",
+            "created": "2026-12-26T23:43:03Z",
+            "languages": {
+                "C++": 788899,
+                "Python": 543265,
+                "JavaScript": 222004,
+                "CSS": 32906,
+                "HTML": 20603,
+                "CMake": 11810,
+                "Faust": 3266
+            }
+        },
+        {
+            "name": "shift-pong",
+            "description": "SHIFT PONG — pixel-art 3D table tennis with SHIFT skills. GitHub Game Off 2026 entry (Godot 4.7).",
+            "language": "GDScript",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "game",
+                "game-off",
+                "gdscript",
+                "godot",
+                "pixel-art",
+                "table-tennis"
+            ],
+            "url": "https://github.com/dodio12138/shift-pong",
+            "homepage": "https://dodio12138.itch.io/shift-pong",
+            "pushed": "2027-01-01T23:45:46Z",
+            "created": "2026-11-04T04:53:54Z",
+            "languages": {
+                "GDScript": 515000,
+                "Python": 19519,
+                "GDShader": 3275,
+                "HTML": 2335
+            }
+        },
+        {
+            "name": "SSHDock",
+            "description": "A macOS app to organise and launch SSH connections",
+            "language": "Swift",
+            "stars": 0,
+            "forks": 0,
+            "topics": [
+                "macos",
+                "ssh",
+                "ssh-manager",
+                "swift",
+                "swiftui"
+            ],
+            "url": "https://github.com/dodio12138/SSHDock",
+            "homepage": "",
+            "pushed": "2027-01-01T23:25:05Z",
+            "created": "2026-04-16T21:13:39Z",
+            "languages": {
+                "Swift": 248861,
+                "Shell": 2226
             }
         },
         {
@@ -87,34 +162,6 @@
                 "JavaScript": 4703,
                 "CSS": 2468,
                 "HTML": 333
-            }
-        },
-        {
-            "name": "SonoForge",
-            "description": "Describe a sound; an AI sets the physical quantities and the engine computes it. Procedural sound effects, no samples.",
-            "language": "C++",
-            "stars": 1,
-            "forks": 0,
-            "topics": [
-                "mcp",
-                "physical-modeling",
-                "procedural-audio",
-                "sound-effects",
-                "sound-synthesis",
-                "webassembly"
-            ],
-            "url": "https://github.com/dodio12138/SonoForge",
-            "homepage": "https://dodio12138.github.io/sonoforge/",
-            "pushed": "2026-12-27T02:32:00Z",
-            "created": "2026-12-26T23:43:03Z",
-            "languages": {
-                "C++": 788899,
-                "Python": 542700,
-                "JavaScript": 222004,
-                "CSS": 32906,
-                "HTML": 20603,
-                "CMake": 11810,
-                "Faust": 3266
             }
         },
         {
@@ -285,31 +332,6 @@
                 "CMake": 3502,
                 "Jupyter Notebook": 3177,
                 "C": 2261
-            }
-        },
-        {
-            "name": "shift-pong",
-            "description": "SHIFT PONG — pixel-art 3D table tennis with SHIFT skills. GitHub Game Off 2026 entry (Godot 4.7).",
-            "language": "GDScript",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "game",
-                "game-off",
-                "gdscript",
-                "godot",
-                "pixel-art",
-                "table-tennis"
-            ],
-            "url": "https://github.com/dodio12138/shift-pong",
-            "homepage": "https://dodio12138.itch.io/shift-pong",
-            "pushed": "2026-11-24T17:01:07Z",
-            "created": "2026-11-04T04:53:54Z",
-            "languages": {
-                "GDScript": 494899,
-                "Python": 19519,
-                "GDShader": 3275,
-                "HTML": 2335
             }
         },
         {
@@ -641,27 +663,6 @@
                 "CSS": 21339,
                 "HTML": 11116,
                 "Dockerfile": 524
-            }
-        },
-        {
-            "name": "SSHDock",
-            "description": "A macOS app to organise and launch SSH connections",
-            "language": "Swift",
-            "stars": 0,
-            "forks": 0,
-            "topics": [
-                "macos",
-                "ssh",
-                "ssh-manager",
-                "swift",
-                "swiftui"
-            ],
-            "url": "https://github.com/dodio12138/SSHDock",
-            "homepage": "",
-            "pushed": "2026-04-17T01:19:29Z",
-            "created": "2026-04-16T21:13:39Z",
-            "languages": {
-                "Swift": 81943
             }
         },
         {
@@ -1023,8 +1024,8 @@
         "Dockerfile": "#384d54",
         "Kotlin": "#A97BFF",
         "Swift": "#F05138",
-        "PLpgSQL": "#336790",
         "Shell": "#89e051",
+        "PLpgSQL": "#336790",
         "Java": "#b07219",
         "Objective-C++": "#6866fb",
         "CMake": "#DA3434",
