@@ -46,23 +46,23 @@ Unsaved changes stay with their sound when another is opened, in this browser. "
 WHY = {"type": "string", "description": "One short sentence for the user, in their language: what was wrong and what this does about it"}
 TOOLS = [
     {"name": "look", "description": "The sound open in the page: nodes, parameters, trigger times, curves, measurements, spectrogram, the listener's verdict and words. With an id: another sound, for reference, without opening it.",
-     "inputSchema": {"type": "object", "properties": {"id": {"type": "string", "description": "An id from `sounds`; leave out for the open one"}}}, "annotations": {"readOnlyHint": True}},
+     "inputSchema": {"type": "object", "properties": {"id": {"type": "string", "description": "An id from `sounds`; leave out for the open one"}}}, "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
     {"name": "change", "description": "Change values in the open sound. Checked by the engine first: if it refuses, nothing changes. The page plays the result and the user can undo it. "
      "Returns the measurements before and after.",
      "inputSchema": {"type": "object", "required": ["changes", "why"], "properties": {"why": WHY, "changes": {
          "type": "object", "description": 'Keys: "node.parameter", "node.at_s" (list of trigger times in seconds), "node.enabled", "macro.name", "seed". A parameter that follows a curve takes the whole curve, [[seconds, value], ...]. '
                                           'A parameter listed under driven is set by its macro: change "macro.name". `look` shows under macros what each one sets (sets) at a few of its values (at). '
-                                          'Example: {"hit.contact_ms": 0.2, "hit.at_s": [0, 0.35]}'}}}},
+                                          'Example: {"hit.contact_ms": 0.2, "hit.at_s": [0, 0.35]}'}}}, "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
     {"name": "sounds", "description": "Every sound that can be opened: the described ones with the listener's verdicts, and the presets.",
-     "inputSchema": {"type": "object", "properties": {}}, "annotations": {"readOnlyHint": True}},
+     "inputSchema": {"type": "object", "properties": {}}, "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
     {"name": "open", "description": "Open a sound in the user's page. Unsaved changes of the one that was open are kept with it. To look something up, use `look` with an id instead.",
-     "inputSchema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "An id from `sounds`"}}}},
+     "inputSchema": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "description": "An id from `sounds`"}}}, "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
     {"name": "guide", "description": "The design sheet format, an example and the list of nodes; with nodes, their parameters, units and ranges. Read both before `create`.",
      "inputSchema": {"type": "object", "properties": {"nodes": {"type": "array", "items": {"type": "string"}, "description": "Full names such as sf.physics.impact: their parameters"}}},
-     "annotations": {"readOnlyHint": True}},
+     "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}},
     {"name": "create", "description": "Make a sound from a design sheet: sources are rendered alone, balanced to their level_db and mixed. It becomes a new version and opens in the user's page; nothing is overwritten, and unsaved changes of the sound that was open stay with it.",
      "inputSchema": {"type": "object", "required": ["sheet", "why"], "properties": {"why": WHY, "sheet": {"type": "object"}, "revises": {
-         "type": "string", "description": "Id of the described version this improves on, e.g. described:20261226-110002:2. Leave out for a new sound"}}}},
+         "type": "string", "description": "Id of the described version this improves on, e.g. described:20261226-110002:2. Leave out for a new sound"}}}, "annotations": {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}},
 ]
 
 
